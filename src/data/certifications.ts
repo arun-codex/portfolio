@@ -20,6 +20,7 @@ export const certifications: Certification[] = [
     date: "Feb 2026",
     verificationUrl:
       "https://www.skills.google/public_profiles/28c98619-745d-4f60-ac6e-900f1f52afff/badges/21915333",
+    imageUrl: "https://cdn.qwiklabs.com/1IjA1paFzxAwvhaEuCNYzcrZkNyM%2FRWnfSQue%2BwKv3M%3D",
     status: "verified",
   },
   {

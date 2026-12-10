@@ -70,6 +70,10 @@ describe("portfolio source data", () => {
     });
     expect(isSafeUrl(certification?.verificationUrl ?? "")).toBe(true);
     expect(certification?.imageUrl).toBe(
+      "https://cdn.qwiklabs.com/1IjA1paFzxAwvhaEuCNYzcrZkNyM%2FRWnfSQue%2BwKv3M%3D"
+    );
+    expect(isSafeUrl(certification?.imageUrl ?? "")).toBe(true);
+    expect(certification?.imageUrl).toBe(
       "/certificates/cisco-introduction-to-cybersecurity.webp"
     );
     expect(isSafeUrl(certification?.imageUrl ?? "")).toBe(true);

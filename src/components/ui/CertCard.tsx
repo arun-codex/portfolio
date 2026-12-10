@@ -67,6 +67,7 @@ export function CertCard({ cert, index }: CertCardProps) {
         >
           <Image
             src={cert.imageUrl}
+            unoptimized
             alt={`${cert.name} certificate issued by ${cert.issuer}`}
             width={560}
             height={433}
