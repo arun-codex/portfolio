@@ -69,6 +69,10 @@ describe("portfolio source data", () => {
       status: "verified",
     });
     expect(isSafeUrl(certification?.verificationUrl ?? "")).toBe(true);
+    expect(certification?.imageUrl).toBe(
+      "/certificates/cisco-introduction-to-cybersecurity.webp"
+    );
+    expect(isSafeUrl(certification?.imageUrl ?? "")).toBe(true);
     expect(stats.find((stat) => stat.label === "Certifications")?.value).toBe(
       certifications.length
     );

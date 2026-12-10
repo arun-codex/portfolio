@@ -4,6 +4,7 @@ export interface Certification {
   issuer: string;
   date: string;
   verificationUrl?: string;
+  imageUrl?: string;
   status: "verified" | "pending";
 }
 
@@ -28,6 +29,7 @@ export const certifications: Certification[] = [
     date: "Dec 10, 2026",
     verificationUrl:
       "https://www.credly.com/badges/88f06a0c-96a7-46f7-821c-69edb48a0ba0",
+    imageUrl: "/certificates/cisco-introduction-to-cybersecurity.webp",
     status: "verified",
   },
 ];

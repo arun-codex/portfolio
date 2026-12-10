@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { fadeInUp, cardHover } from "@/lib/animations";
 import { Award, ExternalLink } from "lucide-react";
 import type { Certification } from "@/data/certifications";
@@ -56,6 +57,31 @@ export function CertCard({ cert, index }: CertCardProps) {
           )}
         </div>
       </div>
+      {cert.imageUrl ? (
+        <a
+          href={cert.imageUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open the ${cert.name} certificate image in a new tab`}
+          className="mt-5 block overflow-hidden rounded-lg bg-white p-2"
+        >
+          <Image
+            src={cert.imageUrl}
+            alt={`${cert.name} certificate issued by ${cert.issuer}`}
+            width={560}
+            height={433}
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="mx-auto h-auto max-h-[26rem] w-full object-contain"
+          />
+          <span
+            className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium"
+            style={{ color: "var(--accent-secondary)" }}
+          >
+            <ExternalLink size={12} />
+            View full certificate
+          </span>
+        </a>
+      ) : null}
     </motion.div>
   );
 }
