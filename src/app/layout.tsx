@@ -180,6 +180,17 @@ export default function RootLayout({
             },
             "url": "https://www.skills.google/public_profiles/28c98619-745d-4f60-ac6e-900f1f52afff/badges/21915333",
           },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Introduction to Cybersecurity",
+            "credentialCategory": "Course Completion Certificate",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Cisco Networking Academy",
+            },
+            "dateCreated": "2026-12-10",
+            "url": "https://www.credly.com/badges/88f06a0c-96a7-46f7-821c-69edb48a0ba0",
+          },
         ],
       },
     ],

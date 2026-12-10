@@ -54,7 +54,7 @@ const MOCK_RESPONSES: Array<{ keywords: string[]; answer: string }> = [
   {
     keywords: ["certification", "cert", "certificate", "course"],
     answer:
-      "Arun currently holds one verified certification:\n\n- **Introduction to Generative AI** — issued by Google (February 2026)\n  [View credential](https://www.skills.google/public_profiles/28c98619-745d-4f60-ac6e-900f1f52afff/badges/21915333)\n\nHe is actively building toward more cybersecurity-focused certifications.",
+      "Arun currently holds two verified course credentials:\n\n- **Introduction to Generative AI** — issued by Google (February 2026)\n  [View credential](https://www.skills.google/public_profiles/28c98619-745d-4f60-ac6e-900f1f52afff/badges/21915333)\n- **Introduction to Cybersecurity** — issued by Cisco Networking Academy (December 10, 2026)\n  [Verify on Credly](https://www.credly.com/badges/88f06a0c-96a7-46f7-821c-69edb48a0ba0)\n\nThe Cisco course covers online safety, common cyber threats and vulnerabilities, personal protection, and organizational security practices.");
   },
   {
     keywords: ["learning", "currently learning", "learning about"],

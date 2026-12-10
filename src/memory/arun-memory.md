@@ -189,6 +189,16 @@ Verified credential:
 
 - https://www.skills.google/public_profiles/28c98619-745d-4f60-ac6e-900f1f52afff/badges/21915333
 
+### Introduction to Cybersecurity
+
+Arun has earned the **Introduction to Cybersecurity** course completion certificate from **Cisco Networking Academy**, issued on **December 10, 2026**.
+
+The course covered online safety, common cyber threats and vulnerabilities, personal protection while online, organizational security practices, and cybersecurity career exploration.
+
+Verified credential:
+
+- https://www.credly.com/badges/88f06a0c-96a7-46f7-821c-69edb48a0ba0
+
 ### Other Learning Areas
 
 Arun has learning/practice experience in:

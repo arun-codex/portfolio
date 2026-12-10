@@ -56,4 +56,21 @@ describe("portfolio source data", () => {
     expect(verified.length).toBeGreaterThan(0);
     expect(verified.every((cert) => cert.name && cert.issuer)).toBe(true);
   });
+
+  it("includes the Cisco Networking Academy course completion certificate", () => {
+    const certification = certifications.find(
+      (cert) => cert.id === "cisco-introduction-to-cybersecurity-2026"
+    );
+
+    expect(certification).toMatchObject({
+      name: "Introduction to Cybersecurity",
+      issuer: "Cisco Networking Academy",
+      date: "Dec 10, 2026",
+      status: "verified",
+    });
+    expect(isSafeUrl(certification?.verificationUrl ?? "")).toBe(true);
+    expect(stats.find((stat) => stat.label === "Certifications")?.value).toBe(
+      certifications.length
+    );
+  });
 });

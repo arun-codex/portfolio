@@ -109,7 +109,7 @@ Implemented as a unified `@graph` in [src/app/layout.tsx](file:///c:/Users/mraru
    - `nationality`: India
    - `sameAs`: GitHub (`arun-codex`), LinkedIn (`arun-codex`), X (`@itz_arun_1806`)
    - `knowsAbout`: Cybersecurity, Linux System Administration, Computer Networking, Ethical Hacking Fundamentals, Secure Software Development, C, Python, JavaScript, TypeScript, Next.js.
-   - `hasCredential`: Verified Google "Introduction to Generative AI" credential with official verification link.
+   - `hasCredential`: Verified Google "Introduction to Generative AI" and Cisco Networking Academy "Introduction to Cybersecurity" course credentials, each with a verification link.
 
 ---
 
