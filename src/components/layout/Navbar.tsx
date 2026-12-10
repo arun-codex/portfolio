@@ -7,7 +7,8 @@ import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { useThemeContext } from "@/components/providers/ThemeProvider";
 import { navLinks, personal } from "@/data/personal";
 import { cn } from "@/lib/utils";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, Snowflake } from "lucide-react";
+import { WINTER_MODE_EVENT, WINTER_MODE_STORAGE_KEY } from "@/components/SnowEffect";
 
 const sectionIds = navLinks.map((l) => l.href.replace("#", ""));
 
@@ -47,6 +48,23 @@ function ThemeMenuControl({
   onClose: () => void;
 }) {
   const isLiquidGlass = theme === "liquid-glass";
+  const [winterMode, setWinterMode] = useState(true);
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem(WINTER_MODE_STORAGE_KEY);
+    if (saved !== null) {
+      setWinterMode(saved === "true");
+    }
+  }, []);
+
+  const toggleWinterMode = () => {
+    setWinterMode((prev) => {
+      const next = !prev;
+      window.localStorage.setItem(WINTER_MODE_STORAGE_KEY, String(next));
+      window.dispatchEvent(new CustomEvent(WINTER_MODE_EVENT, { detail: next }));
+      return next;
+    });
+  };
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -183,6 +201,72 @@ function ThemeMenuControl({
                   </button>
                 );
               })}
+            </div>
+            <div
+              className="mt-2 border-t pt-2"
+              style={{
+                borderColor: isCyberpunk ? "#333333" : "var(--border-subtle)",
+              }}
+            >
+              <button
+                type="button"
+                onClick={toggleWinterMode}
+                aria-pressed={winterMode}
+                className={cn(
+                  "flex w-full items-center justify-between rounded-[var(--radius-sm)] px-3 py-2 text-sm transition-all duration-200",
+                  isCyberpunk && "text-[11px] uppercase tracking-[0.08em]"
+                )}
+                style={{
+                  background: winterMode
+                    ? isCyberpunk
+                      ? "#00FF00"
+                      : isLiquidGlass
+                      ? "rgba(93, 220, 255, 0.16)"
+                      : "var(--accent-primary)"
+                    : "transparent",
+                  color: winterMode
+                    ? isCyberpunk
+                      ? "#000000"
+                      : isLiquidGlass
+                      ? "#5DDCFF"
+                      : "#ffffff"
+                    : isCyberpunk
+                    ? "#FFFFFF"
+                    : "var(--text-secondary)",
+                  border: `1px solid ${
+                    winterMode
+                      ? isCyberpunk
+                        ? "#00FF00"
+                        : isLiquidGlass
+                        ? "rgba(93, 220, 255, 0.45)"
+                        : "var(--accent-primary)"
+                      : isCyberpunk
+                      ? "#333333"
+                      : "transparent"
+                  }`,
+                }}
+              >
+                <span className="flex items-center gap-1.5 font-medium">
+                  <Snowflake className="h-3.5 w-3.5" aria-hidden="true" />
+                  Winter Mode
+                </span>
+                <span
+                  className="text-[11px] uppercase tracking-[0.16em]"
+                  style={{
+                    color: winterMode
+                      ? isCyberpunk
+                        ? "#000000"
+                        : isLiquidGlass
+                        ? "#5DDCFF"
+                        : "#ffffff"
+                      : isCyberpunk
+                      ? "#888888"
+                      : "var(--text-muted)",
+                  }}
+                >
+                  {winterMode ? "On" : "Off"}
+                </span>
+              </button>
             </div>
           </motion.div>
         )}
