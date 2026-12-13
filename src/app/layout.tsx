@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { SnowEffect } from "@/components/SnowEffect";
+import { HOME_URL, SITE_ORIGIN, X_HANDLE, X_PROFILE_URL } from "@/data/site";
+import { socialLinks } from "@/data/personal";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -23,7 +25,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://arunx.xyz"),
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
     default: "Arun Kumar | Cybersecurity Student & Developer",
     template: "%s | Arun Kumar",
@@ -43,26 +45,25 @@ export const metadata: Metadata = {
     "arun-codex",
     "India",
   ],
-  authors: [{ name: "Arun Kumar", url: "https://arunx.xyz" }],
+  authors: [{ name: "Arun Kumar", url: HOME_URL }],
   creator: "Arun Kumar",
   publisher: "Arun Kumar",
   alternates: {
-    canonical: "/",
+    canonical: HOME_URL,
   },
   icons: {
     icon: [
-      { url: "/images/profile.png", sizes: "32x32", type: "image/png" },
-      { url: "/images/profile.png", sizes: "192x192", type: "image/png" },
+      { url: "/images/favicon-96.png", sizes: "96x96", type: "image/png" },
     ],
     apple: [
-      { url: "/images/profile.png", sizes: "180x180", type: "image/png" },
+      { url: "/images/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     ],
   },
   manifest: "/manifest.webmanifest",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://arunx.xyz/",
+    url: HOME_URL,
     siteName: "Arun Kumar Portfolio",
     title: "Arun Kumar | Cybersecurity Student & Developer",
     description:
@@ -81,7 +82,7 @@ export const metadata: Metadata = {
     title: "Arun Kumar | Cybersecurity Student & Developer",
     description:
       "Arun Kumar is a BCA student and cybersecurity-focused developer from India, building practical projects in cybersecurity, Linux, networking, and secure software development.",
-    creator: "@arunx_xyz",
+    creator: X_HANDLE,
     images: [
       {
         url: "/images/og-image.png",
@@ -112,35 +113,35 @@ export default function RootLayout({
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": "https://arunx.xyz/#website",
-        "url": "https://arunx.xyz/",
+        "@id": `${HOME_URL}#website`,
+        "url": HOME_URL,
         "name": "Arun Kumar Portfolio",
         "description":
           "Personal portfolio of Arun Kumar — BCA student and cybersecurity-focused developer from India.",
         "publisher": {
-          "@id": "https://arunx.xyz/#person",
+          "@id": `${HOME_URL}#person`,
         },
         "inLanguage": "en-US",
       },
       {
         "@type": "ProfilePage",
-        "@id": "https://arunx.xyz/#profilepage",
-        "url": "https://arunx.xyz/",
+        "@id": `${HOME_URL}#profilepage`,
+        "url": HOME_URL,
         "name": "Arun Kumar | Cybersecurity Student & Developer",
         "isPartOf": {
-          "@id": "https://arunx.xyz/#website",
+          "@id": `${HOME_URL}#website`,
         },
         "mainEntity": {
-          "@id": "https://arunx.xyz/#person",
+          "@id": `${HOME_URL}#person`,
         },
       },
       {
         "@type": "Person",
-        "@id": "https://arunx.xyz/#person",
+        "@id": `${HOME_URL}#person`,
         "name": "Arun Kumar",
         "alternateName": "arun-codex",
-        "url": "https://arunx.xyz/",
-        "image": "https://arunx.xyz/images/profile.png",
+        "url": HOME_URL,
+        "image": `${SITE_ORIGIN}/images/profile.png`,
         "jobTitle": "Cybersecurity Student & Developer",
         "description":
           "Arun Kumar is a BCA student and cybersecurity-focused developer from India, building practical projects in cybersecurity, Linux, networking, and secure software development.",
@@ -149,14 +150,15 @@ export default function RootLayout({
           "@type": "Country",
           "name": "India",
         },
-        "alumniOf": {
-          "@type": "EducationalOrganization",
-          "name": "Bachelor of Computer Applications (BCA)",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Parul University",
         },
         "sameAs": [
-          "https://github.com/arun-codex",
-          "https://www.linkedin.com/in/arun-codex/",
-          "https://www.instagram.com/arunx.xyz/",
+          ...socialLinks.professional
+            .filter((link) => link.url.startsWith("https://"))
+            .map((link) => link.url),
+          X_PROFILE_URL,
         ],
         "knowsAbout": [
           "Cybersecurity",
@@ -206,7 +208,7 @@ export default function RootLayout({
       <body className="min-h-screen" style={{ fontFamily: "var(--font-sans)" }} suppressHydrationWarning>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         <SnowEffect />
         {children}

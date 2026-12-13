@@ -9,21 +9,20 @@ import { skills, skillCategories, type SkillCategory } from "@/data/skills";
 import { cn } from "@/lib/utils";
 
 export function Skills() {
-  const [activeCategory, setActiveCategory] = useState<SkillCategory>("Programming");
+  const [activeCategory, setActiveCategory] = useState<SkillCategory>("Cybersecurity");
 
   const filteredSkills = skills.filter((s) => s.category === activeCategory);
 
   return (
     <section id="skills" className="relative py-24 px-6">
       <div className="max-w-6xl mx-auto">
-        <SectionHeading title="// Skills" subtitle="Technical Skills & Toolkit" />
+        <SectionHeading title="// Skills" subtitle="Technical Skills & Toolkit" animateOnScroll={false} />
 
         {/* Category Tabs */}
         <motion.div
           variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
+          initial={false}
+          animate="visible"
           className="flex flex-wrap justify-center gap-2 mb-12"
         >
           {skillCategories.map((cat) => (
@@ -59,11 +58,11 @@ export function Skills() {
         </motion.div>
 
         {/* Skills Grid */}
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={activeCategory}
             variants={staggerContainerFast}
-            initial="hidden"
+            initial={false}
             animate="visible"
             exit="hidden"
             className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"

@@ -7,6 +7,8 @@
  *   - Do not fabricate achievements or metrics.
  */
 
+import { HOME_URL } from "@/data/site";
+
 export interface Project {
   id: string;
   title: string;
@@ -77,7 +79,7 @@ export const projects: Project[] = [
     skills: ["Next.js", "TypeScript", "React", "Tailwind"],
     category: "Web",
     github: "https://github.com/arun-codex/portfolio",
-    liveDemo: "https://arunx.xyz",
+    liveDemo: HOME_URL,
     image: "/images/projects/portfolio.png",
   },
   {

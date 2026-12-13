@@ -7,13 +7,15 @@
  *   - All social URLs must match the verified public profiles.
  */
 
+import { HOME_URL } from "@/data/site";
+
 export const personal = {
   name: "Arun Kumar",
   headline: "Cybersecurity Student & Developer",
   bio: `BCA student building practical cybersecurity skills through Linux labs, networking experiments, secure development, and hands-on technical projects. Focused on becoming internship-ready through execution rather than theory alone.`,
   email: "arun.cyberx@gmail.com",
   location: "India",
-  website: "https://arunx.xyz",
+  website: HOME_URL,
   resumeUrl: "/resume.pdf",
 } as const;
 

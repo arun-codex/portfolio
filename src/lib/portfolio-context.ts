@@ -16,6 +16,7 @@
  */
 
 import { personal, socialLinks, stats } from "@/data/personal";
+import { X_PROFILE_URL } from "@/data/site";
 import { projects } from "@/data/projects";
 import { skills, skillCategories } from "@/data/skills";
 import { certifications } from "@/data/certifications";
@@ -99,6 +100,7 @@ export function getPortfolioContext(liveProfile?: LiveProfileSnapshot): Portfoli
     { platform: "Website", url: personal.website },
     { platform: "Resume", url: personal.resumeUrl },
     { platform: "Email", url: `mailto:${personal.email}` },
+    { platform: "X", url: X_PROFILE_URL },
     ...socialLinks.professional.map((l) => ({
       platform: l.name,
       url: l.url,

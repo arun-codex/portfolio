@@ -9,6 +9,7 @@ interface SectionHeadingProps {
   subtitle?: string;
   className?: string;
   align?: "left" | "center";
+  animateOnScroll?: boolean;
 }
 
 export function SectionHeading({
@@ -16,12 +17,14 @@ export function SectionHeading({
   subtitle,
   className,
   align = "center",
+  animateOnScroll = true,
 }: SectionHeadingProps) {
   return (
     <motion.div
       variants={fadeInUp}
-      initial="hidden"
-      whileInView="visible"
+      initial={animateOnScroll ? "hidden" : false}
+      animate={animateOnScroll ? undefined : "visible"}
+      whileInView={animateOnScroll ? "visible" : undefined}
       viewport={{ once: true, margin: "-80px" }}
       className={cn(
         "mb-16",
