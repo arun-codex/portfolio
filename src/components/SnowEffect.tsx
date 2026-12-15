@@ -19,11 +19,13 @@ const COLUMN_WIDTH = 4;
 
 export function SnowEffect() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [enabled, setEnabled] = useState(true);
+  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
     const saved = window.localStorage.getItem(WINTER_MODE_STORAGE_KEY);
     if (saved !== null) {
+      // Restore the stored opt-in preference after mount.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setEnabled(saved === "true");
     }
 

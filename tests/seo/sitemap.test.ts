@@ -1,24 +1,18 @@
 import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
+import { HOME_URL, SITE_ORIGIN } from "@/data/site";
 
 describe("SEO Sitemap Configuration", () => {
-  it("includes canonical root URL with HTTPS", () => {
-    const entries = sitemap();
-    const rootEntry = entries.find((e) => e.url === "https://arunx.xyz");
-
-    expect(rootEntry).toBeDefined();
-    expect(rootEntry?.priority).toBe(1.0);
-    expect(rootEntry?.changeFrequency).toBe("weekly");
-    expect(rootEntry?.lastModified).toBeInstanceOf(Date);
+  it("lists all published canonical pages with no synthetic modification time", () => {
+    expect(sitemap()).toEqual([HOME_URL, `${SITE_ORIGIN}/projects`, `${SITE_ORIGIN}/labs`, `${SITE_ORIGIN}/journey`].map((url) => ({ url })));
   });
 
-  it("contains only secure HTTPS URLs without preview or localhost", () => {
-    const entries = sitemap();
-    for (const entry of entries) {
-      expect(entry.url.startsWith("https://arunx.xyz")).toBe(true);
-      expect(entry.url).not.toContain("localhost");
-      expect(entry.url).not.toContain("127.0.0.1");
-      expect(entry.url).not.toContain("vercel.app");
+  it("uses the exact production origin and HTTPS", () => {
+    for (const entry of sitemap()) {
+      const url = new URL(entry.url);
+      expect(url.origin).toBe(SITE_ORIGIN);
+      expect(url.protocol).toBe("https:");
+      expect(url.hash).toBe("");
     }
   });
 });

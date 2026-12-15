@@ -19,8 +19,8 @@ export function Certifications() {
         {hasCerts ? (
           <motion.div
             variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
+            initial={false}
+            animate="visible"
             viewport={{ once: true, margin: "-100px" }}
             className="grid md:grid-cols-2 gap-6"
           >
@@ -31,8 +31,8 @@ export function Certifications() {
         ) : (
           <motion.div
             variants={fadeInUp}
-            initial="hidden"
-            whileInView="visible"
+            initial={false}
+            animate="visible"
             viewport={{ once: true }}
           >
             <GlassCard hover={false} className="max-w-lg mx-auto text-center py-12">

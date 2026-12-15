@@ -1,196 +1,47 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { fadeInUp, fadeInLeft, staggerContainer } from "@/lib/animations";
-import { personal, typingRoles, socialLinks } from "@/data/personal";
-import { Button } from "@/components/ui/Button";
-import { TypeWriter } from "@/components/ui/TypeWriter";
-import { AnimatedGrid } from "@/components/ui/AnimatedGrid";
-import { Download, ArrowDown, Mail } from "lucide-react";
 import Image from "next/image";
-import * as LucideIcons from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Download, Mail, ShieldCheck, Terminal, Network } from "lucide-react";
 import { Github, Linkedin, Instagram } from "@/components/ui/SocialIcons";
+import { personal, socialLinks } from "@/data/personal";
 
-const socialIconMap: Record<string, React.ElementType> = {
-  Github: Github,
-  Linkedin: Linkedin,
-  Instagram: Instagram,
-  Mail: LucideIcons.Mail,
+const socialIcons: Record<string, React.ReactNode> = {
+  Github: <Github size={19} />, Linkedin: <Linkedin size={19} />, Instagram: <Instagram size={19} />,
+  X: <span aria-hidden="true" className="font-bold text-lg">𝕏</span>, Mail: <Mail size={19} />,
 };
 
 export function Hero() {
   return (
-    <section
-      id="home"
-      className="relative min-h-screen flex items-center justify-center px-6 pt-16"
-    >
-      {/* Background */}
-      <AnimatedGrid />
-      <div className="glow-dot glow-dot-purple top-20 -left-32" />
-      <div className="glow-dot glow-dot-cyan bottom-20 -right-32" />
-
-      <div className="relative z-10 max-w-6xl mx-auto w-full">
-        <motion.div
-          variants={staggerContainer}
-          initial={false}
-          animate="visible"
-          className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16"
-        >
-          {/* Text Content */}
-          <motion.div
-            variants={fadeInLeft}
-            initial={false}
-            animate="visible"
-            className="flex-1 text-center lg:text-left"
-          >
-            {/* Eyebrow */}
-            <p
-              className="font-mono text-sm mb-4 tracking-wider"
-              style={{ color: "var(--accent-secondary)" }}
-            >
-              Hello, I&apos;m
-            </p>
-
-            {/* Main name */}
-            <h1
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 leading-tight"
-              style={{ color: "var(--text-primary)" }}
-            >
-              {personal.name}
-            </h1>
-
-            {/* Role */}
-            <h2
-              className="text-xl sm:text-2xl font-medium mb-3"
-              style={{ color: "var(--text-secondary)" }}
-            >
-              {personal.headline}
-            </h2>
-
-            {/* Typewriter */}
-            <div
-              className="text-lg sm:text-xl font-mono mb-6 h-8"
-              style={{ color: "var(--text-muted)" }}
-            >
-              <TypeWriter words={typingRoles} />
-            </div>
-
-            {/* Description */}
-            <p
-              className="text-base max-w-lg mb-8 leading-relaxed mx-auto lg:mx-0"
-              style={{ color: "var(--text-secondary)" }}
-            >
-              {personal.bio}
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap gap-3 justify-center lg:justify-start mb-8">
-              <Button
-                variant="primary"
-                href={personal.resumeUrl}
-                download
-                icon={<Download size={16} />}
-              >
-                Download Resume
-              </Button>
-              <Button
-                variant="ghost"
-                href="#projects"
-              >
-                View Projects
-              </Button>
-              <Button
-                variant="outline"
-                href="#contact"
-                icon={<Mail size={16} />}
-              >
-                Contact Me
-              </Button>
-            </div>
-
-            {/* Social Links */}
-            <motion.div
-              variants={fadeInUp}
-              className="flex gap-3 justify-center lg:justify-start"
-            >
-              {socialLinks.professional.map((link) => {
-                const Icon = socialIconMap[link.icon] || LucideIcons.Link;
-                return (
-                  <a
-                    key={link.name}
-                    href={link.url}
-                    target={link.url.startsWith("mailto") ? undefined : "_blank"}
-                    rel={link.url.startsWith("mailto") ? undefined : "noopener noreferrer"}
-                    className="flex items-center justify-center w-10 h-10 rounded-[var(--radius-sm)] transition-all duration-200 hover:scale-110"
-                    style={{
-                      color: "var(--text-secondary)",
-                      border: "1px solid var(--border-subtle)",
-                    }}
-                    aria-label={link.name}
-                  >
-                    <Icon size={18} />
-                  </a>
-                );
-              })}
-            </motion.div>
-          </motion.div>
-
-          {/* Profile Image */}
-          <motion.div
-            variants={fadeInUp}
-            initial={false}
-            animate="visible"
-            className="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 shrink-0"
-          >
-            <div
-              className="absolute inset-0 rounded-full"
-              style={{
-                background: "linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))",
-                padding: "3px",
-              }}
-            >
-              <div
-                className="w-full h-full rounded-full overflow-hidden"
-                style={{ background: "var(--bg-primary)" }}
-              >
-                <Image
-                  src="/images/profile.png"
-                  alt={`Profile photo of ${personal.name}`}
-                  width={320}
-                  height={320}
-                  className="w-full h-full object-cover rounded-full"
-                  priority
-                />
-              </div>
-            </div>
-            {/* Decorative ring */}
-            <div
-              className="absolute -inset-3 rounded-full opacity-20 animate-pulse"
-              style={{
-                border: "1px solid var(--accent-primary)",
-              }}
-              aria-hidden="true"
-            />
-          </motion.div>
-        </motion.div>
-
-        {/* Scroll Indicator */}
-        <motion.div
-          variants={fadeInUp}
-          initial={false}
-          animate="visible"
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2"
-        >
-          <span className="text-xs font-mono" style={{ color: "var(--text-muted)" }}>
-            scroll
-          </span>
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <ArrowDown size={16} style={{ color: "var(--text-muted)" }} />
-          </motion.div>
-        </motion.div>
+    <section id="home" className="portfolio-hero px-6">
+      <div className="portfolio-wrap portfolio-hero-grid">
+        <div className="portfolio-hero-copy">
+          <p className="portfolio-availability"><span aria-hidden="true" />Open to cybersecurity internships</p>
+          <h1 className="portfolio-name">{personal.name}</h1>
+          <h2 className="portfolio-role">{personal.headline}</h2>
+          <p className="portfolio-intro">{personal.bio}</p>
+          <div className="portfolio-actions">
+            <a href="#projects" className="portfolio-primary">Explore my work <ArrowUpRight size={17} aria-hidden="true" /></a>
+            <a href={personal.resumeUrl} download className="portfolio-secondary"><Download size={17} aria-hidden="true" /> Download Resume</a>
+          </div>
+          <div className="portfolio-socials" aria-label="Professional profiles">
+            {socialLinks.professional.map((link) => (
+              <a key={link.name} href={link.url} aria-label={link.name} target={link.url.startsWith("mailto:") ? undefined : "_blank"} rel={link.url.startsWith("mailto:") ? undefined : "noopener noreferrer"}>
+                {socialIcons[link.icon]}
+              </a>
+            ))}
+            <a className="portfolio-contact-link" href="#contact">Contact Me <ArrowUpRight size={15} aria-hidden="true" /></a>
+          </div>
+        </div>
+        <div className="portfolio-portrait-panel">
+          <div className="portfolio-portrait">
+            <Image src="/images/profile.png" alt={`Profile photo of ${personal.name}`} fill sizes="(max-width: 640px) 84vw, 340px" className="object-cover" preload />
+          </div>
+          <div className="portfolio-portrait-caption"><div><strong>Learning. Building. Becoming.</strong><p>Public technical learning journal</p></div><ShieldCheck size={24} aria-hidden="true" /></div>
+        </div>
+      </div>
+      <div className="portfolio-wrap portfolio-focus">
+        <Link href="/labs"><ShieldCheck size={21} aria-hidden="true" /><span><strong>SOC & Blue Team</strong><small>Defensive analysis notes</small></span><ArrowUpRight size={16} aria-hidden="true" /></Link>
+        <Link href="/journey"><Terminal size={21} aria-hidden="true" /><span><strong>Linux fundamentals</strong><small>Practical learning progress</small></span><ArrowUpRight size={16} aria-hidden="true" /></Link>
+        <Link href="/labs#tcp-handshake-analysis"><Network size={21} aria-hidden="true" /><span><strong>Networking</strong><small>Packet analysis & protocols</small></span><ArrowUpRight size={16} aria-hidden="true" /></Link>
       </div>
     </section>
   );

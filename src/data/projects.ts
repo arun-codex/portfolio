@@ -7,6 +7,9 @@
  *   - Do not fabricate achievements or metrics.
  */
 
+import { HOME_URL } from "@/data/site";
+import { JOURNEY_REPO } from "@/data/learning";
+
 export interface Project {
   id: string;
   title: string;
@@ -16,7 +19,9 @@ export interface Project {
   category: ProjectCategory;
   github?: string;
   liveDemo?: string;
-  image: string;
+  image?: string;
+  status?: "In progress" | "Learning project" | "Published";
+  archiveGithub?: string;
 }
 
 export type ProjectCategory = "All" | "Security" | "Web" | "Programming" | "AI";
@@ -39,8 +44,20 @@ export const projects: Project[] = [
       "Networking (OSI, TCP/IP, DNS, HTTP/HTTPS, TLS), Linux (filesystem, permissions, users/groups, processes), network troubleshooting (ping, traceroute, firewall, ss), and security fundamentals (CIA triad, AAA, threat/vulnerability/risk, IOC/TTP, phishing, brute force, malware).",
     skills: ["Linux", "Networking", "SOC", "Blue Team", "Security Analysis", "Practical Labs"],
     category: "Security",
-    github: "https://github.com/arun-codex/cybersecurity-learning",
+    github: JOURNEY_REPO,
+    archiveGithub: "https://github.com/arun-codex/cybersecurity-learning",
+    status: "In progress",
     image: "/images/projects/cybersecurity-learning.png",
+  },
+  {
+    id: "cybertube",
+    title: "CyberTube",
+    description: "A cybersecurity education platform bringing guided courses, practical labs, a study library and career resources together. The repository is actively developed; production may differ.",
+    learned: "Building a Next.js learning experience with structured content, search, user progress and Supabase-backed features.",
+    skills: ["Next.js", "TypeScript", "Supabase", "Cybersecurity"],
+    category: "Web",
+    github: "https://github.com/arun-codex/CyberTube",
+    status: "In progress",
   },
   {
     id: "linux-access-control",
@@ -77,7 +94,7 @@ export const projects: Project[] = [
     skills: ["Next.js", "TypeScript", "React", "Tailwind"],
     category: "Web",
     github: "https://github.com/arun-codex/portfolio",
-    liveDemo: "https://arunx.xyz",
+    liveDemo: HOME_URL,
     image: "/images/projects/portfolio.png",
   },
   {

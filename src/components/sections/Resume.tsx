@@ -38,8 +38,8 @@ export function Resume() {
         <SectionHeading title="// Resume" subtitle="Professional Summary" />
         <motion.div
           variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
+          initial={false}
+          animate="visible"
           viewport={{ once: true, margin: "-100px" }}
           className="grid md:grid-cols-2 gap-6 mb-10"
         >
@@ -66,7 +66,7 @@ export function Resume() {
             </motion.div>
           ))}
         </motion.div>
-        <motion.div variants={fadeInUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center">
+        <motion.div variants={fadeInUp} initial={false} animate="visible" viewport={{ once: true }} className="text-center">
           <Button variant="primary" size="lg" href={personal.resumeUrl} download icon={<Download size={18} />}>
             Download Full Resume (PDF)
           </Button>

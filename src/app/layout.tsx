@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import "./portfolio-v2.css";
 import { SnowEffect } from "@/components/SnowEffect";
+import { HOME_URL, SITE_ORIGIN, X_HANDLE } from "@/data/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -23,7 +25,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://arunx.xyz"),
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
     default: "Arun Kumar | Cybersecurity Student & Developer",
     template: "%s | Arun Kumar",
@@ -43,26 +45,25 @@ export const metadata: Metadata = {
     "arun-codex",
     "India",
   ],
-  authors: [{ name: "Arun Kumar", url: "https://arunx.xyz" }],
+  authors: [{ name: "Arun Kumar", url: HOME_URL }],
   creator: "Arun Kumar",
   publisher: "Arun Kumar",
   alternates: {
-    canonical: "/",
+    canonical: HOME_URL,
   },
   icons: {
     icon: [
-      { url: "/images/profile.png", sizes: "32x32", type: "image/png" },
-      { url: "/images/profile.png", sizes: "192x192", type: "image/png" },
+      { url: "/images/favicon-96.png", sizes: "96x96", type: "image/png" },
     ],
     apple: [
-      { url: "/images/profile.png", sizes: "180x180", type: "image/png" },
+      { url: "/images/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     ],
   },
   manifest: "/manifest.webmanifest",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://arunx.xyz/",
+    url: HOME_URL,
     siteName: "Arun Kumar Portfolio",
     title: "Arun Kumar | Cybersecurity Student & Developer",
     description:
@@ -81,7 +82,7 @@ export const metadata: Metadata = {
     title: "Arun Kumar | Cybersecurity Student & Developer",
     description:
       "Arun Kumar is a BCA student and cybersecurity-focused developer from India, building practical projects in cybersecurity, Linux, networking, and secure software development.",
-    creator: "@arunx_xyz",
+    creator: X_HANDLE,
     images: [
       {
         url: "/images/og-image.png",
@@ -107,95 +108,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://arunx.xyz/#website",
-        "url": "https://arunx.xyz/",
-        "name": "Arun Kumar Portfolio",
-        "description":
-          "Personal portfolio of Arun Kumar — BCA student and cybersecurity-focused developer from India.",
-        "publisher": {
-          "@id": "https://arunx.xyz/#person",
-        },
-        "inLanguage": "en-US",
-      },
-      {
-        "@type": "ProfilePage",
-        "@id": "https://arunx.xyz/#profilepage",
-        "url": "https://arunx.xyz/",
-        "name": "Arun Kumar | Cybersecurity Student & Developer",
-        "isPartOf": {
-          "@id": "https://arunx.xyz/#website",
-        },
-        "mainEntity": {
-          "@id": "https://arunx.xyz/#person",
-        },
-      },
-      {
-        "@type": "Person",
-        "@id": "https://arunx.xyz/#person",
-        "name": "Arun Kumar",
-        "alternateName": "arun-codex",
-        "url": "https://arunx.xyz/",
-        "image": "https://arunx.xyz/images/profile.png",
-        "jobTitle": "Cybersecurity Student & Developer",
-        "description":
-          "Arun Kumar is a BCA student and cybersecurity-focused developer from India, building practical projects in cybersecurity, Linux, networking, and secure software development.",
-        "email": "arun.cyberx@gmail.com",
-        "nationality": {
-          "@type": "Country",
-          "name": "India",
-        },
-        "alumniOf": {
-          "@type": "EducationalOrganization",
-          "name": "Bachelor of Computer Applications (BCA)",
-        },
-        "sameAs": [
-          "https://github.com/arun-codex",
-          "https://www.linkedin.com/in/arun-codex/",
-          "https://www.instagram.com/arunx.xyz/",
-        ],
-        "knowsAbout": [
-          "Cybersecurity",
-          "Linux System Administration",
-          "Computer Networking",
-          "Ethical Hacking Fundamentals",
-          "Secure Software Development",
-          "C Programming",
-          "Python",
-          "JavaScript",
-          "TypeScript",
-          "Next.js",
-        ],
-        "hasCredential": [
-          {
-            "@type": "EducationalOccupationalCredential",
-            "name": "Introduction to Generative AI",
-            "credentialCategory": "Certification",
-            "recognizedBy": {
-              "@type": "Organization",
-              "name": "Google",
-            },
-            "url": "https://www.skills.google/public_profiles/28c98619-745d-4f60-ac6e-900f1f52afff/badges/21915333",
-          },
-          {
-            "@type": "EducationalOccupationalCredential",
-            "name": "Introduction to Cybersecurity",
-            "credentialCategory": "Course Completion Certificate",
-            "recognizedBy": {
-              "@type": "Organization",
-              "name": "Cisco Networking Academy",
-            },
-            "dateCreated": "2026-12-10",
-            "url": "https://www.credly.com/badges/88f06a0c-96a7-46f7-821c-69edb48a0ba0",
-          },
-        ],
-      },
-    ],
-  };
+
 
   return (
     <html
@@ -204,10 +117,6 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-screen" style={{ fontFamily: "var(--font-sans)" }} suppressHydrationWarning>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
         <SnowEffect />
         {children}
       </body>

@@ -9,7 +9,7 @@ test("homepage renders the portfolio shell", async ({ page }) => {
 
   await expect(page.getByRole("main")).toBeVisible();
   await expect(page.getByRole("heading", { name: /Arun Kumar/i })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /Cybersecurity Enthusiast & Developer/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Aspiring SOC Analyst & Cybersecurity Student/i })).toBeVisible();
   await expect(page.locator("section#projects")).toBeVisible();
   await expect(page.locator("section#skills")).toBeVisible();
   await expect(page.locator("section#certifications")).toBeVisible();
