@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { hasVisitedBefore } from "@/lib/utils";
+import styles from "./ScrambleText.module.css";
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!?#$%&<>{}[]";
 const FRAME_MS = 45;
@@ -57,7 +58,11 @@ export function ScrambleText({ text }: { text: string }) {
       {/* Keep the real text in the document, reserving its exact layout. */}
       <span className={scrambled === null ? undefined : "opacity-0 motion-reduce:opacity-100"}>{text}</span>
       {scrambled !== null && (
-        <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden select-none motion-reduce:hidden">
+        <span
+          aria-hidden="true"
+          data-glitch-text={scrambled}
+          className={`pointer-events-none absolute inset-0 overflow-hidden select-none motion-reduce:hidden ${styles.glitch}`}
+        >
           {scrambled}
         </span>
       )}

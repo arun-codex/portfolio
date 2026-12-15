@@ -38,6 +38,7 @@ describe("Hero subtitle character scramble", () => {
     const overlay = container.querySelector('[aria-hidden="true"]');
     expect(overlay).not.toBeNull();
     expect(overlay?.textContent).not.toBe(headline);
+    expect(overlay).toHaveAttribute("data-glitch-text", overlay?.textContent);
     expect(screen.getByRole("heading", { name: headline })).toBe(heading);
 
     act(() => vi.advanceTimersByTime(2000));

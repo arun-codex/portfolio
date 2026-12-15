@@ -1,0 +1,51 @@
+/* Chromatic slices are drawn over the temporary scrambled text only. */
+.glitch {
+  text-shadow: -0.7px 0 var(--accent-primary), 0.7px 0 var(--accent-secondary);
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-glitch-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.glitch::before {
+  color: var(--accent-secondary);
+  opacity: 0.68;
+  clip-path: inset(12% 0 69% 0);
+  animation: upper-slice 1.26s steps(1, end) both;
+}
+
+.glitch::after {
+  color: var(--accent-primary);
+  opacity: 0.62;
+  clip-path: inset(66% 0 9% 0);
+  animation: lower-slice 1.26s steps(1, end) both;
+}
+
+@keyframes upper-slice {
+  0%, 100% { transform: translateX(0); }
+  14% { transform: translateX(-3px); clip-path: inset(8% 0 79% 0); }
+  33% { transform: translateX(2px); clip-path: inset(31% 0 51% 0); }
+  51% { transform: translateX(-2px); clip-path: inset(18% 0 62% 0); }
+  72% { transform: translateX(3px); clip-path: inset(42% 0 40% 0); }
+  88% { transform: translateX(-1px); }
+}
+
+@keyframes lower-slice {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(3px); clip-path: inset(68% 0 11% 0); }
+  37% { transform: translateX(-2px); clip-path: inset(52% 0 27% 0); }
+  56% { transform: translateX(2px); clip-path: inset(76% 0 6% 0); }
+  77% { transform: translateX(-3px); clip-path: inset(60% 0 21% 0); }
+  92% { transform: translateX(1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch { text-shadow: none; }
+  .glitch::before,
+  .glitch::after { content: none; animation: none; }
+}
