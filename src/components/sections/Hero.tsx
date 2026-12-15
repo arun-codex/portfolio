@@ -16,10 +16,7 @@ export function Hero() {
         <div className="portfolio-hero-copy">
           <p className="portfolio-availability"><span aria-hidden="true" />Open to cybersecurity internships</p>
           <h1 className="portfolio-name">{personal.name}</h1>
-          <h2 className="portfolio-role portfolio-role-glitch">
-            {personal.headline}
-            <span aria-hidden="true" className="portfolio-role-glitch-layers" data-text={personal.headline} />
-          </h2>
+          <h2 className="portfolio-role">{personal.headline}</h2>
           <p className="portfolio-intro">{personal.bio}</p>
           <div className="portfolio-actions">
             <a href="#projects" className="portfolio-primary">Explore my work <ArrowUpRight size={17} aria-hidden="true" /></a>
