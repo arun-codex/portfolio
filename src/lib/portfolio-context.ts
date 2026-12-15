@@ -19,8 +19,6 @@ import { personal, socialLinks, stats } from "@/data/personal";
 import { projects } from "@/data/projects";
 import { skills, skillCategories } from "@/data/skills";
 import { certifications } from "@/data/certifications";
-import { learningCheckpoint, labNotes } from "@/data/learning";
-import { SITE_ORIGIN } from "@/data/site";
 import type { LiveProfileSnapshot, LiveSourceName } from "@/lib/live-profile";
 
 /* ── Typed shapes ─────────────────────────────────────────────────────────── */
@@ -100,9 +98,6 @@ export function getPortfolioContext(liveProfile?: LiveProfileSnapshot): Portfoli
   const links: PortfolioLink[] = [
     { platform: "Website", url: personal.website },
     { platform: "Resume", url: personal.resumeUrl },
-    { platform: "Projects", url: `${SITE_ORIGIN}/projects` },
-    { platform: "Labs", url: `${SITE_ORIGIN}/labs` },
-    { platform: "Learning journey", url: `${SITE_ORIGIN}/journey` },
     { platform: "Email", url: `mailto:${personal.email}` },
     ...socialLinks.professional.map((l) => ({
       platform: l.name,
@@ -201,12 +196,6 @@ export function serializePortfolioContext(ctx: PortfolioContext): string {
     if (project.liveDemo) lines.push(`Live Demo: ${project.liveDemo}`);
     lines.push("");
   }
-
-  lines.push("## DOCUMENTED LEARNING (not professional incident experience)");
-  lines.push(`Checkpoint ${learningCheckpoint.date}: ${learningCheckpoint.stage} — ${learningCheckpoint.summary}`);
-  for (const note of labNotes) lines.push(`${note.title} (${note.status}, ${note.date}): ${note.summary} Source: ${note.source}`);
-  lines.push("Planned study is not completed work. Do not claim real-world incidents or unverified lab results.");
-  lines.push("");
 
   // ── SKILLS ────────────────────────────────────────────────────────────────
   lines.push("## SKILLS");

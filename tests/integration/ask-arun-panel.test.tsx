@@ -76,8 +76,7 @@ describe("Ask Arun panel", () => {
     fireEvent.change(screen.getByLabelText(/type your message/i), { target: { value: "   " } });
 
     expect(screen.getByRole("button", { name: /send message/i })).toBeDisabled();
-    // History may be restored more than once; the regression is about message submission.
-    expect(fetchMock.mock.calls.some(([url]) => String(url).includes("/api/chat"))).toBe(false);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it("shows a friendly error when the API fails", async () => {

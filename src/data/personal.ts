@@ -7,18 +7,13 @@
  *   - All social URLs must match the verified public profiles.
  */
 
-import { HOME_URL, X_PROFILE_URL } from "@/data/site";
-import { projects } from "@/data/projects";
-import { certifications } from "@/data/certifications";
-import { labNotes } from "@/data/learning";
-
 export const personal = {
   name: "Arun Kumar",
-  headline: "Aspiring SOC Analyst & Cybersecurity Student",
-  bio: `BCA student at Parul University, developing practical SOC and Blue Team skills through networking, Linux labs, log analysis, and security-focused software projects. I document my learning in public and am working toward cybersecurity internship opportunities.`,
+  headline: "Cybersecurity Student & Developer",
+  bio: `BCA student building practical cybersecurity skills through Linux labs, networking experiments, secure development, and hands-on technical projects. Focused on becoming internship-ready through execution rather than theory alone.`,
   email: "arun.cyberx@gmail.com",
   location: "India",
-  website: HOME_URL,
+  website: "https://arunx.xyz",
   resumeUrl: "/resume.pdf",
 } as const;
 
@@ -42,11 +37,6 @@ export const socialLinks = {
       name: "Instagram",
       url: "https://www.instagram.com/arunx.xyz/",
       icon: "Instagram",
-    },
-    {
-      name: "X",
-      url: X_PROFILE_URL,
-      icon: "X",
     },
     {
       name: "Email",
@@ -77,9 +67,9 @@ export const typingRoles = [
 ] as const;
 
 export const stats = [
-  { label: "Featured projects", value: projects.length },
-  { label: "Certifications", value: certifications.filter((c) => c.status === "verified").length },
-  { label: "Learning notes", value: labNotes.length },
+  { label: "Projects Completed", value: 4 },
+  { label: "Certifications", value: 2 },
+  { label: "GitHub Repositories", value: 10 },
 ] as const;
 
 export const navLinks = [
@@ -87,7 +77,6 @@ export const navLinks = [
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
-  { label: "Labs", href: "#labs" },
   { label: "Certifications", href: "#certifications" },
   { label: "Resume", href: "#resume" },
   { label: "Contact", href: "#contact" },

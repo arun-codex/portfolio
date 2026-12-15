@@ -1,7 +1,7 @@
 #!/bin/bash
 test_q() {
   echo "Q: $1"
-  curl -s -L -X POST https://www.arunx.xyz/api/chat -H "Content-Type: application/json" -d "{\"message\": \"$1\"}" | jq -r .answer
+  curl -s -L -X POST https://arunx.xyz/api/chat -H "Content-Type: application/json" -d "{\"message\": \"$1\"}" | jq -r .answer
   echo "----------------"
 }
 test_q "What recent Instagram information do you currently have about Arun?"

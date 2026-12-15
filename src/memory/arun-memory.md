@@ -135,7 +135,7 @@ The portfolio focuses on cybersecurity, practical development, projects, technic
 
 Public portfolio:
 
-- https://www.arunx.xyz/
+- https://arunx.xyz
 
 ### C Programming Practice Suite
 
@@ -236,11 +236,10 @@ He learns by:
 
 ## Public Profiles
 
-- Portfolio: https://www.arunx.xyz/
+- Portfolio: https://arunx.xyz
 - GitHub: https://github.com/arun-codex
 - LinkedIn: https://www.linkedin.com/in/arun-codex/
 - Instagram: https://www.instagram.com/arunx.xyz/ (@arunx.xyz)
-- X: https://x.com/arunx_xyz (@arunx_xyz)
 - Email: arun.cyberx@gmail.com
 
 ## Public Portfolio Positioning

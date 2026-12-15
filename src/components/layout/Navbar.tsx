@@ -18,7 +18,6 @@ const cyberpunkNavLabels: Record<string, string> = {
   About: "02_ABOUT",
   Skills: "03_SKILLS",
   Projects: "04_PROJECTS",
-  Labs: "LABS",
   Certifications: "05_CERTS",
   Resume: "06_RESUME",
   Contact: "07_CONTACT",
@@ -49,13 +48,11 @@ function ThemeMenuControl({
   onClose: () => void;
 }) {
   const isLiquidGlass = theme === "liquid-glass";
-  const [winterMode, setWinterMode] = useState(false);
+  const [winterMode, setWinterMode] = useState(true);
 
   useEffect(() => {
     const saved = window.localStorage.getItem(WINTER_MODE_STORAGE_KEY);
     if (saved !== null) {
-      // Restore the stored opt-in preference after mount.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setWinterMode(saved === "true");
     }
   }, []);
@@ -350,7 +347,7 @@ export function Navbar() {
 
           {/* Desktop Nav Links */}
           <div
-            className="hidden lg:flex"
+            className="hidden md:flex"
             style={{ alignItems: "center", gap: "0rem" }}
           >
             {navLinks.map((link) => {
@@ -397,7 +394,7 @@ export function Navbar() {
               />
             )}
             <button
-              className="flex lg:hidden"
+              className="flex md:hidden"
               onClick={() => setMobileOpen(!mobileOpen)}
               style={{
                 fontFamily: "'JetBrains Mono', monospace",
@@ -493,7 +490,7 @@ export function Navbar() {
         </a>
 
         {/* Desktop Nav */}
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-3">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -529,7 +526,7 @@ export function Navbar() {
         </div>
 
         {/* Mobile Controls */}
-        <div className="flex lg:hidden items-center gap-2">
+        <div className="flex md:hidden items-center gap-2">
           {mounted && (
             <ThemeMenuControl
               theme={theme}
@@ -560,7 +557,7 @@ export function Navbar() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 top-16 bg-black/50 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 top-16 bg-black/50 backdrop-blur-sm md:hidden"
               onClick={() => setMobileOpen(false)}
             />
             <motion.div
@@ -568,7 +565,7 @@ export function Navbar() {
               initial="closed"
               animate="open"
               exit="closed"
-              className="fixed top-16 right-0 bottom-0 w-72 lg:hidden p-6 flex flex-col gap-2"
+              className="fixed top-16 right-0 bottom-0 w-72 md:hidden p-6 flex flex-col gap-2"
               style={{ background: "var(--bg-surface)", borderLeft: "1px solid var(--border-subtle)" }}
             >
               {mounted && (

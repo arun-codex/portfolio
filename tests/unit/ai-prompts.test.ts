@@ -26,11 +26,8 @@ describe("AI Prompts", () => {
         activities: [
           {
             source: "instagram",
-            type: "post",
+            id: "ig-123",
             title: "Recent post about cybersecurity",
-            description: null,
-            url: null,
-            metadata: {},
             timestamp: new Date().toISOString(),
           }
         ],
@@ -60,11 +57,8 @@ describe("AI Prompts", () => {
     recentActivity: [
       {
         source: "instagram",
-        type: "post",
+        id: "ig-123",
         title: "Recent post about cybersecurity",
-        description: null,
-        url: null,
-        metadata: {},
         timestamp: new Date().toISOString(),
       }
     ],

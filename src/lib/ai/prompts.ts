@@ -19,7 +19,6 @@
 
 import { serializePortfolioContext, getPortfolioContext } from "@/lib/portfolio-context";
 import { loadMemoryContext } from "@/lib/ai/memory-context";
-import { HOME_URL } from "@/data/site";
 
 /* ── Base system prompt ────────────────────────────────────────────────────── */
 
@@ -34,7 +33,7 @@ You may ONLY discuss:
 - His verified projects
 - His verified certifications
 - His public GitHub repositories
-- His resume and portfolio website (${HOME_URL})
+- His resume and portfolio website (https://arunx.xyz)
 - His public contact information
 - His recent public activity synchronized from live sources (e.g. GitHub, Website)
 

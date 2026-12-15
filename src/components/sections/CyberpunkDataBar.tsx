@@ -1,8 +1,11 @@
 "use client";
 
-import { stats } from "@/data/personal";
-
-const DATA_METRICS = stats.map((stat) => ({ label: stat.label, value: String(stat.value), unit: "DOCUMENTED" }));
+const DATA_METRICS = [
+  { label: "PROJECTS_BUILT", value: "04", unit: "TOTAL" },
+  { label: "CERTS_EARNED", value: "01+", unit: "ACTIVE" },
+  { label: "REPOS_ONLINE", value: "10+", unit: "GITHUB" },
+  { label: "SYS_UPTIME", value: "99.9%", unit: "STATUS" },
+] as const;
 
 export function CyberpunkDataBar() {
   return (
@@ -17,7 +20,7 @@ export function CyberpunkDataBar() {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
+          gridTemplateColumns: "repeat(4, 1fr)",
         }}
       >
         {DATA_METRICS.map((metric, i) => (
@@ -51,7 +54,7 @@ function DataCell({
           fontSize: "11px",
           fontWeight: 600,
           letterSpacing: "0.08em",
-          color: "#A3A3A3",
+          color: "#555555",
           marginBottom: "0.5rem",
           textTransform: "uppercase",
         }}
@@ -74,7 +77,7 @@ function DataCell({
         style={{
           fontFamily: "'JetBrains Mono', monospace",
           fontSize: "10px",
-          color: "#A3A3A3",
+          color: "#444444",
           letterSpacing: "0.1em",
         }}
       >

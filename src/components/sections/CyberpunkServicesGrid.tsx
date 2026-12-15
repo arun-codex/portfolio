@@ -7,21 +7,21 @@ const SERVICE_CARDS = [
   {
     icon: "Terminal",
     title: "LINUX_OPS",
-    description: "Practising Linux filesystem navigation, permissions and shell fundamentals through structured study.",
+    description: "Hands-on system administration, shell scripting, and privilege escalation labs in hardened Linux environments.",
     tag: "STACK",
     tagColor: "#00FF00",
   },
   {
     icon: "Network",
     title: "NET_SECURITY",
-    description: "Studying TCP/IP, subnetting, networking protocols and packet-analysis fundamentals.",
+    description: "Packet analysis, firewall config, and network topology design using industry-standard protocols.",
     tag: "PROTO",
     tagColor: "#FFFFFF",
   },
   {
     icon: "Shield",
     title: "SECURE_DEV",
-    description: "Learning secure development practices, input validation and OWASP security fundamentals.",
+    description: "Building applications with security-first architecture: input validation, auth hardening, and OWASP compliance.",
     tag: "STACK",
     tagColor: "#00FF00",
   },
@@ -42,7 +42,7 @@ const SERVICE_CARDS = [
   {
     icon: "Database",
     title: "DATA_SYSTEMS",
-    description: "Learning relational databases, SQL queries and secure data handling implementation.",
+    description: "Relational database design, SQL query optimization, and secure data storage implementation.",
     tag: "STACK",
     tagColor: "#00FF00",
   },

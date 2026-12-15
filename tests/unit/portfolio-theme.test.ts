@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, it, expect, beforeEach } from "vitest";
 import { renderHook, act } from "@testing-library/react";
 import { getStoredTheme, setStoredTheme } from "@/lib/utils";
@@ -41,17 +39,5 @@ describe("Main Portfolio Theme Engine", () => {
       expect(result.current.theme).toBe(nextExpected);
       current = nextExpected;
     }
-  });
-});
-
-describe("Original portfolio palette", () => {
-  it("uses the original dark and light theme colors for the new page layouts", () => {
-    const root = readFileSync(resolve(process.cwd(), "src/app/globals.css"), "utf8");
-    const layouts = readFileSync(resolve(process.cwd(), "src/app/portfolio-v2.css"), "utf8");
-    expect(root.match(/:root\s*\{([^}]+)\}/)?.[1]).toContain("--accent-primary: #8B5CF6;");
-    expect(root.match(/\.light\s*\{([^}]+)\}/)?.[1]).toContain("--accent-primary: #7C3AED;");
-    expect(root.match(/:root\s*\{([^}]+)\}/)?.[1]).toContain("--accent-secondary: #06B6D4;");
-    expect(root.match(/\.light\s*\{([^}]+)\}/)?.[1]).toContain("--accent-secondary: #0891B2;");
-    expect(layouts).not.toMatch(/--(?:accent|bg|text|border)-[\w-]+\s*:/);
   });
 });

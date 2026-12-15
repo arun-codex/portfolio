@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { SITEMAP_URL } from "@/data/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -10,6 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/"],
       },
     ],
-    sitemap: SITEMAP_URL,
+    sitemap: "https://arunx.xyz/sitemap.xml",
+    host: "https://arunx.xyz",
   };
 }

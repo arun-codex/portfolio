@@ -9,7 +9,6 @@ const iconMap: Record<string, React.ReactNode> = {
   Linkedin: <Linkedin size={18} />,
   Instagram: <Instagram size={18} />,
   Mail: <Mail size={18} />,
-  X: <span className="font-bold text-lg" aria-hidden="true">𝕏</span>,
 };
 
 export function Footer() {
