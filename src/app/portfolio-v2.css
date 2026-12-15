@@ -1,27 +1,11 @@
-/* Portfolio's professional design layer. The existing alternate themes remain available. */
-:root:not(.light):not(.cyberpunk):not(.terminal):not(.colobus):not(.liquid-glass) {
-  --bg-primary: #0b1219; --bg-surface: #111d27; --bg-surface-hover: #172733;
-  --bg-glass: #111d27; --bg-glass-hover: #172733;
-  --accent-primary: #076b79; --accent-primary-hover: #085561;
-  --accent-primary-glow: rgba(50, 200, 210, .12); --accent-secondary: #78e2e5;
-  --text-primary: #edf5f7; --text-secondary: #b1c2cc; --text-muted: #8da3ae;
-  --border-subtle: #2a3e4b; --border-hover: #50717f; --border-accent: #376e78;
-}
-.light {
-  --bg-primary: #f8fafb; --bg-surface: #fff; --bg-surface-hover: #eaf2f4;
-  --bg-glass: #fff; --bg-glass-hover: #f1f5f6;
-  --accent-primary: #086775; --accent-primary-hover: #07535d;
-  --accent-primary-glow: rgba(8, 103, 117, .07); --accent-secondary: #086775;
-  --text-primary: #152733; --text-secondary: #425763; --text-muted: #596e79;
-  --border-subtle: #d5e1e5; --border-hover: #9eb4be; --border-accent: #8bb9c0;
-}
+/* Shared portfolio layouts use the original theme tokens in globals.css. */
 .portfolio-wrap {width: min(100%, 1120px); margin-inline: auto;}
 .portfolio-hero { padding-top: clamp(116px, 13vw, 162px); padding-bottom: 54px; border-bottom: 1px solid var(--border-subtle); }
 .portfolio-hero-grid {display:grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px,.75fr); align-items:center; gap:clamp(32px,6vw,96px);}
 .portfolio-availability {display:inline-flex; align-items:center; gap:9px; font-size:.875rem; font-weight:600; color:var(--accent-secondary); margin:0 0 24px;}
 .portfolio-availability span {width:9px;height:9px;border-radius:50%;background:var(--accent-secondary);box-shadow:0 0 0 4px var(--accent-primary-glow);}
 .portfolio-name {font-family:var(--font-inter), system-ui, sans-serif; color:var(--text-primary);font-size:clamp(3rem,6.4vw,5.4rem);font-weight:750;letter-spacing:-.06em;line-height:1.01;margin-bottom:16px;}
-.portfolio-role {font-size:clamp(1.3rem,2.5vw,1.9rem);font-weight:550;line-height:1.25;letter-spacing:-.025em;color:var(--accent-secondary);max-width:30ch;}
+.portfolio-role {font-size:clamp(1.3rem,2.5vw,1.9rem);font-weight:550;line-height:1.25;letter-spacing:-.025em;color:var(--text-secondary);max-width:30ch;}
 .portfolio-intro {font-size:1.045rem;line-height:1.8;max-width:59ch;color:var(--text-secondary);margin:20px 0 28px;}
 .portfolio-actions {display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
 .portfolio-primary,.portfolio-secondary {display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:12px 20px;border-radius:9px;font-weight:650;font-size:.9rem;transition:background .18s,border-color .18s;}

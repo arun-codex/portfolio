@@ -29,7 +29,7 @@ export function SkillCard({ name, icon, index, url }: SkillCardProps) {
       >
         <IconComponent
           size={20}
-          style={{ color: "var(--accent-secondary)" }}
+          style={{ color: "var(--accent-primary)" }}
           aria-hidden="true"
         />
       </div>

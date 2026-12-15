@@ -34,7 +34,7 @@ export function SectionHeading({
     >
       <span
         className="inline-block font-mono text-sm font-medium tracking-wider uppercase mb-3"
-        style={{ color: "var(--accent-secondary)" }}
+        style={{ color: "var(--accent-primary)" }}
       >
         {title}
       </span>
