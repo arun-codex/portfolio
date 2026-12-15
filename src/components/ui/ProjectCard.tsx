@@ -1,121 +1,29 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { fadeInUp, cardHover, cardTap } from "@/lib/animations";
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight, BookOpen, Code2 } from "lucide-react";
 import { Github } from "@/components/ui/SocialIcons";
 import Image from "next/image";
 import type { Project } from "@/data/projects";
 
-interface ProjectCardProps {
-  project: Project;
-  index: number;
-}
-
-export function ProjectCard({ project, index }: ProjectCardProps) {
+export function ProjectCard({ project, headingLevel = 3 }: { project: Project; index?: number; headingLevel?: 2 | 3 }) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
-    <motion.article
-      variants={fadeInUp}
-      custom={index}
-      whileHover={cardHover}
-      whileTap={cardTap}
-      layout
-      className="glass rounded-[var(--radius-lg)] overflow-hidden group"
-    >
-      {/* Project Image */}
-      <div className="relative h-48 overflow-hidden" style={{ background: "var(--bg-surface)" }}>
-        <Image
-          src={project.image}
-          alt={`Screenshot of ${project.title}`}
-          fill
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-        />
-        <div
-          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3"
-          style={{ background: "rgba(11, 15, 20, 0.8)" }}
-        >
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center w-10 h-10 rounded-full transition-colors"
-              style={{
-                background: "var(--bg-glass)",
-                color: "var(--text-primary)",
-                border: "1px solid var(--border-subtle)",
-              }}
-              aria-label={`View ${project.title} on GitHub`}
-            >
-              <Github size={18} />
-            </a>
-          )}
-          {project.liveDemo && (
-            <a
-              href={project.liveDemo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center w-10 h-10 rounded-full transition-colors"
-              style={{
-                background: "var(--accent-primary)",
-                color: "#ffffff",
-              }}
-              aria-label={`View live demo of ${project.title}`}
-            >
-              <ExternalLink size={18} />
-            </a>
-          )}
+    <article id={project.id} className="portfolio-project">
+      {project.image ? (
+        <div className="portfolio-project-image"><Image src={project.image} alt={`Illustration of ${project.title}`} fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" /></div>
+      ) : (
+        <div className="portfolio-project-placeholder"><BookOpen size={44} strokeWidth={1.3} aria-hidden="true" /><strong>{project.title}</strong><span>Cybersecurity learning platform</span></div>
+      )}
+      <div className="portfolio-project-body">
+        <div className="portfolio-project-meta"><span>{project.category}</span>{project.status && <span>{project.status}</span>}</div>
+        <Heading>{project.title}</Heading>
+        <p>{project.description}</p>
+        <div className="portfolio-project-learned"><Code2 size={17} aria-hidden="true" /><div><strong>What I learned</strong><p>{project.learned}</p></div></div>
+        <ul className="portfolio-tags" aria-label="Technologies">{project.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
+        <div className="portfolio-project-links">
+          {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={project.github === "https://github.com/arun-codex" ? `Browse Arun’s GitHub profile for ${project.title}` : `View ${project.title} on GitHub`}><Github size={17} aria-hidden="true" /> {project.github === "https://github.com/arun-codex" ? "GitHub profile" : "Source"} <ArrowUpRight size={14} aria-hidden="true" /></a>}
+          {project.liveDemo && <a href={project.liveDemo} target="_blank" rel="noopener noreferrer" aria-label={`View live demo of ${project.title}`}>Live demo <ArrowUpRight size={14} aria-hidden="true" /></a>}
+          {project.archiveGithub && <a href={project.archiveGithub} target="_blank" rel="noopener noreferrer">Earlier learning repo <ArrowUpRight size={14} aria-hidden="true" /></a>}
         </div>
       </div>
-
-      {/* Content */}
-      <div className="p-6">
-        <h3
-          className="text-lg font-semibold mb-2"
-          style={{ color: "var(--text-primary)" }}
-        >
-          {project.title}
-        </h3>
-        <p
-          className="text-sm leading-relaxed mb-4"
-          style={{ color: "var(--text-secondary)" }}
-        >
-          {project.description}
-        </p>
-
-        {/* What I learned */}
-        {project.learned && (
-          <div
-            className="text-xs font-mono px-3 py-2 rounded-[var(--radius-sm)] mb-4 leading-relaxed"
-            style={{
-              background: "var(--accent-primary-glow)",
-              color: "var(--text-secondary)",
-              border: "1px solid var(--border-accent)",
-            }}
-          >
-            <span style={{ color: "var(--accent-secondary)" }}>{"// learned: "}</span>
-            {project.learned}
-          </div>
-        )}
-
-        {/* Tech Stack */}
-        <div className="flex flex-wrap gap-2">
-          {project.skills.map((skill) => (
-            <span
-              key={skill}
-              className="text-xs font-mono px-2.5 py-1 rounded-full"
-              style={{
-                background: "var(--accent-primary-glow)",
-                color: "var(--accent-primary)",
-                border: "1px solid var(--border-accent)",
-              }}
-            >
-              {skill}
-            </span>
-          ))}
-        </div>
-      </div>
-    </motion.article>
+    </article>
   );
 }

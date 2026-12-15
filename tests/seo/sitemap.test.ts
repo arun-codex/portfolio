@@ -3,8 +3,8 @@ import sitemap from "@/app/sitemap";
 import { HOME_URL, SITE_ORIGIN } from "@/data/site";
 
 describe("SEO Sitemap Configuration", () => {
-  it("lists only the canonical homepage with no synthetic modification time", () => {
-    expect(sitemap()).toEqual([{ url: HOME_URL }]);
+  it("lists all published canonical pages with no synthetic modification time", () => {
+    expect(sitemap()).toEqual([HOME_URL, `${SITE_ORIGIN}/projects`, `${SITE_ORIGIN}/labs`, `${SITE_ORIGIN}/journey`].map((url) => ({ url })));
   });
 
   it("uses the exact production origin and HTTPS", () => {

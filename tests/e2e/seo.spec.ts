@@ -76,7 +76,7 @@ test("served HTML, sitemap and robots agree on the approved canonical homepage",
     };
   }, xml);
   expect(sitemap.parseErrors).toBe(0);
-  expect(sitemap.urls).toEqual([canonicalUrl]);
+  expect(sitemap.urls).toEqual([canonicalUrl, `${SITE_ORIGIN}/projects`, `${SITE_ORIGIN}/labs`, `${SITE_ORIGIN}/journey`]);
   expect(sitemap.extraFields).toBe(0);
 
   const robotsResponse = await request.get("/robots.txt");

@@ -15,7 +15,7 @@ describe("SEO Canonical & URL Integrity", () => {
     const canonical = metadata.alternates?.canonical;
     expect(typeof canonical).toBe("string");
     expect(new URL(String(canonical), metadata.metadataBase ?? HOME_URL).href).toBe(HOME_URL);
-    expect(sitemap().map((entry) => entry.url)).toEqual([HOME_URL]);
+    expect(sitemap().map((entry) => entry.url)).toContain(HOME_URL);
     expect(metadata.openGraph?.url).toBe(HOME_URL);
     expect(personal.website).toBe(HOME_URL);
     expect(projects.find((p) => p.id === "portfolio-website")?.liveDemo).toBe(HOME_URL);

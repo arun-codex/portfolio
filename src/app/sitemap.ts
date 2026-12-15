@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
-import { HOME_URL } from "@/data/site";
+import { SITE_ORIGIN } from "@/data/site";
+import { publicRoutes } from "@/data/learning";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Add lastModified only when a reliable significant-content update date is available.
-  return [{ url: HOME_URL }];
+  // Only published, canonical content pages; no fabricated modification dates.
+  return publicRoutes.map(({ path }) => ({ url: `${SITE_ORIGIN}${path}` }));
 }

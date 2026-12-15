@@ -17,7 +17,7 @@ export function SectionHeading({
   subtitle,
   className,
   align = "center",
-  animateOnScroll = true,
+  animateOnScroll = false,
 }: SectionHeadingProps) {
   return (
     <motion.div
@@ -34,7 +34,7 @@ export function SectionHeading({
     >
       <span
         className="inline-block font-mono text-sm font-medium tracking-wider uppercase mb-3"
-        style={{ color: "var(--accent-primary)" }}
+        style={{ color: "var(--accent-secondary)" }}
       >
         {title}
       </span>

@@ -95,7 +95,7 @@ Sitemap: https://www.arunx.xyz/sitemap.xml
 - The nonstandard `Host` directive is intentionally omitted.
 
 ### Dynamic `sitemap.ts` ([src/app/sitemap.ts](../src/app/sitemap.ts))
-- Generates XML with the single canonical homepage `https://www.arunx.xyz/`.
+- Generates XML with the canonical homepage `https://www.arunx.xyz/` and the published `/projects`, `/labs`, and `/journey` pages. Each has its own canonical and social metadata.
 - Omits `lastModified` until a reliable significant-content update date is available. Do not use build/request time as a substitute. Google ignores `changefreq` and `priority`.
 - Do not list redirects, API routes, hash links, or obsolete PDFs as indexable pages.
 
@@ -103,7 +103,7 @@ Sitemap: https://www.arunx.xyz/sitemap.xml
 
 ## 6. Structured Data (JSON-LD)
 
-Implemented as a unified `@graph` in [src/app/layout.tsx](../src/app/layout.tsx):
+Implemented as a unified homepage-only `@graph` in [src/components/ProfileStructuredData.tsx](../src/components/ProfileStructuredData.tsx):
 
 1. **`WebSite`**:
    - Declares website name, description, canonical URL, and references publisher (`#person`).
@@ -199,3 +199,11 @@ Local/CI checks: `npm run test:seo`, `npm run build`, and `npx playwright test t
    - Never expose API keys or environment variables in JSON-LD or meta tags.
 
 References: [Google canonicalization](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls), [sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), [robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt), [Search Console Help](https://support.google.com/webmasters/).
+
+### ArunX portfolio content refresh (December 15, 2026)
+
+- `/projects`: public project cards with directly visible repository/demo links, including CyberTube and the current SOC learning repository.
+- `/labs`: curated public learning notes. A study note is not a verified completed practical lab or an actual incident.
+- `/journey`: dated learning checkpoint with completed, in-progress and planned milestones kept distinct.
+- The homepage links to all three routes. Each has unique title, description, self-canonical and Open Graph URL. The `ProfilePage` graph is emitted only on the homepage.
+- After owner-approved deployment, submit the updated sitemap, inspect each new URL and compare Search Console performance by page over equivalent date windows. No performance results or indexing success are assumed.

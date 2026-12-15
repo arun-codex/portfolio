@@ -1,49 +1,17 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { fadeInLeft, fadeInRight, staggerContainer } from "@/lib/animations";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { personal, brandTagline, stats } from "@/data/personal";
 import { Target, BookOpen, Shield } from "lucide-react";
 
-function AnimatedCounter({ value, label }: { value: number; label: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!isInView) return;
-    if (value === 0) return;
-    let current = 0;
-    const step = Math.max(1, Math.floor(value / 30));
-    const interval = setInterval(() => {
-      current += step;
-      if (current >= value) {
-        setCount(value);
-        clearInterval(interval);
-      } else {
-        setCount(current);
-      }
-    }, 40);
-    return () => clearInterval(interval);
-  }, [isInView, value]);
-
+function Stat({ value, label }: { value: number; label: string }) {
   return (
-    <div ref={ref} className="text-center">
-      <div
-        className="text-3xl font-bold font-mono"
-        style={{ color: "var(--accent-primary)" }}
-      >
-        {count}+
-      </div>
-      <div
-        className="text-xs mt-1"
-        style={{ color: "var(--text-secondary)" }}
-      >
-        {label}
-      </div>
+    <div className="text-center">
+      <div className="text-3xl font-bold font-mono" style={{ color: "var(--accent-secondary)" }}>{value}</div>
+      <div className="text-xs mt-1" style={{ color: "var(--text-secondary)" }}>{label}</div>
     </div>
   );
 }
@@ -56,9 +24,8 @@ export function About() {
 
         <motion.div
           variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
+          initial={false}
+          animate="visible"
           className="grid lg:grid-cols-2 gap-12 items-start"
         >
           {/* Bio */}
@@ -76,7 +43,7 @@ export function About() {
                   className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-sm)] shrink-0 mt-0.5"
                   style={{ background: "var(--accent-primary-glow)" }}
                 >
-                  <Target size={16} style={{ color: "var(--accent-primary)" }} />
+                  <Target size={16} style={{ color: "var(--accent-secondary)" }} />
                 </div>
                 <div>
                   <h3
@@ -118,7 +85,7 @@ export function About() {
                   className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-sm)] shrink-0 mt-0.5"
                   style={{ background: "var(--accent-primary-glow)" }}
                 >
-                  <Shield size={16} style={{ color: "var(--accent-primary)" }} />
+                  <Shield size={16} style={{ color: "var(--accent-secondary)" }} />
                 </div>
                 <div>
                   <h3
@@ -141,7 +108,7 @@ export function About() {
             <GlassCard hover={false} glow>
               <div className="grid grid-cols-3 gap-6">
                 {stats.map((stat) => (
-                  <AnimatedCounter
+                  <Stat
                     key={stat.label}
                     value={stat.value}
                     label={stat.label}
@@ -155,17 +122,17 @@ export function About() {
                 className="text-sm font-mono leading-relaxed"
                 style={{ color: "var(--text-secondary)" }}
               >
-                <span style={{ color: "var(--accent-primary)" }}>const</span>{" "}
+                <span style={{ color: "var(--accent-secondary)" }}>const</span>{" "}
                 <span style={{ color: "var(--accent-secondary)" }}>arun</span> = {`{`}
                 <br />
                 &nbsp;&nbsp;status:{" "}
-                <span style={{ color: "var(--accent-primary)" }}>&quot;actively learning&quot;</span>,
+                <span style={{ color: "var(--accent-secondary)" }}>&quot;actively learning&quot;</span>,
                 <br />
                 &nbsp;&nbsp;seeking:{" "}
-                <span style={{ color: "var(--accent-primary)" }}>&quot;cybersecurity internship&quot;</span>,
+                <span style={{ color: "var(--accent-secondary)" }}>&quot;cybersecurity internship&quot;</span>,
                 <br />
                 &nbsp;&nbsp;approach:{" "}
-                <span style={{ color: "var(--accent-primary)" }}>&quot;execution over theory&quot;</span>
+                <span style={{ color: "var(--accent-secondary)" }}>&quot;execution over theory&quot;</span>
                 <br />
                 {`}`};
               </p>

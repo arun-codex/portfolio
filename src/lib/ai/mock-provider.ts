@@ -12,15 +12,24 @@
  */
 
 import { type AIProvider, type AIMessage, type AIResponse } from "./provider";
-import { HOME_URL, X_HANDLE, X_PROFILE_URL } from "@/data/site";
+import { HOME_URL, SITE_ORIGIN, X_HANDLE, X_PROFILE_URL } from "@/data/site";
+import { learningCheckpoint } from "@/data/learning";
 
 /* ── Response library ─────────────────────────────────────────────────────── */
 
 const MOCK_RESPONSES: Array<{ keywords: string[]; answer: string }> = [
   {
+    keywords: ["cybertube"],
+    answer: "CyberTube is Arun's cybersecurity education platform under active development. It brings together guided courses, practical labs and study resources. See the [public repository](https://github.com/arun-codex/CyberTube) for source and implementation details; production features may differ.",
+  },
+  {
+    keywords: ["learning journey", "learning progress", "soc progress", "lab notes", "day 8"],
+    answer: `Recorded checkpoint (${learningCheckpoint.date}): ${learningCheckpoint.stage}. ${learningCheckpoint.summary} See Arun's [learning journey](${SITE_ORIGIN}/journey) and [lab notes](${SITE_ORIGIN}/labs). These are documented study and practice, not professional incident experience.`,
+  },
+  {
     keywords: ["project", "build", "built", "made", "created", "work"],
     answer:
-      "Arun has built several hands-on technical projects:\n\n- **Linux Access Control Simulation** (Security) — Simulated real-world Linux permission systems using `chmod`, user roles, and file access management.\n- **Weather UI Dashboard** (Web) — A React + Next.js weather app with 7-day forecasts and saved cities, deployed on Vercel.\n- **System Programming Practice Toolkit** (Programming) — C programs covering arrays, loops, file handling, and low-level fundamentals.\n- **AI Workflow Exploration** (AI) — Experiments with prompt engineering and AI-powered productivity systems.\n- **Personal Portfolio Website** (Web) — This very site, built with Next.js and deployed with Vercel.\n\nYou can explore Arun's code on [GitHub](https://github.com/arun-codex).",
+      "Arun documents his learning and builds hands-on technical projects:\n\n- **Cybersecurity Journey** — documented SOC / Blue Team learning, in progress.\n- **CyberTube** — cybersecurity education platform under active development.\n- **Linux Access Control Simulation** (Security) — Simulated real-world Linux permission systems using `chmod`, user roles, and file access management.\n- **Weather UI Dashboard** (Web) — A React + Next.js weather app with 7-day forecasts and saved cities, deployed on Vercel.\n- **System Programming Practice Toolkit** (Programming) — C programs covering arrays, loops, file handling, and low-level fundamentals.\n- **AI Workflow Exploration** (AI) — Experiments with prompt engineering and AI-powered productivity systems.\n- **Personal Portfolio Website** (Web) — This very site, built with Next.js and deployed with Vercel.\n\nYou can explore Arun's code on [GitHub](https://github.com/arun-codex).",
   },
   {
     keywords: ["skill", "tech", "know", "language", "tool", "stack", "use"],

@@ -29,8 +29,8 @@ export function Contact() {
 
         <motion.div
           variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
+          initial={false}
+          animate="visible"
           viewport={{ once: true, margin: "-100px" }}
           className="grid lg:grid-cols-2 gap-12"
         >

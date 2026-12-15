@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
 import React from "react";
-import RootLayout from "@/app/layout";
+import { ProfileStructuredData } from "@/components/ProfileStructuredData";
 import { renderToString } from "react-dom/server";
 import { HOME_URL, SITE_ORIGIN, X_PROFILE_URL } from "@/data/site";
 
 describe("SEO Structured Data (JSON-LD)", () => {
   it("renders valid JSON-LD with WebSite, ProfilePage, and Person entities", () => {
     const html = renderToString(
-      React.createElement(RootLayout, null, React.createElement("div", null, "child"))
+      React.createElement(ProfileStructuredData)
     );
 
     const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
@@ -61,7 +61,7 @@ describe("SEO Structured Data (JSON-LD)", () => {
   });
 
   it("does not expose private secrets or fake credentials in structured data", () => {
-    const html = renderToString(React.createElement(RootLayout, null, null));
+    const html = renderToString(React.createElement(ProfileStructuredData));
     expect(html).not.toContain("GEMINI");
     expect(html).not.toContain("SECRET");
     expect(html).not.toContain("TOKEN");
