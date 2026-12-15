@@ -1,0 +1,66 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { hasVisitedBefore } from "@/lib/utils";
+
+const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!?#$%&<>{}[]";
+const FRAME_MS = 45;
+const FRAME_COUNT = 28;
+
+export function ScrambleText({ text }: { text: string }) {
+  const [scrambled, setScrambled] = useState<string | null>(null);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (preference.matches) return;
+
+    let timer: number | undefined;
+    let frame = 0;
+    const reveal = () => {
+      if (preference.matches || frame >= FRAME_COUNT) {
+        setScrambled(null);
+        return;
+      }
+
+      const resolved = Math.floor((frame / FRAME_COUNT) * text.length);
+      // Preserve whitespace and resolve the real characters from left to right.
+      setScrambled(
+        Array.from(text, (character, index) =>
+          index < resolved || /\s/.test(character)
+            ? character
+            : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]
+        ).join("")
+      );
+
+      frame += 1;
+      timer = window.setTimeout(reveal, FRAME_MS);
+    };
+
+    // On the first visit, wait until the existing splash screen has closed.
+    timer = window.setTimeout(reveal, hasVisitedBefore() ? 100 : 800);
+
+    const stopOnReducedMotion = () => {
+      if (!preference.matches) return;
+      window.clearTimeout(timer);
+      setScrambled(null);
+    };
+    preference.addEventListener("change", stopOnReducedMotion);
+
+    return () => {
+      window.clearTimeout(timer);
+      preference.removeEventListener("change", stopOnReducedMotion);
+    };
+  }, [text]);
+
+  return (
+    <span className="relative block">
+      {/* Keep the real text in the document, reserving its exact layout. */}
+      <span className={scrambled === null ? undefined : "opacity-0 motion-reduce:opacity-100"}>{text}</span>
+      {scrambled !== null && (
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden select-none motion-reduce:hidden">
+          {scrambled}
+        </span>
+      )}
+    </span>
+  );
+}

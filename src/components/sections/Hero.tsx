@@ -5,6 +5,7 @@ import { fadeInUp, fadeInLeft, staggerContainer } from "@/lib/animations";
 import { personal, typingRoles, socialLinks } from "@/data/personal";
 import { Button } from "@/components/ui/Button";
 import { TypeWriter } from "@/components/ui/TypeWriter";
+import { ScrambleText } from "@/components/ui/ScrambleText";
 import { AnimatedGrid } from "@/components/ui/AnimatedGrid";
 import { Download, ArrowDown, Mail } from "lucide-react";
 import Image from "next/image";
@@ -64,7 +65,7 @@ export function Hero() {
               className="text-xl sm:text-2xl font-medium mb-3"
               style={{ color: "var(--text-secondary)" }}
             >
-              {personal.headline}
+              <ScrambleText text={personal.headline} />
             </h2>
 
             {/* Typewriter */}
