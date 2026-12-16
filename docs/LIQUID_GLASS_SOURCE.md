@@ -4,7 +4,8 @@ Only the `liquid-glass` theme opts into the material system. The portfolio's
 existing content, navigation links and other themes are preserved.
 
 - Ordinary content uses opaque, readable surfaces. Glass is reserved for
-  navigation, theme popovers, the mobile drawer and assistant controls.
+  navigation, action buttons, social controls, theme popovers, the mobile drawer and assistant controls.
+  The original blue-pearl hero wallpaper gives clear glass something to refract; the text itself is unboxed.
 - The rounded-rectangle lens displacement map is generated locally at control
   size, only on supporting Chromium browsers. It uses an inward rim field
   with a neutral centre. There is no external runtime, DOM cloning, or

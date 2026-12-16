@@ -505,6 +505,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
+              aria-current={activeId === link.href.replace("#", "") ? "location" : undefined}
               className={cn(
                 "px-3 py-2 text-sm font-medium rounded-[var(--radius-sm)] transition-all duration-200",
                 activeId === link.href.replace("#", "")

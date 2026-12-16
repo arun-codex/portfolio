@@ -52,7 +52,7 @@ export function useLiquidRefraction<T extends HTMLElement>(enabled: boolean) {
       // Limit allocation; no scroll listeners or animation loops.
       if (!width || !height || width * height > 500_000) { clear(); return; }
       const radius = parseFloat(getComputedStyle(element).borderTopLeftRadius) || 0;
-      const bezel = Math.min(12, height / 4);
+      const bezel = Math.min(18, height / 3);
       const size = `${width}:${height}:${radius}`;
       if (size !== lastSize) {
         try {
@@ -69,7 +69,7 @@ export function useLiquidRefraction<T extends HTMLElement>(enabled: boolean) {
             node.setAttribute("width", String(width));
             node.setAttribute("height", String(height));
           }
-          displacement.setAttribute("scale", String(bezel * 1.2));
+          displacement.setAttribute("scale", String(bezel * 1.8));
           lastSize = size;
         } catch { clear(); return; }
       }

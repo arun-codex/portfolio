@@ -29,17 +29,23 @@
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
   --liquid-sheen: linear-gradient(180deg, #0068ce 0%, #0056b9 100%);
   --liquid-surface: #ffffff;
-  --liquid-chrome: rgba(251, 252, 255, 0.78);
-  --liquid-chrome-thick: rgba(251, 252, 255, 0.88);
-  --liquid-rim: inset 1px 1px 0 rgba(255,255,255,0.95), inset -1px -1px 0 rgba(255,255,255,0.60), inset 0 -2px 3px rgba(58,70,94,0.06);
-  --liquid-chrome-shadow: 0 8px 28px -16px rgba(38,58,89,0.34), var(--liquid-rim);
+  --liquid-chrome: rgba(255, 255, 255, 0.43);
+  --liquid-chrome-thick: rgba(255, 255, 255, 0.76);
+  --liquid-rim: inset 1px 2px 1px rgba(255,255,255,0.96),
+    inset -1px -2px 1px rgba(255,255,255,0.78),
+    inset 0 0 12px rgba(255,255,255,0.40),
+    inset 0 -5px 10px rgba(45,75,137,0.09);
+  --liquid-chrome-shadow: 0 12px 35px -12px rgba(25,50,101,0.29), 0 2px 6px rgba(33,54,102,0.08), var(--liquid-rim);
+  --liquid-lens-rim: linear-gradient(145deg, #fff 2%, rgba(255,255,255,0.6) 20%, rgba(255,255,255,0.04) 40%, rgba(255,255,255,0.13) 63%, #fff 96%);
 }
 
+/* Original luminous wallpaper; light centre keeps long-form text legible. */
 .liquid-glass body {
-  background: radial-gradient(ellipse at 14% 7%, #e0ebfc 0%, transparent 38%),
-    radial-gradient(ellipse at 88% 22%, #e8e6fb 0%, transparent 38%),
-    radial-gradient(ellipse at 21% 74%, #e8effb 0%, transparent 44%),
-    var(--bg-primary);
+  background:
+    radial-gradient(ellipse at 98% 2%, rgba(129,169,255,.60), transparent 38rem),
+    radial-gradient(ellipse at 0% 38%, rgba(155,211,242,.38), transparent 37rem),
+    radial-gradient(ellipse at 100% 72%, rgba(189,174,240,.39), transparent 42rem),
+    linear-gradient(165deg, #edf5ff 0%, #f5f4fb 36%, #edf4fb 72%, #f2f2f7 100%);
   color: var(--text-primary);
 }
 .liquid-glass h1, .liquid-glass h2, .liquid-glass h3 {
@@ -65,10 +71,29 @@
 /* Glass is reserved for interface controls, not content. */
 .liquid-glass [data-liquid-chrome], .liquid-glass .ask-arun-header {
   background: var(--liquid-chrome);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(255,255,255,.64);
   box-shadow: var(--liquid-chrome-shadow);
-  -webkit-backdrop-filter: saturate(180%) blur(28px);
-  backdrop-filter: var(--liquid-refraction, brightness(1)) saturate(180%) blur(28px);
+  -webkit-backdrop-filter: saturate(165%) blur(12px);
+  backdrop-filter: saturate(165%) blur(12px) var(--liquid-refraction, brightness(1));
+}
+
+/* The asymmetric specular edge is also visible in Safari/Firefox.
+   It is decorative and cannot intercept taps. */
+.liquid-glass [data-liquid-chrome]::before,
+.liquid-glass .liquid-button--ghost::before,
+.liquid-glass .liquid-button--outline::before,
+.liquid-glass #home a[aria-label]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: var(--liquid-lens-rim);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
 .liquid-glass [data-portfolio-navbar] {
@@ -82,13 +107,14 @@
 .liquid-glass [data-portfolio-navbar]::before { content: none; }
 .liquid-glass [data-portfolio-navbar] > nav {
   position: relative;
-  width: min(calc(100% - 24px), 76rem);
+  width: min(calc(100% - 32px), 76rem);
   max-width: none;
-  margin: 8px auto 0;
-  height: 56px;
-  padding-inline: 16px;
-  border-radius: 24px;
+  margin: 10px auto 0;
+  height: 58px;
+  padding-inline: 18px;
+  border-radius: 999px;
 }
+.liquid-glass [data-portfolio-navbar].glass > nav { background-color: rgba(255,255,255,.72); }
 .liquid-glass [data-portfolio-navbar] > nav::after {
   content: "";
   position: absolute;
@@ -100,14 +126,18 @@
 }
 .liquid-glass [data-portfolio-navbar] > nav > a { flex-shrink: 0; display: inline-flex; align-items: center; min-height: 44px; }
 .liquid-glass .portfolio-desktop-nav { gap: 3px; }
-.liquid-glass .portfolio-desktop-nav > a { padding-inline: 10px; border-radius: 16px; display: inline-flex; align-items: center; min-height: 44px; }
+.liquid-glass .portfolio-desktop-nav > a { padding-inline: 10px; border-radius: 999px; display: inline-flex; align-items: center; min-height: 44px; }
+.liquid-glass .portfolio-desktop-nav > a[aria-current="location"] {
+  background: rgba(255,255,255,.72);
+  box-shadow: inset 0 1px 1px #fff, 0 2px 9px rgba(44,65,100,.13);
+}
 .liquid-glass .liquid-theme-toggle {
   min-height: 44px;
-  border-radius: 16px;
-  background: rgba(255,255,255,0.58);
+  border-radius: 999px;
+  background: rgba(255,255,255,0.52);
   box-shadow: var(--liquid-rim);
 }
-.liquid-glass .liquid-theme-menu { background: var(--liquid-chrome-thick); border-radius: 20px; }
+.liquid-glass .liquid-theme-menu { background: var(--liquid-chrome-thick); border-radius: 26px; }
 .liquid-glass .liquid-theme-menu > div:first-child { text-transform: none; letter-spacing: normal; color: var(--text-muted); }
 .liquid-glass .liquid-theme-menu button { min-height: 44px; }
 .liquid-glass .liquid-theme-menu button:hover { background: var(--bg-surface-hover); }
@@ -128,22 +158,75 @@
 }
 
 /* Hero and content: keep the existing sections and photography, refine the treatment. */
-.liquid-glass #home { padding-block: clamp(100px, 12vw, 152px) 64px; min-height: min(900px, 100svh); }
+/* A clean editorial hero over a custom, dimensional blue/pearl wallpaper.
+   Two curved shapes remain behind the content instead of frosting the copy. */
+.liquid-glass #home {
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(132px, 12vw, 170px) 80px;
+  min-height: min(940px, 100svh);
+  background:
+    radial-gradient(ellipse at 5% 24%, #fff 0%, rgba(255,255,255,.75) 28%, transparent 62%),
+    radial-gradient(ellipse at 96% 23%, #a7c7fe 0%, transparent 62%),
+    linear-gradient(150deg, #f8fbff 20%, #e7f0ff 56%, #d9dcf8 85%, #edf4fb 100%);
+}
+.liquid-glass #home::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: clamp(460px, 67vw, 1080px);
+  aspect-ratio: 1.1;
+  right: -22%;
+  top: 2%;
+  border-radius: 43% 57% 66% 34% / 49% 38% 62% 51%;
+  transform: rotate(-28deg);
+  background:
+    radial-gradient(ellipse at 25% 24%, #fff 0%, rgba(255,255,255,.6) 18%, transparent 49%),
+    radial-gradient(ellipse at 76% 73%, #899fe1 0%, transparent 50%),
+    linear-gradient(135deg, #e7f6ff 2%, #a2d5f5 35%, #aebbf2 65%, #d4baf2 94%);
+  box-shadow: inset 2px 5px 8px rgba(255,255,255,.9), inset -12px -14px 38px rgba(62,93,168,.22), 0 22px 70px rgba(91,125,189,.18);
+  pointer-events: none;
+}
+.liquid-glass #home::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: clamp(340px, 51vw, 800px);
+  height: clamp(170px, 27vw, 380px);
+  bottom: -21%;
+  left: -16%;
+  transform: rotate(-24deg);
+  border-radius: 50%;
+  background: linear-gradient(155deg, rgba(255,255,255,.96), #d7ecfa 42%, #d0d4f0 75%);
+  box-shadow: inset 0 4px 10px #fff, 0 -12px 50px rgba(150,192,232,.18);
+  pointer-events: none;
+}
 .liquid-glass #home .grid-bg-animated, .liquid-glass .glow-dot { display: none; }
 .liquid-glass .portfolio-hero-content {
-  padding: clamp(24px, 5vw, 64px);
-  border-radius: var(--radius-xl);
-  background: var(--bg-surface);
-  border: 1px solid rgba(255,255,255,0.95);
-  box-shadow: 0 26px 66px -32px rgba(37, 59, 103, 0.26), inset 0 1px 0 #fff;
+  padding: clamp(22px, 4vw, 52px);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
-.liquid-glass #home h1 { font-size: clamp(2.65rem, 6vw, 4.8rem); font-weight: 750; line-height: 1.04; }
-.liquid-glass #home h2 { line-height: 1.35; }
-.liquid-glass .portfolio-hero-portrait { filter: drop-shadow(0 18px 26px rgba(40, 67, 115, 0.16)); }
-.liquid-glass .portfolio-hero-portrait > div:first-child { background: linear-gradient(135deg, #fff, #b8d8fb, #eee8fc) !important; }
+.liquid-glass #home h1 { font-size: clamp(3.1rem, 7vw, 5.6rem); font-weight: 750; line-height: 1.02; letter-spacing: -.065em; }
+.liquid-glass #home h2 { line-height: 1.35; letter-spacing: -.025em; }
+.liquid-glass #home p { text-wrap: pretty; }
+.liquid-glass .portfolio-hero-portrait { filter: drop-shadow(0 26px 32px rgba(40, 67, 115, 0.24)); }
+.liquid-glass .portfolio-hero-portrait > div:first-child {
+  background: linear-gradient(145deg, #fff 7%, #cfe9ff 32%, rgba(255,255,255,.3) 50%, #fdfaff 89%) !important;
+  padding: 7px !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.8), inset 1px 2px 4px #fff, inset -3px -5px 9px rgba(94,115,174,.22);
+}
+.liquid-glass .portfolio-hero-portrait > div:last-child { animation: none; opacity: .8; border-color: rgba(255,255,255,.65) !important; }
+/* Round, actually translucent social controls and buttons over the wallpaper. */
 .liquid-glass #home a[aria-label], .liquid-glass #contact a[aria-label], .liquid-glass footer a[aria-label] {
-  background: var(--liquid-surface);
-  box-shadow: 0 4px 12px -6px rgba(30, 49, 80, 0.2), inset 0 1px 0 #fff;
+  position: relative;
+  border-radius: 999px;
+  background: var(--liquid-chrome);
+  border-color: rgba(255,255,255,.75) !important;
+  box-shadow: var(--liquid-chrome-shadow);
+  -webkit-backdrop-filter: saturate(165%) blur(12px);
+  backdrop-filter: saturate(165%) blur(12px);
 }
 .liquid-glass #home .portfolio-hero-content > div:last-child { bottom: 12px; }
 .liquid-glass section:not(#home) { padding-block: clamp(56px, 8vw, 94px); }
@@ -162,24 +245,27 @@
 
 /* Glossy buttons and segmented filters retain visible focus and readable labels. */
 .liquid-glass .liquid-button {
-  min-height: 44px;
-  border-radius: 12px;
+  min-height: 48px;
+  border-radius: 999px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 .liquid-glass .liquid-button--primary {
-  background: var(--liquid-sheen);
-  border: 1px solid rgba(0, 79, 170, 0.38);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 6px 16px rgba(0,96,201,0.18);
+  background: linear-gradient(180deg, #0874d8 0%, #0066cc 46%, #0054b3 100%);
+  border: 1px solid rgba(255,255,255,.38);
+  box-shadow: inset 0 2px 2px rgba(255,255,255,.42), inset 0 -4px 7px rgba(0,47,116,.22), 0 10px 20px -6px rgba(0,96,201,.32);
 }
 .liquid-glass .liquid-button--primary:hover { background: linear-gradient(#005ec4, #004caa); }
 .liquid-glass .liquid-button--ghost, .liquid-glass .liquid-button--outline {
-  background: var(--liquid-surface);
-  border: 1px solid var(--border-subtle);
+  position: relative;
+  background: var(--liquid-chrome);
+  border: 1px solid rgba(255,255,255,.74);
   color: var(--text-primary);
-  box-shadow: inset 0 1px 0 #fff, 0 3px 8px rgba(44,65,100,0.06);
+  box-shadow: var(--liquid-chrome-shadow);
+  -webkit-backdrop-filter: saturate(165%) blur(12px);
+  backdrop-filter: saturate(165%) blur(12px);
 }
-.liquid-glass .liquid-button--ghost:hover, .liquid-glass .liquid-button--outline:hover { color: var(--accent-primary-hover); background: white; border-color: var(--border-hover); }
+.liquid-glass .liquid-button--ghost:hover, .liquid-glass .liquid-button--outline:hover { color: var(--accent-primary-hover); background: rgba(255,255,255,.74); border-color: #fff; }
 /* A neutral segmented track, with a raised opaque selection. */
 .liquid-glass [data-liquid-segmented] {
   width: fit-content;
@@ -187,13 +273,14 @@
   margin-inline: auto;
   gap: 3px;
   padding: 4px;
-  border-radius: 16px;
-  background: rgba(120,120,128,0.12);
+  border-radius: 28px;
+  background: rgba(117,136,177,.13);
+  box-shadow: inset 0 1px 4px rgba(44,65,100,.13), inset 0 -1px 0 rgba(255,255,255,.8);
 }
 .liquid-glass [data-liquid-segmented] button[aria-pressed] {
   flex: 1 1 auto;
   min-height: 44px;
-  border-radius: 12px;
+  border-radius: 999px;
   background: transparent !important;
   border: 1px solid transparent !important;
   box-shadow: none;
@@ -228,7 +315,8 @@
 .liquid-glass .terminal-body input { color: var(--text-primary) !important; }
 .liquid-glass .terminal-body .text-red-400 { color: #b42318; }
 .liquid-glass .ask-arun-fab {
-  background: rgba(229,240,255,0.86);
+  position: relative;
+  background: rgba(232,244,255,0.75);
   color: var(--accent-primary);
   border: 1px solid var(--border-accent);
   box-shadow: 0 9px 24px rgba(0,102,204,0.15), var(--liquid-rim);
@@ -241,9 +329,17 @@
 .liquid-glass .ask-arun-header-identity { min-width: 0; }
 .liquid-glass .ask-arun-backdrop { background: rgba(46,60,83,0.2); }
 
+@media (max-width: 1023px) {
+  .liquid-glass #home::before { top: auto; bottom: -10%; right: -25%; width: 96%; }
+  .liquid-glass #home::after { bottom: -15%; }
+}
 @media (max-width: 640px) {
-  .liquid-glass #home { padding-inline: 12px; padding-block: 92px 40px; min-height: auto; }
-  .liquid-glass .portfolio-hero-content { padding: 26px 16px 32px; }
+  .liquid-glass #home { padding-inline: 16px; padding-block: 114px 48px; min-height: auto; }
+  .liquid-glass #home::before { top: auto; bottom: -7%; right: -48%; opacity: .83; width: 138%; }
+  .liquid-glass #home::after { bottom: -17%; }
+  .liquid-glass .portfolio-hero-content { padding: 8px 6px 18px; }
+  .liquid-glass #home h1 { font-size: clamp(3.1rem, 10.5vw, 4.7rem); }
+  .liquid-glass [data-portfolio-navbar] > nav { width: calc(100% - 20px); }
   .liquid-glass .portfolio-hero-portrait { width: min(230px, 76vw); height: min(230px, 76vw); }
   .liquid-glass #skills .glass { padding: 12px; }
   .liquid-glass #skills .glass > div { width: 34px; height: 34px; }
@@ -253,16 +349,17 @@
 }
 /* Opaque fallback when the browser or OS requests less transparency. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .liquid-glass [data-liquid-chrome], .liquid-glass .ask-arun-header { background: #ffffff !important; }
+  .liquid-glass [data-liquid-chrome], .liquid-glass .ask-arun-header, .liquid-glass .liquid-button--ghost, .liquid-glass .liquid-button--outline, .liquid-glass #home a[aria-label], .liquid-glass #contact a[aria-label], .liquid-glass footer a[aria-label] { background: #ffffff !important; }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .liquid-glass [data-liquid-chrome], .liquid-glass .ask-arun-header, .liquid-glass .liquid-theme-toggle {
+  .liquid-glass [data-liquid-chrome], .liquid-glass .ask-arun-header, .liquid-glass .liquid-theme-toggle, .liquid-glass .liquid-button--ghost, .liquid-glass .liquid-button--outline, .liquid-glass #home a[aria-label], .liquid-glass #contact a[aria-label], .liquid-glass footer a[aria-label] {
     background: #ffffff !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     border-color: #73737d;
   }
-  .liquid-glass [data-portfolio-navbar] > nav::after { display: none; }
+  .liquid-glass #home::before, .liquid-glass #home::after, .liquid-glass [data-portfolio-navbar] > nav::after { display: none; }
+  .liquid-glass #home { background: #f2f2f7; }
   .liquid-glass [data-liquid-segmented] { border: 1px solid #73737d; }
   .liquid-glass [data-liquid-segmented] button[aria-pressed="true"] { border-color: #73737d !important; }
 }

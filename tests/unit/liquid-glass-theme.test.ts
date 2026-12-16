@@ -41,8 +41,10 @@ describe("Liquid Glass theme isolation and accessibility", () => {
 
   it("separates opaque content from translucent controls, with accessibility fallbacks", () => {
     expect(palette.get("--bg-glass")).toBe("#ffffff");
-    expect(palette.get("--liquid-chrome")).toContain("0.78");
+    expect(palette.get("--liquid-chrome")).toContain("0.43");
     expect(css).toContain("var(--liquid-refraction");
+    expect(css).toContain("--liquid-lens-rim");
+    expect(css).toContain("mask-composite: exclude");
     expect(css).toContain("prefers-reduced-transparency: reduce");
     expect(css).toContain("prefers-contrast: more");
     expect(css).toContain("@supports not");
