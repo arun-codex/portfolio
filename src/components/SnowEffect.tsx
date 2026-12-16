@@ -167,7 +167,7 @@ export function SnowEffect() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-50 h-full w-full"
+      className="pointer-events-none fixed inset-0 z-[205] h-full w-full"
     />
   );
 }
