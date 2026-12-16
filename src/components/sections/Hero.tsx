@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { fadeInUp, fadeInLeft, staggerContainer } from "@/lib/animations";
 import { personal, typingRoles, socialLinks } from "@/data/personal";
 import { Button } from "@/components/ui/Button";
+import { CurioHeadingText } from "@/components/ui/CurioHeadingText";
 import { TypeWriter } from "@/components/ui/TypeWriter";
 import { AnimatedGrid } from "@/components/ui/AnimatedGrid";
 import { Download, ArrowDown, Mail } from "lucide-react";
@@ -53,10 +54,11 @@ export function Hero() {
 
             {/* Main name */}
             <h1
+              aria-label={personal.name}
               className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 leading-tight"
               style={{ color: "var(--text-primary)" }}
             >
-              {personal.name}
+              <CurioHeadingText text={personal.name} variant="rise" />
             </h1>
 
             {/* Role */}

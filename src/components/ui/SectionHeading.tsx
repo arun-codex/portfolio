@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { fadeInUp } from "@/lib/animations";
 import { cn } from "@/lib/utils";
+import { CurioHeadingText } from "@/components/ui/CurioHeadingText";
 
 interface SectionHeadingProps {
   title: string;
@@ -37,8 +38,8 @@ export function SectionHeading({
         {title}
       </span>
       {subtitle && (
-        <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "var(--text-primary)" }}>
-          {subtitle}
+        <h2 aria-label={subtitle} className="text-3xl md:text-4xl font-bold" style={{ color: "var(--text-primary)" }}>
+          <CurioHeadingText text={subtitle} />
         </h2>
       )}
       <div

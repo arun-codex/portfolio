@@ -515,6 +515,46 @@
   font-family: var(--font-body);
 }
 
+/* Curio typography: preserve the heading's serif font and normal word wrapping. */
+.colobus .curio-heading-text,
+.colobus .curio-heading-word,
+.colobus .curio-heading-char {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.colobus .curio-heading-word,
+.colobus .curio-heading-char {
+  display: inline-block;
+}
+@keyframes curio-character-rise {
+  0% { transform: translateY(115%); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes curio-character-loupe {
+  0% { opacity: 0; transform: translateY(.14em) scale(.85); }
+  45% { opacity: 1; transform: translateY(0) scale(1.14); color: var(--accent-secondary); }
+  100% { opacity: 1; transform: translateY(0) scale(1); color: inherit; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .colobus .curio-heading-text[data-curio-playing][data-curio-variant="rise"] .curio-heading-word {
+    clip-path: inset(-.12em -.12em -.22em -.12em);
+  }
+  .colobus .curio-heading-text[data-curio-playing] .curio-heading-char {
+    animation-duration: 620ms;
+    animation-delay: calc(var(--curio-delay, 0ms) + var(--curio-splash-delay, 0ms));
+    animation-timing-function: cubic-bezier(.2,.65,.2,1);
+    animation-fill-mode: both;
+  }
+  .colobus .curio-heading-text[data-curio-splash] { --curio-splash-delay: 750ms; }
+  .colobus .curio-heading-text[data-curio-playing][data-curio-variant="rise"] .curio-heading-char {
+    animation-name: curio-character-rise;
+  }
+  .colobus .curio-heading-text[data-curio-playing][data-curio-variant="loupe"] .curio-heading-char {
+    animation-name: curio-character-loupe;
+    animation-duration: 520ms;
+  }
+}
+
 /* Artifact floating animation */
 @keyframes artifact-float {
   0% {

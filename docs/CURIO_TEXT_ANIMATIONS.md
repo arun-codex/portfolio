@@ -1,0 +1,5 @@
+# Colobus Curio heading animations
+
+Inspired by [Codrops Text Character Animations](https://github.com/codrops/TextCharacterAnimations) ([demo](https://tympanus.net/Demos/TextCharacterAnimations/)). The demo presents a masked hero reveal and nineteen individual variations. This independent CSS/React implementation adapts the hero's masked letter rise to the portfolio name and a Loupe-inspired accent/scale sweep to the six main section headings; it is not a port of all nineteen effects or the demo's GSAP/WebGL code.
+
+Characters are staggered in normal word groups to retain mobile wrapping. The effect plays when at least a quarter of the heading enters view, then can replay after the heading leaves view completely. The real heading text and accessible heading name are unchanged. The CSS animation is off with reduced motion, and text remains visible when the required browser APIs are unavailable. No new packages or fonts are used. The navbar, subtitle, body text, cursor effects, and other themes are unchanged.
