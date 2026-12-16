@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { navbarVariants, mobileMenuVariants } from "@/lib/animations";
@@ -11,11 +10,6 @@ import { navLinks, personal } from "@/data/personal";
 import { cn } from "@/lib/utils";
 import { Menu, X, ChevronDown, Snowflake, ExternalLink } from "lucide-react";
 import { WINTER_MODE_EVENT, WINTER_MODE_STORAGE_KEY } from "@/components/SnowEffect";
-
-const PacketSnake = dynamic(
-  () => import("@/components/games/packet-snake/PacketSnake").then((m) => m.PacketSnake),
-  { ssr: false }
-);
 
 const sectionIds = navLinks.map((l) => l.href.replace("#", ""));
 
@@ -57,7 +51,6 @@ function ThemeMenuControl({
   const [winterMode, setWinterMode] = useState(true);
   const [showMithleshSite, setShowMithleshSite] = useState(true);
   const [terminalThemeOpen, setTerminalThemeOpen] = useState(false);
-  const [showPacketSnake, setShowPacketSnake] = useState(false);
 
   useEffect(() => {
     if (showMithleshSite) {
@@ -366,13 +359,6 @@ function ThemeMenuControl({
                   className={cn("transition-transform", !terminalThemeOpen && "rotate-180")}
                 />
               </button>
-              <button
-                type="button"
-                onClick={() => setShowPacketSnake(true)}
-                className="flex items-center gap-1.5 rounded-full border border-[#00ff88]/40 bg-[#050807]/90 px-3.5 py-2 text-xs font-medium text-[#00ff88] shadow-lg backdrop-blur-md transition hover:bg-[#00ff88]/15"
-              >
-                <span>🐍 Packet Snake 2.0</span>
-              </button>
               <Link
                 href="/terminal"
                 className="flex items-center gap-1.5 rounded-full border border-[#00ff88]/40 bg-[#050807]/90 px-3.5 py-2 text-xs font-medium text-[#00ff88] shadow-lg backdrop-blur-md transition hover:bg-[#00ff88]/15"
@@ -381,21 +367,6 @@ function ThemeMenuControl({
               </Link>
             </div>
           </div>
-          {showPacketSnake && (
-            <div className="fixed inset-0 z-[215] flex items-center justify-center overflow-auto bg-black/85 p-4 backdrop-blur-sm">
-              <div className="relative w-full max-w-4xl">
-                <button
-                  type="button"
-                  onClick={() => setShowPacketSnake(false)}
-                  aria-label="Close Packet Snake"
-                  className="mb-2 ml-auto flex items-center gap-1.5 rounded-full border border-[#00ff88]/40 bg-[#050807] px-3 py-1 font-mono text-xs text-[#00ff88] hover:bg-[#00ff88]/15"
-                >
-                  <X className="h-3.5 w-3.5" /> Close Game
-                </button>
-                <PacketSnake />
-              </div>
-            </div>
-          )}
           <iframe
             src="/mithlesh-portfolio/index.html"
             title="Arun Kumar Portfolio"

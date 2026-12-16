@@ -609,30 +609,17 @@ $ <span class="caret">█</span></pre>
             <div class="container">
                 <header class="section-head reveal">
                     <span class="tag">&lt;play&gt;</span>
-                    <h2>Packet <em>Snake</em></h2>
-                    <p>Optional break. Collect data packets, avoid the firewall (your own tail).</p>
+                    <h2>Packet <em>Snake 2.0</em></h2>
+                    <p>Cybersecurity arcade break — 6 modes, 4 difficulties, firewalls, power-ups, achievements &amp; local leaderboard.</p>
                 </header>
 
-                <div class="game-wrap reveal">
-                    <div class="game-screen">
-                        <canvas id="snake" width="400" height="400" aria-label="Snake game board"></canvas>
-                        <div class="game-overlay" id="gameOverlay">
-                            <p class="mono g" id="gameMsg">PACKET_SNAKE.EXE</p>
-                            <button class="btn btn-primary btn-sm" id="gameStart"><i class="fa-solid fa-play"></i>
-                                Start</button>
-                            <p class="mono muted small">arrows / WASD · swipe on mobile · space to pause</p>
-                        </div>
-                    </div>
-                    <aside class="game-side">
-                        <div class="game-stat"><span>score</span><b id="gScore">0</b></div>
-                        <div class="game-stat"><span>best</span><b id="gBest">0</b></div>
-                        <div class="dpad" aria-label="Direction controls">
-                            <button data-dir="up" aria-label="Up"><i class="fa-solid fa-caret-up"></i></button>
-                            <button data-dir="left" aria-label="Left"><i class="fa-solid fa-caret-left"></i></button>
-                            <button data-dir="down" aria-label="Down"><i class="fa-solid fa-caret-down"></i></button>
-                            <button data-dir="right" aria-label="Right"><i class="fa-solid fa-caret-right"></i></button>
-                        </div>
-                    </aside>
+                <div class="reveal" style="max-width: 920px; margin: 0 auto;">
+                    <iframe
+                        src="/packet-snake"
+                        title="Packet Snake 2.0"
+                        loading="lazy"
+                        style="width: 100%; height: 760px; border: 0; border-radius: 16px; background: transparent;"
+                    ></iframe>
                 </div>
             </div>
         </section>

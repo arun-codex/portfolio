@@ -625,7 +625,7 @@
     tilt();
     projects();
     shell();
-    snake();
+    // old snake() replaced by Packet Snake 2.0 (/packet-snake)
     contact();
     boot();
 })();
