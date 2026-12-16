@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import "./liquid-glass.css";
+import "./duskline.css";
 import { SnowEffect } from "@/components/SnowEffect";
 
 const inter = Inter({

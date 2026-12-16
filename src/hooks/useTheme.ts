@@ -3,18 +3,19 @@
 import { useState, useEffect, useCallback } from "react";
 import { getStoredTheme, setStoredTheme } from "@/lib/utils";
 
-export type Theme = "dark" | "light" | "cyberpunk" | "terminal" | "colobus" | "liquid-glass";
+export type Theme = "dark" | "light" | "cyberpunk" | "terminal" | "colobus" | "liquid-glass" | "duskline";
 
-const THEME_ORDER: Theme[] = ["dark", "light", "cyberpunk", "terminal", "colobus", "liquid-glass"];
+const THEME_ORDER: Theme[] = ["dark", "light", "cyberpunk", "terminal", "colobus", "liquid-glass", "duskline"];
 
 function applyTheme(theme: Theme) {
   const root = document.documentElement;
-  root.classList.remove("light", "cyberpunk", "terminal", "colobus", "liquid-glass");
+  root.classList.remove("light", "cyberpunk", "terminal", "colobus", "liquid-glass", "duskline");
   if (theme === "light") root.classList.add("light");
   if (theme === "cyberpunk") root.classList.add("cyberpunk");
   if (theme === "terminal") root.classList.add("terminal");
   if (theme === "colobus") root.classList.add("colobus");
   if (theme === "liquid-glass") root.classList.add("liquid-glass");
+  if (theme === "duskline") root.classList.add("duskline");
 }
 
 export function useTheme() {
