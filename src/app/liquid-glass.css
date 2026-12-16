@@ -553,3 +553,21 @@
   .liquid-glass .liquid-button, .liquid-glass .ask-arun-fab, .liquid-glass #home a[aria-label], .liquid-glass #projects article img { transition: none !important; transform: none !important; }
   .liquid-glass .liquid-button:active, .liquid-glass [data-liquid-segmented] button:active { transform: none; }
 }
+
+/* Codrops 017: trailing cursor ring with a localized distortion burst. */
+.liquid-glass .liquid-glass-cursor {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 140px;
+  height: 140px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 10000;
+  color: var(--accent-primary);
+  opacity: 0;
+}
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .liquid-glass .liquid-glass-cursor { display: block; }
+}
