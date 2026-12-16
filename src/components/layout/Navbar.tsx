@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { navbarVariants, mobileMenuVariants } from "@/lib/animations";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
@@ -346,26 +345,18 @@ function ThemeMenuControl({
               </div>
             )}
 
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setTerminalThemeOpen((prev) => !prev)}
-                aria-expanded={terminalThemeOpen}
-                className="flex items-center gap-2 rounded-full border border-[#00ff88]/40 bg-[#050807]/90 px-3.5 py-2 text-xs font-medium text-[#00ff88] shadow-lg backdrop-blur-md transition hover:bg-[#00ff88]/15"
-              >
-                <span>Theme: Arun Terminal</span>
-                <ChevronDown
-                  size={14}
-                  className={cn("transition-transform", !terminalThemeOpen && "rotate-180")}
-                />
-              </button>
-              <Link
-                href="/terminal"
-                className="flex items-center gap-1.5 rounded-full border border-[#00ff88]/40 bg-[#050807]/90 px-3.5 py-2 text-xs font-medium text-[#00ff88] shadow-lg backdrop-blur-md transition hover:bg-[#00ff88]/15"
-              >
-                <span>🐧 Real Linux Lab</span>
-              </Link>
-            </div>
+            <button
+              type="button"
+              onClick={() => setTerminalThemeOpen((prev) => !prev)}
+              aria-expanded={terminalThemeOpen}
+              className="flex items-center gap-2 rounded-full border border-[#00ff88]/40 bg-[#050807]/90 px-3.5 py-2 text-xs font-medium text-[#00ff88] shadow-lg backdrop-blur-md transition hover:bg-[#00ff88]/15"
+            >
+              <span>Theme: Arun Terminal</span>
+              <ChevronDown
+                size={14}
+                className={cn("transition-transform", !terminalThemeOpen && "rotate-180")}
+              />
+            </button>
           </div>
           <iframe
             src="/mithlesh-portfolio/index.html"

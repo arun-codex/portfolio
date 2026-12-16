@@ -66,6 +66,10 @@ html[data-arun-terminal="true"] {
   --shadow-glow: 0 0 20px rgba(0, 255, 136, 0.25);
 }
 
+html[data-arun-terminal="true"] .ask-arun-fab {
+  color: #050807;
+}
+
 /* ========================================
    HAND-DRAWN SKETCHBOOK THEME
    An organic, tactile design: paper background, handwritten fonts
