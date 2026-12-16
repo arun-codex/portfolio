@@ -81,9 +81,13 @@ describe("Liquid Glass theme isolation and accessibility", () => {
     expect(css).toContain(".liquid-glass .portfolio-hero-portrait::after");
     expect(css).toContain(".liquid-glass .liquid-hero-art");
     expect(css).toContain("grid-column: 1 / -1");
-    expect(contrast("#21182e", "#c8b6f1")).toBeGreaterThanOrEqual(4.5);
-    expect(contrast("#45364e", "#e9d4ee")).toBeGreaterThanOrEqual(4.5);
-    expect(contrast("#542671", "#e9d4ee")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast("#262323", "#d6cbc1")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast("#403b38", "#e9ddd0")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast("#853710", "#e9ddd0")).toBeGreaterThanOrEqual(4.5);
+    const hero = css.slice(css.indexOf("/* App-like landing:"), css.indexOf("/* Round, actually translucent social controls"));
+    expect(hero).not.toContain("147,99,249");
+    expect(hero).not.toContain("76,205,247");
+    expect(hero).not.toContain("255,139,184");
   });
 
   it("uses accessible colors for text on the base surface and button labels", () => {
