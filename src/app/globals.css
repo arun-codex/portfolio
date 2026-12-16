@@ -456,6 +456,30 @@
   --font-body: 'Outfit', ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Decorative magnetic ring, scoped to Colobus Curio. Native pointer remains available. */
+.colobus .curio-cursor {
+  display: none;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 10000;
+  color: var(--accent-secondary);
+  opacity: 0;
+}
+.colobus .curio-cursor svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100px;
+  height: 100px;
+  overflow: visible;
+  pointer-events: none;
+}
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .colobus .curio-cursor { display: block; }
+}
+
 .colobus body {
   background: var(--bg-primary);
   position: relative;

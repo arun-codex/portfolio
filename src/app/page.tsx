@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { LoadingScreen } from "@/components/layout/LoadingScreen";
 import { Terminal } from "@/components/ui/Terminal";
+import { CurioCursor } from "@/components/ui/CurioCursor";
 import { LiquidGlassCursor } from "@/components/ui/LiquidGlassCursor";
 import { ScanlineOverlay } from "@/components/ui/ScanlineOverlay";
 import { AskArunButton } from "@/components/ui/AskArun";
@@ -30,6 +31,7 @@ function PageContent() {
       <LoadingScreen />
       <ScrollProgress />
       <LiquidGlassCursor enabled={theme === "liquid-glass"} />
+      <CurioCursor enabled={theme === "colobus"} />
       <ScanlineOverlay />
       <a href="#main-content" className="skip-link">
         Skip to main content
