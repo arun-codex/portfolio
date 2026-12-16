@@ -7,6 +7,7 @@ import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { useThemeContext } from "@/components/providers/ThemeProvider";
 import { navLinks, personal } from "@/data/personal";
 import { cn } from "@/lib/utils";
+import { ScrambleText } from "@/components/ui/ScrambleText";
 import { Menu, X, ChevronDown, Snowflake } from "lucide-react";
 import { WINTER_MODE_EVENT, WINTER_MODE_STORAGE_KEY } from "@/components/SnowEffect";
 
@@ -340,8 +341,7 @@ export function Navbar() {
             aria-label="Go to top"
           >
             <span style={{ color: "#00FF00" }}>&gt; </span>
-            {personal.name.split(" ")[0].toLowerCase()}
-            <span style={{ color: "#555555" }}>@portfolio</span>
+            <ScrambleText text={personal.name.split(" ")[0].toLowerCase()} suffix="@portfolio" suffixColor="#555555" />
             <span className="cursor-blink" />
           </a>
 
@@ -484,8 +484,7 @@ export function Navbar() {
           style={{ color: "var(--accent-primary)" }}
           aria-label="Go to top"
         >
-          {personal.name.split(" ")[0].toLowerCase()}
-          <span style={{ color: "var(--text-muted)" }}>@portfolio</span>
+          <ScrambleText text={personal.name.split(" ")[0].toLowerCase()} suffix="@portfolio" suffixColor="var(--text-muted)" />
           <span className="cursor-blink" />
         </a>
 

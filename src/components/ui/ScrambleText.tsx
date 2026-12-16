@@ -8,7 +8,8 @@ const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!?
 const FRAME_MS = 45;
 const FRAME_COUNT = 28;
 
-export function ScrambleText({ text }: { text: string }) {
+export function ScrambleText({ text, suffix = "", suffixColor }: { text: string; suffix?: string; suffixColor?: string }) {
+  const target = text + suffix;
   const [scrambled, setScrambled] = useState<string | null>(null);
 
   useEffect(() => {
@@ -23,10 +24,10 @@ export function ScrambleText({ text }: { text: string }) {
         return;
       }
 
-      const resolved = Math.floor((frame / FRAME_COUNT) * text.length);
+      const resolved = Math.floor((frame / FRAME_COUNT) * target.length);
       // Preserve whitespace and resolve the real characters from left to right.
       setScrambled(
-        Array.from(text, (character, index) =>
+        Array.from(target, (character, index) =>
           index < resolved || /\s/.test(character)
             ? character
             : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]
@@ -51,19 +52,26 @@ export function ScrambleText({ text }: { text: string }) {
       window.clearTimeout(timer);
       preference.removeEventListener("change", stopOnReducedMotion);
     };
-  }, [text]);
+  }, [target]);
+
+  const renderText = (value: string) => (
+    <>
+      {value.slice(0, text.length)}
+      {suffix && <span style={{ color: suffixColor }}>{value.slice(text.length)}</span>}
+    </>
+  );
 
   return (
-    <span className="relative block">
+    <span className="relative inline-block whitespace-nowrap">
       {/* Keep the real text in the document, reserving its exact layout. */}
-      <span className={scrambled === null ? undefined : "opacity-0 motion-reduce:opacity-100"}>{text}</span>
+      <span className={scrambled === null ? undefined : "opacity-0 motion-reduce:opacity-100"}>{renderText(target)}</span>
       {scrambled !== null && (
         <span
           aria-hidden="true"
           data-glitch-text={scrambled}
           className={`pointer-events-none absolute inset-0 overflow-hidden select-none motion-reduce:hidden ${styles.glitch}`}
         >
-          {scrambled}
+          {renderText(scrambled)}
         </span>
       )}
     </span>
