@@ -5,10 +5,10 @@ existing content, navigation links and other themes are preserved.
 
 - At the owner's request, the theme uses transparent frosted content cards as
   well as clearer navigation, popovers, buttons, and assistant controls.
-  The original pink and violet hero wallpaper and ambient section glows remain
+  The original warm amber and smoke-gray hero wallpaper and ambient section glows remain
   visible behind the translucent layers; hero text itself is unboxed.
-- Orchid action buttons use curved specular highlights, a double rim and dark
-  plum text, inspired by the user's glossy button concept. They remain native
+- Amber glass action buttons use curved specular highlights, a double rim and dark
+  charcoal-brown text, inspired by the user's glossy button concept. They remain native
   links and buttons, not bitmap images.
 - The rounded-rectangle lens displacement map is generated locally at control
   size, only on supporting Chromium browsers. It uses an inward rim field

@@ -77,11 +77,11 @@ describe("Ask Arun Theme Adapter", () => {
     expect(vars["--ask-panel-text"]).toBe("#2c2c2c");
   });
 
-  it("liquid-glass → translucent pink glass, readable purple accent", () => {
+  it("liquid-glass → translucent amber glass, readable copper accent", () => {
     const vars = getAskArunThemeVars("liquid-glass");
-    expect(vars["--ask-accent"]).toBe("#7419a8");
-    expect(vars["--ask-panel-text"]).toBe("#241235");
-    expect(vars["--ask-panel-bg"]).toContain("0.81");
+    expect(vars["--ask-accent"]).toBe("#853710");
+    expect(vars["--ask-panel-text"]).toBe("#262323");
+    expect(vars["--ask-panel-bg"]).toContain("0.72");
   });
 
   it("falls back to dark theme for any unknown value", () => {

@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { waitForAppReady } from "../helpers/browser";
 
 for (const width of [390, 820, 1440]) {
-  test(`Liquid Glass at ${width}px uses transparent pink and purple glass and fits the viewport`, async ({ page }) => {
+  test(`Liquid Glass at ${width}px uses transparent amber and smoke-gray glass and fits the viewport`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.addInitScript(() => {
       localStorage.setItem("portfolio-theme", "liquid-glass");
@@ -20,21 +20,21 @@ for (const width of [390, 820, 1440]) {
         overflow: document.documentElement.scrollWidth - window.innerWidth,
       };
     });
-    expect(palette.background).toBe("#f8ecfb");
-    expect(palette.accent).toBe("#7419a8");
+    expect(palette.background).toBe("#eeeae5");
+    expect(palette.accent).toBe("#853710");
     expect(palette.overflow).toBeLessThanOrEqual(2);
     await expect(page.locator(".portfolio-hero-content")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     const resume = page.locator("#home .liquid-button--primary");
-    await expect(resume).toHaveCSS("color", "rgb(56, 17, 79)");
+    await expect(resume).toHaveCSS("color", "rgb(57, 41, 33)");
     await expect(resume).toHaveCSS("border-radius", "999px");
     await expect(resume).toHaveAttribute("download", "");
     const chrome = page.locator("[data-portfolio-navbar] > nav");
-    await expect(chrome).toHaveCSS("background-color", "rgba(255, 255, 255, 0.36)");
+    await expect(chrome).toHaveCSS("background-color", "rgba(255, 255, 255, 0.28)");
     const card = page.locator("#about .glass").first();
-    await expect(card).toHaveCSS("background-color", "rgba(255, 255, 255, 0.48)");
+    await expect(card).toHaveCSS("background-color", "rgba(255, 255, 255, 0.32)");
     await page.emulateMedia({ contrast: "more" });
     await expect(chrome).toHaveCSS("background-color", "rgb(255, 255, 255)");
-    await expect(card).toHaveCSS("background-color", "rgb(255, 247, 255)");
+    await expect(card).toHaveCSS("background-color", "rgb(250, 247, 243)");
     await page.emulateMedia({ contrast: "no-preference" });
 
     if (width < 1024) {

@@ -24,12 +24,12 @@ function contrast(a: string, b: string) {
   return (values[0] + 0.05) / (values[1] + 0.05);
 }
 describe("Liquid Glass theme isolation and accessibility", () => {
-  it("uses the requested pink, purple and dark plum palette", () => {
-    expect(palette.get("--bg-primary")).toBe("#f8ecfb");
-    expect(palette.get("--bg-surface")).toBe("#fff7ff");
-    expect(palette.get("--liquid-highlight")).toBe("#9b40d4");
-    expect(palette.get("--text-primary")).toBe("#241235");
-    expect(palette.get("--text-secondary")).toBe("#43274e");
+  it("uses the requested muted orange, smoke gray and charcoal palette", () => {
+    expect(palette.get("--bg-primary")).toBe("#eeeae5");
+    expect(palette.get("--bg-surface")).toBe("rgba(248,245,241,.68)");
+    expect(palette.get("--liquid-highlight")).toBe("#c86c3b");
+    expect(palette.get("--text-primary")).toBe("#262323");
+    expect(palette.get("--text-secondary")).toBe("#403b38");
     expect(palette.get("--radius-lg")).toBe("20px");
   });
 
@@ -40,11 +40,12 @@ describe("Liquid Glass theme isolation and accessibility", () => {
   });
 
   it("uses translucent content and clearer controls, with accessibility fallbacks", () => {
-    expect(palette.get("--bg-glass")).toBe("rgba(255,255,255,.48)");
-    expect(palette.get("--liquid-chrome")).toContain("0.36");
+    expect(palette.get("--bg-glass")).toBe("rgba(255,255,255,.32)");
+    expect(palette.get("--liquid-chrome")).toContain("0.28");
     expect(css).toContain("var(--liquid-refraction");
-    expect(css).toContain("backdrop-filter: saturate(145%) blur(14px)");
-    expect(css).toContain(".liquid-glass main .glass");
+    expect(css).toContain("backdrop-filter: saturate(120%) blur(17px)");
+    expect(css).toContain(".liquid-glass main .glass::before");
+    expect(css).toContain("rgba(250,247,243,0.52)");
     expect(css).toContain("--liquid-lens-rim");
     expect(css).toContain("mask-composite: exclude");
     expect(css).toContain("prefers-reduced-transparency: reduce");
@@ -52,10 +53,10 @@ describe("Liquid Glass theme isolation and accessibility", () => {
     expect(css).toContain("@supports not");
   });
 
-  it("uses live-text orchid buttons with a specular edge and accessible fallback", () => {
+  it("uses live-text amber glass buttons with a specular edge and accessible fallback", () => {
     const ink = palette.get("--liquid-button-ink")!;
     expect(contrast(ink, palette.get("--liquid-button-base")!)).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(ink, "#dca8ec")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(ink, "#cdb7a3")).toBeGreaterThanOrEqual(4.5);
     expect(contrast(ink, "#ffffff")).toBeGreaterThanOrEqual(4.5);
     expect(css).toContain(".liquid-glass .liquid-button::after");
     expect(css).toContain("var(--liquid-button-edge)");
@@ -65,9 +66,9 @@ describe("Liquid Glass theme isolation and accessibility", () => {
     const background = palette.get("--bg-primary")!;
     for (const token of ["--text-primary", "--text-secondary", "--text-muted", "--accent-primary", "--accent-secondary"]) {
       expect(contrast(palette.get(token)!, background), token).toBeGreaterThanOrEqual(4.5);
-      expect(contrast(palette.get(token)!, "#edd5fa"), token + " on tinted glass").toBeGreaterThanOrEqual(4.5);
+      expect(contrast(palette.get(token)!, "#e8d9ca"), token + " on tinted glass").toBeGreaterThanOrEqual(4.5);
     }
     expect(contrast(palette.get("--accent-primary")!, "#ffffff")).toBeGreaterThanOrEqual(4.5);
-    expect(contrast("#8b25b3", "#ffffff")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast("#853710", "#ffffff")).toBeGreaterThanOrEqual(4.5);
   });
 });
