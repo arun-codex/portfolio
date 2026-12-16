@@ -277,6 +277,7 @@ function ThemeMenuControl({
 }
 
 export function Navbar() {
+  const [brandReplay, setBrandReplay] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isThemeMenuOpen, setIsThemeMenuOpen] = useState(false);
@@ -339,9 +340,10 @@ export function Navbar() {
               letterSpacing: "0.02em",
             }}
             aria-label="Go to top"
+            onClick={() => setBrandReplay((previous) => previous + 1)}
           >
             <span style={{ color: "#00FF00" }}>&gt; </span>
-            <ScrambleText text={personal.name.split(" ")[0].toLowerCase()} suffix="@portfolio" suffixColor="#555555" />
+            <ScrambleText text={personal.name.split(" ")[0].toLowerCase()} suffix="@portfolio" suffixColor="#555555" replayKey={brandReplay} />
             <span className="cursor-blink" />
           </a>
 
@@ -483,8 +485,9 @@ export function Navbar() {
           className="font-mono text-sm font-semibold tracking-tight transition-colors"
           style={{ color: "var(--accent-primary)" }}
           aria-label="Go to top"
+          onClick={() => setBrandReplay((previous) => previous + 1)}
         >
-          <ScrambleText text={personal.name.split(" ")[0].toLowerCase()} suffix="@portfolio" suffixColor="var(--text-muted)" />
+          <ScrambleText text={personal.name.split(" ")[0].toLowerCase()} suffix="@portfolio" suffixColor="var(--text-muted)" replayKey={brandReplay} />
           <span className="cursor-blink" />
         </a>
 

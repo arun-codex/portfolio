@@ -8,7 +8,17 @@ const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!?
 const FRAME_MS = 45;
 const FRAME_COUNT = 28;
 
-export function ScrambleText({ text, suffix = "", suffixColor }: { text: string; suffix?: string; suffixColor?: string }) {
+export function ScrambleText({
+  text,
+  suffix = "",
+  suffixColor,
+  replayKey = 0,
+}: {
+  text: string;
+  suffix?: string;
+  suffixColor?: string;
+  replayKey?: number;
+}) {
   const target = text + suffix;
   const [scrambled, setScrambled] = useState<string | null>(null);
 
@@ -38,8 +48,8 @@ export function ScrambleText({ text, suffix = "", suffixColor }: { text: string;
       timer = window.setTimeout(reveal, FRAME_MS);
     };
 
-    // On the first visit, wait until the existing splash screen has closed.
-    timer = window.setTimeout(reveal, hasVisitedBefore() ? 100 : 800);
+    // Let the splash screen finish on initial load, but replay immediately on click.
+    timer = window.setTimeout(reveal, replayKey > 0 ? 0 : hasVisitedBefore() ? 100 : 800);
 
     const stopOnReducedMotion = () => {
       if (!preference.matches) return;
@@ -52,7 +62,7 @@ export function ScrambleText({ text, suffix = "", suffixColor }: { text: string;
       window.clearTimeout(timer);
       preference.removeEventListener("change", stopOnReducedMotion);
     };
-  }, [target]);
+  }, [target, replayKey]);
 
   const renderText = (value: string) => (
     <>
@@ -67,6 +77,7 @@ export function ScrambleText({ text, suffix = "", suffixColor }: { text: string;
       <span className={scrambled === null ? undefined : "opacity-0 motion-reduce:opacity-100"}>{renderText(target)}</span>
       {scrambled !== null && (
         <span
+          key={replayKey}
           aria-hidden="true"
           data-glitch-text={scrambled}
           className={`pointer-events-none absolute inset-0 overflow-hidden select-none motion-reduce:hidden ${styles.glitch}`}
