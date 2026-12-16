@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import "./liquid-glass.css";
-import "./signal-ops.css";
+import { SnowEffect } from "@/components/SnowEffect";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -209,6 +209,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <SnowEffect />
         {children}
       </body>
     </html>

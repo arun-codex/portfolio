@@ -1,7 +1,5 @@
 "use client";
 
-import { SignalOpsPortfolio } from "@/components/themes/signal-ops/SignalOpsPortfolio";
-import { SnowEffect } from "@/components/SnowEffect";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -28,11 +26,8 @@ function PageContent() {
   const { theme } = useThemeContext();
   const isCyberpunk = theme === "cyberpunk";
 
-  if (theme === "signal-ops") return <SignalOpsPortfolio />;
-
   return (
     <>
-      <SnowEffect />
       <LoadingScreen />
       <ScrollProgress />
       <LiquidGlassCursor enabled={theme === "liquid-glass"} />
