@@ -1,5 +1,7 @@
 "use client";
 
+import { CurioText } from "@/components/ui/CurioText";
+
 import { useState, useEffect, useRef, useCallback, useId } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChatMessage as ChatMessageComponent } from "./ChatMessage";
@@ -343,7 +345,7 @@ export function AskArunPanel({ isOpen, onClose }: AskArunPanelProps) {
                 <div>
                   <div className="flex items-center gap-2">
                     <h2 id={headingId} className="ask-arun-title">
-                      Ask Arun
+                      <CurioText text="Ask Arun" />
                     </h2>
                     {liveProfileHealth?.enabled && (
                       <span 
@@ -365,11 +367,11 @@ export function AskArunPanel({ isOpen, onClose }: AskArunPanelProps) {
                               : "red"
                           }}
                         />
-                        Live
+                        <CurioText text="Live" variant="find" />
                       </span>
                     )}
                   </div>
-                  <p className="ask-arun-subtitle">AI portfolio assistant</p>
+                  <p className="ask-arun-subtitle"><CurioText text="AI portfolio assistant" /></p>
                 </div>
               </div>
               <div className="ask-arun-header-actions">

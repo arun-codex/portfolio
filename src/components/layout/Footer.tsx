@@ -1,5 +1,7 @@
 "use client";
 
+import { CurioText } from "@/components/ui/CurioText";
+
 import { personal, brandTagline, socialLinks, navLinks } from "@/data/personal";
 import { Mail } from "lucide-react";
 import { Github, Linkedin, Instagram } from "@/components/ui/SocialIcons";
@@ -30,19 +32,19 @@ export function Footer() {
               className="font-semibold text-base mb-1"
               style={{ color: "var(--text-primary)" }}
             >
-              {personal.name}
+              <CurioText text={personal.name} />
             </p>
             <p
               className="text-sm mb-2"
               style={{ color: "var(--text-secondary)" }}
             >
-              {personal.headline}
+              <CurioText text={personal.headline} />
             </p>
             <p
               className="font-mono text-xs"
               style={{ color: "var(--text-muted)" }}
             >
-              {brandTagline}
+              <CurioText text={brandTagline} />
             </p>
           </div>
 
@@ -56,7 +58,7 @@ export function Footer() {
                     className="text-sm transition-colors hover:underline"
                     style={{ color: "var(--text-secondary)" }}
                   >
-                    {link.label}
+                    <CurioText text={link.label} variant="find" />
                   </a>
                 </li>
               ))}
@@ -93,7 +95,7 @@ export function Footer() {
             color: "var(--text-muted)",
           }}
         >
-          © {currentYear} {personal.name}
+          <CurioText text={`© ${currentYear} ${personal.name}`} variant="find" />
         </div>
       </div>
     </footer>

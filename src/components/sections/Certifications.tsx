@@ -1,5 +1,7 @@
 "use client";
 
+import { CurioText } from "@/components/ui/CurioText";
+
 import { motion } from "framer-motion";
 import { staggerContainer, fadeInUp } from "@/lib/animations";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -46,10 +48,10 @@ export function Certifications() {
                 className="text-lg font-semibold mb-2"
                 style={{ color: "var(--text-primary)" }}
               >
-                Currently Pursuing Certifications
+                <CurioText text="Currently Pursuing Certifications" />
               </h3>
               <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
-                Actively working toward industry-recognized credentials in cybersecurity and development. This section will be updated as certifications are earned.
+                <CurioText text="Actively working toward industry-recognized credentials in cybersecurity and development. This section will be updated as certifications are earned." />
               </p>
             </GlassCard>
           </motion.div>

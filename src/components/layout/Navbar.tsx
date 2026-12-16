@@ -1,5 +1,7 @@
 "use client";
 
+import { CurioText } from "@/components/ui/CurioText";
+
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { navbarVariants, mobileMenuVariants } from "@/lib/animations";
@@ -111,7 +113,7 @@ function ThemeMenuControl({
         aria-expanded={open}
       >
         <span className={isCyberpunk ? "font-mono text-[11px] uppercase tracking-[0.08em]" : ""}>
-          Theme
+          <CurioText text="Theme" variant="find" />
         </span>
         <ChevronDown size={14} />
       </button>
@@ -136,7 +138,7 @@ function ThemeMenuControl({
                 isCyberpunk ? "text-[#FFFFFF]" : isLiquidGlass ? "text-[var(--accent-primary)]" : "text-[var(--text-muted)]"
               )}
             >
-              Theme List
+              <CurioText text="Theme List" variant="find" />
             </div>
             <div className="flex flex-col gap-1">
               {themeOptions.map((option) => {
@@ -185,7 +187,7 @@ function ThemeMenuControl({
                   >
                     <span className="font-medium flex items-center gap-1.5">
                       <span className="text-xs" aria-hidden="true">{option.icon}</span>
-                      {option.label}
+                      <CurioText text={option.label} variant="find" />
                     </span>
                     <span
                       className="text-[11px] uppercase tracking-[0.16em]"
@@ -201,7 +203,7 @@ function ThemeMenuControl({
                           : "var(--text-muted)",
                       }}
                     >
-                      {isActive ? "Active" : "Select"}
+                      <CurioText text={isActive ? "Active" : "Select"} variant="find" />
                     </span>
                   </button>
                 );
@@ -253,7 +255,7 @@ function ThemeMenuControl({
               >
                 <span className="flex items-center gap-1.5 font-medium">
                   <Snowflake className="h-3.5 w-3.5" aria-hidden="true" />
-                  Winter Mode
+                  <CurioText text="Winter Mode" variant="find" />
                 </span>
                 <span
                   className="text-[11px] uppercase tracking-[0.16em]"
@@ -269,7 +271,7 @@ function ThemeMenuControl({
                       : "var(--text-muted)",
                   }}
                 >
-                  {winterMode ? "On" : "Off"}
+                  <CurioText text={winterMode ? "On" : "Off"} variant="find" />
                 </span>
               </button>
             </div>
@@ -519,7 +521,7 @@ export function Navbar() {
                     : "var(--text-secondary)",
               }}
             >
-              {link.label}
+              <CurioText text={link.label} variant="find" />
             </a>
           ))}
 
@@ -608,7 +610,7 @@ export function Navbar() {
                         : "var(--text-secondary)",
                   }}
                 >
-                  {link.label}
+                  <CurioText text={link.label} variant="find" />
                 </a>
               ))}
             </motion.div>

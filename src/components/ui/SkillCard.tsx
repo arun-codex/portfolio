@@ -1,5 +1,7 @@
 "use client";
 
+import { CurioText } from "@/components/ui/CurioText";
+
 import { motion } from "framer-motion";
 import { fadeInUp, cardHover } from "@/lib/animations";
 import * as LucideIcons from "lucide-react";
@@ -42,7 +44,7 @@ export function SkillCard({ name, icon, index, url }: SkillCardProps) {
         className="text-sm font-medium"
         style={{ color: "var(--text-primary)" }}
       >
-        {name}
+        <CurioText text={name} variant="find" />
       </span>
     </motion.a>
   );

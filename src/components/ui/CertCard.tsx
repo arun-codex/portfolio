@@ -1,5 +1,7 @@
 "use client";
 
+import { CurioText } from "@/components/ui/CurioText";
+
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { fadeInUp, cardHover } from "@/lib/animations";
@@ -31,13 +33,13 @@ export function CertCard({ cert, index }: CertCardProps) {
             className="font-semibold text-base mb-1"
             style={{ color: "var(--text-primary)" }}
           >
-            {cert.name}
+            <CurioText text={cert.name} />
           </h3>
           <p
             className="text-sm mb-2"
             style={{ color: "var(--text-secondary)" }}
           >
-            {cert.issuer} · {cert.date}
+            <CurioText text={`${cert.issuer} · ${cert.date}`} />
           </p>
           {cert.verificationUrl ? (
             <a
@@ -48,11 +50,11 @@ export function CertCard({ cert, index }: CertCardProps) {
               style={{ color: "var(--accent-secondary)" }}
             >
               <ExternalLink size={12} />
-              Verify Credential
+              <CurioText text="Verify Credential" variant="find" />
             </a>
           ) : (
             <span className="text-xs font-mono" style={{ color: "var(--text-muted)" }}>
-              Verification Pending
+              <CurioText text="Verification Pending" />
             </span>
           )}
         </div>
@@ -79,7 +81,7 @@ export function CertCard({ cert, index }: CertCardProps) {
             style={{ color: "var(--accent-secondary)" }}
           >
             <ExternalLink size={12} />
-            View full certificate
+            <CurioText text="View full certificate" variant="find" />
           </span>
         </a>
       ) : null}

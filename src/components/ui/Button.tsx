@@ -1,5 +1,7 @@
 "use client";
 
+import { CurioText } from "@/components/ui/CurioText";
+
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { type ReactNode, type ButtonHTMLAttributes } from "react";
@@ -48,7 +50,7 @@ export function Button({
           className={brutalistClass}
         >
           {icon}
-          {children}
+          {typeof children === "string" ? <CurioText text={children} variant="find" /> : children}
         </a>
       );
     }
@@ -59,7 +61,7 @@ export function Button({
         {...(props as Record<string, unknown>)}
       >
         {icon}
-        {children}
+        {typeof children === "string" ? <CurioText text={children} variant="find" /> : children}
       </button>
     );
   }
@@ -100,7 +102,7 @@ export function Button({
         whileTap={{ scale: 0.98 }}
       >
         {icon}
-        {children}
+        {typeof children === "string" ? <CurioText text={children} variant="find" /> : children}
       </motion.a>
     );
   }
@@ -113,7 +115,7 @@ export function Button({
       {...(props as Record<string, unknown>)}
     >
       {icon}
-      {children}
+      {typeof children === "string" ? <CurioText text={children} variant="find" /> : children}
     </motion.button>
   );
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { CurioText } from "@/components/ui/CurioText";
+
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useForm, ValidationError } from "@formspree/react";
@@ -37,7 +39,7 @@ export function Contact() {
           {/* Contact Info */}
           <motion.div variants={fadeInLeft} className="space-y-6">
             <p className="text-base leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-              I&apos;m actively looking for internship opportunities in cybersecurity, IT security, and web development. Let&apos;s connect.
+              <CurioText text="I'm actively looking for internship opportunities in cybersecurity, IT security, and web development. Let's connect." />
             </p>
 
             <div className="space-y-4">
@@ -45,7 +47,7 @@ export function Contact() {
                 <div className="flex items-center gap-3">
                   <Mail size={18} style={{ color: "var(--accent-primary)" }} />
                   <a href={`mailto:${personal.email}`} className="text-sm hover:underline" style={{ color: "var(--text-primary)" }}>
-                    {personal.email}
+                    <CurioText text={personal.email} variant="telegram" />
                   </a>
                 </div>
               </GlassCard>
@@ -54,7 +56,7 @@ export function Contact() {
                 <div className="flex items-center gap-3">
                   <Github size={18} style={{ color: "var(--accent-primary)" }} />
                   <a href={socialLinks.professional[0].url} target="_blank" rel="noopener noreferrer" className="text-sm hover:underline" style={{ color: "var(--text-primary)" }}>
-                    github.com/arun-codex
+                    <CurioText text="github.com/arun-codex" variant="telegram" />
                   </a>
                 </div>
               </GlassCard>
@@ -63,7 +65,7 @@ export function Contact() {
                 <div className="flex items-center gap-3">
                   <Linkedin size={18} style={{ color: "var(--accent-primary)" }} />
                   <a href={socialLinks.professional[1].url} target="_blank" rel="noopener noreferrer" className="text-sm hover:underline" style={{ color: "var(--text-primary)" }}>
-                    linkedin.com/in/arun-codex
+                    <CurioText text="linkedin.com/in/arun-codex" variant="telegram" />
                   </a>
                 </div>
               </GlassCard>
@@ -71,7 +73,7 @@ export function Contact() {
               <GlassCard hover={false} className="!p-4">
                 <div className="flex items-center gap-3">
                   <MapPin size={18} style={{ color: "var(--accent-primary)" }} />
-                  <span className="text-sm" style={{ color: "var(--text-primary)" }}>India</span>
+                  <span className="text-sm" style={{ color: "var(--text-primary)" }}><CurioText text="India" /></span>
                 </div>
               </GlassCard>
             </div>
@@ -84,7 +86,7 @@ export function Contact() {
                 style={{ color: "var(--text-muted)" }}
               >
                 {showPersonal ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-                More About Me
+                <CurioText text="More About Me" variant="find" />
               </button>
               {showPersonal && (
                 <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} className="mt-3 flex gap-3">
@@ -116,18 +118,19 @@ export function Contact() {
                 <div className="text-center py-12">
                   <div className="text-4xl mb-4">✨</div>
                   <h3 className="text-lg font-semibold mb-2" style={{ color: "var(--text-primary)" }}>
-                    Message Sent!
+                    <CurioText text="Message Sent!" />
                   </h3>
                   <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
-                    Thanks for reaching out. I&apos;ll get back to you as soon as possible.
+                    <CurioText text="Thanks for reaching out. I'll get back to you as soon as possible." />
                   </p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div>
-                    <label htmlFor="contact-name" className="block text-sm font-medium mb-1.5" style={{ color: "var(--text-primary)" }}>Name</label>
+                    <label htmlFor="contact-name" className="block text-sm font-medium mb-1.5" style={{ color: "var(--text-primary)" }}><CurioText text="Name" variant="find" /></label>
                     <input
                       id="contact-name"
+                      aria-label="Name"
                       type="text"
                       name="name"
                       required
@@ -142,9 +145,10 @@ export function Contact() {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-email" className="block text-sm font-medium mb-1.5" style={{ color: "var(--text-primary)" }}>Email</label>
+                    <label htmlFor="contact-email" className="block text-sm font-medium mb-1.5" style={{ color: "var(--text-primary)" }}><CurioText text="Email" variant="find" /></label>
                     <input
                       id="contact-email"
+                      aria-label="Email"
                       type="email"
                       name="email"
                       required
@@ -160,9 +164,10 @@ export function Contact() {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-message" className="block text-sm font-medium mb-1.5" style={{ color: "var(--text-primary)" }}>Message</label>
+                    <label htmlFor="contact-message" className="block text-sm font-medium mb-1.5" style={{ color: "var(--text-primary)" }}><CurioText text="Message" variant="find" /></label>
                     <textarea
                       id="contact-message"
+                      aria-label="Message"
                       name="message"
                       required
                       rows={5}

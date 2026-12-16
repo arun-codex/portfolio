@@ -1,5 +1,7 @@
 "use client";
 
+import { CurioText } from "@/components/ui/CurioText";
+
 const QUICK_PROMPTS = [
   "What cybersecurity projects has Arun built?",
   "What are Arun's strongest technical skills?",
@@ -26,7 +28,7 @@ export function QuickPrompts({ onSelect }: QuickPromptsProps) {
           onClick={() => onSelect(prompt)}
           type="button"
         >
-          {prompt}
+          <CurioText text={prompt} variant="telegram" />
         </button>
       ))}
     </div>

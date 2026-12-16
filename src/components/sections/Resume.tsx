@@ -1,5 +1,7 @@
 "use client";
 
+import { CurioText } from "@/components/ui/CurioText";
+
 import { motion } from "framer-motion";
 import { fadeInUp, fadeInLeft, fadeInRight, staggerContainer } from "@/lib/animations";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -55,10 +57,10 @@ export function Resume() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-sm mb-1" style={{ color: "var(--text-primary)" }}>
-                      {item.title}
+                      <CurioText text={item.title} />
                     </h3>
                     <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
-                      {item.description}
+                      <CurioText text={item.description} />
                     </p>
                   </div>
                 </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import { CurioText } from "@/components/ui/CurioText";
+
 import { motion } from "framer-motion";
 import { fadeInUp, cardHover, cardTap } from "@/lib/animations";
 import { ExternalLink } from "lucide-react";
@@ -78,13 +80,13 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           className="text-lg font-semibold mb-2"
           style={{ color: "var(--text-primary)" }}
         >
-          {project.title}
+          <CurioText text={project.title} />
         </h3>
         <p
           className="text-sm leading-relaxed mb-4"
           style={{ color: "var(--text-secondary)" }}
         >
-          {project.description}
+          <CurioText text={project.description} />
         </p>
 
         {/* What I learned */}
@@ -97,8 +99,8 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               border: "1px solid var(--border-accent)",
             }}
           >
-            <span style={{ color: "var(--accent-secondary)" }}>{"// learned: "}</span>
-            {project.learned}
+            <span style={{ color: "var(--accent-secondary)" }}><CurioText text="// learned: " variant="find" /></span>
+            <CurioText text={project.learned} />
           </div>
         )}
 
@@ -114,7 +116,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                 border: "1px solid var(--border-accent)",
               }}
             >
-              {skill}
+              <CurioText text={skill} variant="find" />
             </span>
           ))}
         </div>

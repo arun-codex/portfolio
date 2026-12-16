@@ -1,5 +1,7 @@
 "use client";
 
+import { CurioText } from "@/components/ui/CurioText";
+
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { fadeInLeft, fadeInRight, staggerContainer } from "@/lib/animations";
@@ -42,7 +44,7 @@ function AnimatedCounter({ value, label }: { value: number; label: string }) {
         className="text-xs mt-1"
         style={{ color: "var(--text-secondary)" }}
       >
-        {label}
+        <CurioText text={label} variant="find" />
       </div>
     </div>
   );
@@ -67,7 +69,7 @@ export function About() {
               className="text-base leading-relaxed mb-6"
               style={{ color: "var(--text-secondary)" }}
             >
-              {personal.bio}
+              <CurioText text={personal.bio} />
             </p>
 
             <div className="space-y-4">
@@ -83,11 +85,10 @@ export function About() {
                     className="text-sm font-semibold mb-1"
                     style={{ color: "var(--text-primary)" }}
                   >
-                    Career Goal
+                    <CurioText text="Career Goal" />
                   </h3>
                   <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
-                    Currently focused on becoming internship-ready for cybersecurity roles,
-                    with particular interest in SOC, Blue Team, Linux, networking, and security operations.
+                    <CurioText text="Currently focused on becoming internship-ready for cybersecurity roles, with particular interest in SOC, Blue Team, Linux, networking, and security operations." />
                   </p>
                 </div>
               </div>
@@ -104,11 +105,10 @@ export function About() {
                     className="text-sm font-semibold mb-1"
                     style={{ color: "var(--text-primary)" }}
                   >
-                    Education
+                    <CurioText text="Education" />
                   </h3>
                   <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
-                    Bachelor of Computer Applications (BCA) at Parul University, Vadodara
-                    — building strong fundamentals in programming, networking, operating systems, and security.
+                    <CurioText text="Bachelor of Computer Applications (BCA) at Parul University, Vadodara — building strong fundamentals in programming, networking, operating systems, and security." />
                   </p>
                 </div>
               </div>
@@ -125,11 +125,10 @@ export function About() {
                     className="text-sm font-semibold mb-1"
                     style={{ color: "var(--text-primary)" }}
                   >
-                    Focus Areas
+                    <CurioText text="Focus Areas" />
                   </h3>
                   <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
-                    Linux administration, networking fundamentals, security concepts,
-                    Python scripting, secure web development, and practical lab work.
+                    <CurioText text="Linux administration, networking fundamentals, security concepts, Python scripting, secure web development, and practical lab work." />
                   </p>
                 </div>
               </div>
@@ -155,19 +154,19 @@ export function About() {
                 className="text-sm font-mono leading-relaxed"
                 style={{ color: "var(--text-secondary)" }}
               >
-                <span style={{ color: "var(--accent-primary)" }}>const</span>{" "}
-                <span style={{ color: "var(--accent-secondary)" }}>arun</span> = {`{`}
+                <span style={{ color: "var(--accent-primary)" }}><CurioText text="const" variant="find" /></span>{" "}
+                <span style={{ color: "var(--accent-secondary)" }}><CurioText text="arun" variant="find" /></span><CurioText text=" = {" variant="find" />
                 <br />
-                &nbsp;&nbsp;status:{" "}
-                <span style={{ color: "var(--accent-primary)" }}>&quot;actively learning&quot;</span>,
+                &nbsp;&nbsp;<CurioText text="status: " variant="find" />
+                <span style={{ color: "var(--accent-primary)" }}><CurioText text={'"actively learning"'} variant="find" /></span>,
                 <br />
-                &nbsp;&nbsp;seeking:{" "}
-                <span style={{ color: "var(--accent-primary)" }}>&quot;cybersecurity internship&quot;</span>,
+                &nbsp;&nbsp;<CurioText text="seeking: " variant="find" />
+                <span style={{ color: "var(--accent-primary)" }}><CurioText text={'"cybersecurity internship"'} variant="find" /></span>,
                 <br />
-                &nbsp;&nbsp;approach:{" "}
-                <span style={{ color: "var(--accent-primary)" }}>&quot;execution over theory&quot;</span>
+                &nbsp;&nbsp;<CurioText text="approach: " variant="find" />
+                <span style={{ color: "var(--accent-primary)" }}><CurioText text={'"execution over theory"'} variant="find" /></span>
                 <br />
-                {`}`};
+                <CurioText text="};" variant="find" />
               </p>
               <p
                 className="text-xs font-mono mt-4 pt-4"
@@ -176,7 +175,7 @@ export function About() {
                   borderTop: "1px solid var(--border-subtle)",
                 }}
               >
-                {"// "}{brandTagline}
+                <CurioText text={`// ${brandTagline}`} />
               </p>
             </GlassCard>
           </motion.div>

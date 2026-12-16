@@ -1,5 +1,7 @@
 "use client";
 
+import { CurioText } from "@/components/ui/CurioText";
+
 import { motion } from "framer-motion";
 import { fadeInUp, fadeInLeft, staggerContainer } from "@/lib/animations";
 import { personal, typingRoles, socialLinks } from "@/data/personal";
@@ -49,7 +51,7 @@ export function Hero() {
               className="portfolio-hero-eyebrow font-mono text-sm mb-4 tracking-wider"
               style={{ color: "var(--accent-secondary)" }}
             >
-              Hello, I&apos;m
+              <CurioText text="Hello, I'm" variant="find" />
             </p>
 
             {/* Main name */}
@@ -66,7 +68,7 @@ export function Hero() {
               className="text-xl sm:text-2xl font-medium mb-3"
               style={{ color: "var(--text-secondary)" }}
             >
-              {personal.headline}
+              <CurioText text={personal.headline} />
             </h2>
 
             {/* Typewriter */}
@@ -82,7 +84,7 @@ export function Hero() {
               className="portfolio-hero-bio text-base max-w-lg mb-8 leading-relaxed mx-auto lg:mx-0"
               style={{ color: "var(--text-secondary)" }}
             >
-              {personal.bio}
+              <CurioText text={personal.bio} />
             </p>
 
             {/* CTA Buttons */}
@@ -186,7 +188,7 @@ export function Hero() {
           className="portfolio-hero-scroll absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2"
         >
           <span className="text-xs font-mono" style={{ color: "var(--text-muted)" }}>
-            scroll
+            <CurioText text="scroll" variant="find" />
           </span>
           <motion.div
             animate={{ y: [0, 8, 0] }}

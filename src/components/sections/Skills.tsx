@@ -1,5 +1,7 @@
 "use client";
 
+import { CurioText } from "@/components/ui/CurioText";
+
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { staggerContainerFast, fadeInUp } from "@/lib/animations";
@@ -54,7 +56,7 @@ export function Skills() {
               }}
               aria-pressed={activeCategory === cat}
             >
-              {cat}
+              <CurioText text={cat} variant="find" />
             </button>
           ))}
         </motion.div>

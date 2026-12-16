@@ -1990,3 +1990,36 @@ section {
   color: #ef4444;
 }
 
+
+/* Curio text effects: visible words for long copy, character sweeps for short labels. */
+.colobus .curio-copy, .colobus .curio-copy-visual,
+.colobus .curio-copy-word, .colobus .curio-copy-unit {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+.colobus .curio-copy > .sr-only { user-select: none; }
+.colobus .curio-copy-visual { overflow-wrap: anywhere; }
+.colobus .curio-copy-word { display: inline-block; max-width: 100%; }
+.colobus .curio-copy-word .curio-copy-unit { display: inline-block; }
+@keyframes curio-copy-telegram {
+  from { opacity: .15; color: var(--accent-secondary); }
+  to { opacity: 1; color: inherit; }
+}
+@keyframes curio-copy-find {
+  0% { opacity: .35; }
+  50% { opacity: 1; color: var(--accent-secondary); background-color: var(--accent-secondary-glow); }
+  100% { opacity: 1; color: inherit; background-color: transparent; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .colobus .curio-copy[data-curio-playing] .curio-copy-unit {
+    animation-duration: 440ms;
+    animation-delay: var(--curio-delay, 0ms);
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+  }
+  .colobus .curio-copy[data-curio-playing][data-curio-variant="telegram"] .curio-copy-unit { animation-name: curio-copy-telegram; }
+  .colobus .curio-copy[data-curio-playing][data-curio-variant="loupe"] .curio-copy-unit { animation-name: curio-character-loupe; }
+  .colobus .curio-copy[data-curio-playing][data-curio-variant="find"] .curio-copy-unit { animation-name: curio-copy-find; }
+  .colobus :is(a,button,label):focus-visible .curio-copy-unit { animation: none !important; }
+}

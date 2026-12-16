@@ -1,5 +1,7 @@
 "use client";
 
+import { CurioText } from "@/components/ui/CurioText";
+
 import { useState, useCallback } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useThemeContext } from "@/components/providers/ThemeProvider";
@@ -46,7 +48,7 @@ export function AskArunButton() {
               transition={{ duration: 0.15, delay: 0.1 }}
               aria-hidden="true"
             >
-              Ask Arun
+              <CurioText text="Ask Arun" variant="find" />
             </motion.span>
 
             <motion.button

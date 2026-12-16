@@ -1,5 +1,7 @@
 "use client";
 
+import { CurioText } from "@/components/ui/CurioText";
+
 import { motion } from "framer-motion";
 import { fadeInUp } from "@/lib/animations";
 import { cn } from "@/lib/utils";
@@ -35,7 +37,7 @@ export function SectionHeading({
         className="inline-block font-mono text-sm font-medium tracking-wider uppercase mb-3"
         style={{ color: "var(--accent-primary)" }}
       >
-        {title}
+        <CurioText text={title} variant="find" />
       </span>
       {subtitle && (
         <h2 aria-label={subtitle} className="text-3xl md:text-4xl font-bold" style={{ color: "var(--text-primary)" }}>
