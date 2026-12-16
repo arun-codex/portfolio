@@ -50,6 +50,15 @@ describe("Liquid Glass theme isolation and accessibility", () => {
     expect(css).toContain("@supports not");
   });
 
+  it("uses live-text pearl-blue buttons with a specular edge and accessible fallback", () => {
+    const ink = palette.get("--liquid-button-ink")!;
+    expect(contrast(ink, palette.get("--liquid-button-base")!)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(ink, "#9cc6f6")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(ink, "#ffffff")).toBeGreaterThanOrEqual(4.5);
+    expect(css).toContain(".liquid-glass .liquid-button::after");
+    expect(css).toContain("var(--liquid-button-edge)");
+  });
+
   it("uses accessible colors for text on the base surface and button labels", () => {
     const background = palette.get("--bg-primary")!;
     for (const token of ["--text-primary", "--text-secondary", "--text-muted", "--accent-primary", "--accent-secondary"]) {

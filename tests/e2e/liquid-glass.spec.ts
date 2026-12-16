@@ -24,6 +24,10 @@ for (const width of [390, 820, 1440]) {
     expect(palette.accent).toBe("#0066cc");
     expect(palette.overflow).toBeLessThanOrEqual(2);
     await expect(page.locator(".portfolio-hero-content")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    const resume = page.locator("#home .liquid-button--primary");
+    await expect(resume).toHaveCSS("color", "rgb(16, 40, 77)");
+    await expect(resume).toHaveCSS("border-radius", "999px");
+    await expect(resume).toHaveAttribute("download", "");
     const chrome = page.locator("[data-portfolio-navbar] > nav");
     await expect(chrome).toHaveCSS("background-color", "rgba(255, 255, 255, 0.43)");
     await page.emulateMedia({ contrast: "more" });
