@@ -24,6 +24,7 @@ export function Skills() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
+          data-liquid-segmented
           className="flex flex-wrap justify-center gap-2 mb-12"
         >
           {skillCategories.map((cat) => (

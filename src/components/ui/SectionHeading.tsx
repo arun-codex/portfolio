@@ -30,6 +30,7 @@ export function SectionHeading({
       )}
     >
       <span
+        data-section-kicker={subtitle ? "redundant" : "primary"}
         className="inline-block font-mono text-sm font-medium tracking-wider uppercase mb-3"
         style={{ color: "var(--accent-primary)" }}
       >
@@ -41,6 +42,7 @@ export function SectionHeading({
         </h2>
       )}
       <div
+        data-section-rule
         className="mt-4 mx-auto h-1 w-12 rounded-full"
         style={{
           background: "linear-gradient(90deg, var(--accent-primary), var(--accent-secondary))",

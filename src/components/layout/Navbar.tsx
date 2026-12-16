@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { navbarVariants, mobileMenuVariants } from "@/lib/animations";
+import { useLiquidRefraction } from "@/hooks/useLiquidRefraction";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { useThemeContext } from "@/components/providers/ThemeProvider";
 import { navLinks, personal } from "@/data/personal";
@@ -49,6 +50,7 @@ function ThemeMenuControl({
   onClose: () => void;
 }) {
   const isLiquidGlass = theme === "liquid-glass";
+  const popoverLens = useLiquidRefraction<HTMLDivElement>(isLiquidGlass && open);
   const [winterMode, setWinterMode] = useState(true);
 
   useEffect(() => {
@@ -117,6 +119,8 @@ function ThemeMenuControl({
       <AnimatePresence>
         {open && (
           <motion.div
+            ref={popoverLens}
+            data-liquid-chrome
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
@@ -284,6 +288,7 @@ export function Navbar() {
   const activeId = useScrollSpy(sectionIds);
   const { theme, setTheme, mounted } = useThemeContext();
   const isCyberpunk = theme === "cyberpunk";
+  const navLens = useLiquidRefraction<HTMLElement>(theme === "liquid-glass");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -476,6 +481,8 @@ export function Navbar() {
       )}
     >
       <nav
+        ref={navLens}
+        data-liquid-chrome
         className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between"
         role="navigation"
         aria-label="Main navigation"
@@ -568,6 +575,7 @@ export function Navbar() {
               initial="closed"
               animate="open"
               exit="closed"
+              data-liquid-chrome
               className="portfolio-mobile-drawer fixed top-16 right-0 bottom-0 w-72 md:hidden p-6 flex flex-col gap-2"
               style={{ background: "var(--bg-surface)", borderLeft: "1px solid var(--border-subtle)" }}
             >

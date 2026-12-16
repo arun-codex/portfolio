@@ -2,6 +2,8 @@
 
 import { useState, useCallback } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useThemeContext } from "@/components/providers/ThemeProvider";
+import { useLiquidRefraction } from "@/hooks/useLiquidRefraction";
 import { AskArunPanel } from "./AskArunPanel";
 
 /**
@@ -15,6 +17,8 @@ import { AskArunPanel } from "./AskArunPanel";
  */
 export function AskArunButton() {
   const [isOpen, setIsOpen] = useState(false);
+  const { theme } = useThemeContext();
+  const lens = useLiquidRefraction<HTMLButtonElement>(theme === "liquid-glass" && !isOpen);
 
   const handleClose = useCallback(() => setIsOpen(false), []);
   const handleToggle = useCallback(() => {
@@ -46,6 +50,8 @@ export function AskArunButton() {
             </motion.span>
 
             <motion.button
+              ref={lens}
+              data-liquid-chrome
               className="ask-arun-fab"
               onClick={handleToggle}
               aria-label="Open Ask Arun AI assistant"

@@ -39,6 +39,15 @@ describe("Liquid Glass theme isolation and accessibility", () => {
     });
   });
 
+  it("separates opaque content from translucent controls, with accessibility fallbacks", () => {
+    expect(palette.get("--bg-glass")).toBe("#ffffff");
+    expect(palette.get("--liquid-chrome")).toContain("0.78");
+    expect(css).toContain("var(--liquid-refraction");
+    expect(css).toContain("prefers-reduced-transparency: reduce");
+    expect(css).toContain("prefers-contrast: more");
+    expect(css).toContain("@supports not");
+  });
+
   it("uses accessible colors for text on the base surface and button labels", () => {
     const background = palette.get("--bg-primary")!;
     for (const token of ["--text-primary", "--text-secondary", "--text-muted", "--accent-primary", "--accent-secondary"]) {

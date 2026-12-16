@@ -29,7 +29,7 @@ export function Projects() {
           viewport={{ once: true }}
           className="flex flex-wrap justify-center gap-2 mb-12"
         >
-          <div className="flex flex-wrap gap-2">
+          <div data-liquid-segmented className="flex flex-wrap gap-2">
             {projectCategories.map((cat) => (
               <button
                 key={cat}

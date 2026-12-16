@@ -23,6 +23,12 @@ for (const width of [390, 820, 1440]) {
     expect(palette.background).toBe("#f2f2f7");
     expect(palette.accent).toBe("#0066cc");
     expect(palette.overflow).toBeLessThanOrEqual(2);
+    await expect(page.locator(".portfolio-hero-content")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    const chrome = page.locator("[data-portfolio-navbar] > nav");
+    await expect(chrome).toHaveCSS("background-color", "rgba(251, 252, 255, 0.78)");
+    await page.emulateMedia({ contrast: "more" });
+    await expect(chrome).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await page.emulateMedia({ contrast: "no-preference" });
 
     if (width < 1024) {
       await page.getByRole("button", { name: "Open menu" }).click();

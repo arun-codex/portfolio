@@ -136,7 +136,7 @@ const themes: Record<Theme, AskArunThemeVars> = {
 
   /* ── Liquid Glass ───────────────────────────────────────────────────── */
   "liquid-glass": {
-    "--ask-panel-bg": "rgba(250, 251, 255, 0.94)",
+    "--ask-panel-bg": "#fafbff",
     "--ask-panel-surface": "rgba(255, 255, 255, 0.82)",
     "--ask-panel-border": "rgba(43, 58, 82, 0.15)",
     "--ask-panel-text": "#000000",
@@ -146,7 +146,7 @@ const themes: Record<Theme, AskArunThemeVars> = {
     "--ask-accent-glow": "rgba(0, 122, 255, 0.12)",
     "--ask-user-bg": "linear-gradient(180deg, #0068ce, #0056bb)",
     "--ask-user-text": "#ffffff",
-    "--ask-assistant-bg": "rgba(255, 255, 255, 0.88)",
+    "--ask-assistant-bg": "#ffffff",
     "--ask-assistant-border": "rgba(43, 58, 82, 0.12)",
     "--ask-assistant-text": "#3c3c43",
     "--ask-input-bg": "#f2f2f7",
