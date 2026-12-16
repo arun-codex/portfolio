@@ -31,7 +31,7 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
-        source: "/terminal",
+        source: "/terminal(.*)",
         headers: [
           {
             key: "Content-Security-Policy",

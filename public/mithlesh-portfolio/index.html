@@ -580,26 +580,17 @@ $ <span class="caret">█</span></pre>
             <div class="container">
                 <header class="section-head reveal">
                     <span class="tag">&lt;shell&gt;</span>
-                    <h2>Interactive <em>Terminal</em></h2>
-                    <p>A safe, sandboxed shell. Type <span class="mono g">help</span> to list commands.</p>
+                    <h2>ArunX <em>Linux Lab</em></h2>
+                    <p>Real, isolated browser-based Linux OS powered by WebAssembly &amp; v86. Click <span class="mono g">Start Linux</span> to boot <span class="mono g">guest@arunx:~$</span>.</p>
                 </header>
 
-                <div class="term-window shell reveal" id="shell">
-                    <div class="term-bar"><i></i><i></i><i></i><span>guest@Arun-portfolio: ~</span></div>
-                    <div class="term-body shell-body" id="shellOut" aria-live="polite"></div>
-                    <form class="shell-input" id="shellForm" autocomplete="off">
-                        <label for="shellIn" class="ps">guest@mr:~$</label>
-                        <input id="shellIn" type="text" spellcheck="false" autocapitalize="off"
-                            aria-label="Terminal command input" placeholder="type 'help'">
-                    </form>
-                </div>
-                <div class="shell-hints reveal">
-                    <button class="chip" data-cmd="help">help</button>
-                    <button class="chip" data-cmd="whoami">whoami</button>
-                    <button class="chip" data-cmd="skills">skills</button>
-                    <button class="chip" data-cmd="projects">projects</button>
-                    <button class="chip" data-cmd="contact">contact</button>
-                    <button class="chip" data-cmd="clear">clear</button>
+                <div class="reveal" style="max-width: 960px; margin: 0 auto;">
+                    <iframe
+                        src="/terminal/embed"
+                        title="ArunX Linux Lab"
+                        loading="lazy"
+                        style="width: 100%; height: 660px; border: 0; border-radius: 16px; background: transparent;"
+                    ></iframe>
                 </div>
             </div>
         </section>
