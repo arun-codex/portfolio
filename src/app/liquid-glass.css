@@ -1,0 +1,206 @@
+/* Liquid Glass: original portfolio layout, modern glossy silver-white surfaces.
+   Adapted from the user-provided MockFlow Apple Liquid Glass design guidance. */
+.liquid-glass {
+  color-scheme: light;
+  --bg-primary: #f2f2f7;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #e9edf6;
+  --bg-glass: rgba(255, 255, 255, 0.78);
+  --bg-glass-hover: rgba(255, 255, 255, 0.95);
+  --liquid-blue: #007aff;
+  /* Darker blue for readable text and white button labels. */
+  --accent-primary: #0066cc;
+  --accent-primary-hover: #0054b3;
+  --accent-primary-glow: rgba(0, 122, 255, 0.12);
+  --accent-secondary: #535ba7;
+  --accent-secondary-glow: rgba(100, 110, 210, 0.1);
+  --text-primary: #000000;
+  --text-secondary: #3c3c43;
+  --text-muted: #545761;
+  --border-subtle: rgba(65, 76, 101, 0.14);
+  --border-hover: rgba(0, 102, 204, 0.35);
+  --border-accent: rgba(0, 102, 204, 0.3);
+  --shadow-glow: 0 12px 35px rgba(0, 102, 204, 0.10);
+  --shadow-card: 0 14px 36px -18px rgba(38, 58, 89, 0.24), 0 2px 6px rgba(65, 76, 101, 0.06), inset 0 1px 0 #fff;
+  --radius-sm: 12px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --liquid-sheen: linear-gradient(180deg, #0068ce 0%, #0056b9 100%);
+  --liquid-surface: linear-gradient(145deg, rgba(255,255,255,0.94), rgba(250,251,255,0.66));
+}
+
+.liquid-glass body {
+  background: radial-gradient(ellipse at 14% 7%, #e0ebfc 0%, transparent 38%),
+    radial-gradient(ellipse at 88% 22%, #e8e6fb 0%, transparent 38%),
+    radial-gradient(ellipse at 21% 74%, #e8effb 0%, transparent 44%),
+    var(--bg-primary);
+  color: var(--text-primary);
+}
+.liquid-glass h1, .liquid-glass h2, .liquid-glass h3 {
+  letter-spacing: -0.035em;
+  text-shadow: none;
+}
+
+.liquid-glass .glass {
+  position: relative;
+  background: var(--liquid-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(20px) saturate(125%);
+  -webkit-backdrop-filter: blur(20px) saturate(125%);
+  border-radius: var(--radius-lg);
+}
+.liquid-glass .glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.96), inset 0 -1px 0 rgba(95,108,142,0.07);
+  pointer-events: none;
+}
+.liquid-glass .glass-hover:hover, .liquid-glass a.glass:hover, .liquid-glass article.glass:hover {
+  background: var(--bg-glass-hover);
+  border-color: var(--border-hover);
+  box-shadow: 0 18px 36px -18px rgba(0, 102, 204, 0.23), inset 0 1px 0 #fff;
+}
+
+/* A floating bright navigation surface; its menu stays above page content. */
+.liquid-glass [data-portfolio-navbar] {
+  position: fixed;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.liquid-glass [data-portfolio-navbar]::before { content: none; }
+.liquid-glass [data-portfolio-navbar] > nav {
+  position: relative;
+  width: min(calc(100% - 24px), 72rem);
+  margin: 8px auto 0;
+  height: 56px;
+  padding-inline: 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(65, 76, 101, 0.12);
+  box-shadow: 0 10px 30px -15px rgba(33, 50, 80, 0.27), inset 0 1px 0 #fff;
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+}
+.liquid-glass [data-portfolio-navbar] > nav > a { flex-shrink: 0; }
+.liquid-glass .portfolio-desktop-nav { gap: 3px; }
+.liquid-glass .portfolio-desktop-nav > a { padding-inline: 10px; border-radius: 14px; }
+.liquid-glass .liquid-theme-toggle, .liquid-glass .liquid-theme-menu {
+  background: var(--liquid-surface);
+  box-shadow: var(--shadow-card);
+}
+.liquid-glass .liquid-theme-menu { background: rgba(255,255,255,0.97); }
+.liquid-glass .liquid-theme-menu button:hover { background: var(--bg-surface-hover); }
+.liquid-glass .portfolio-mobile-drawer {
+  border-radius: 20px 0 0 20px;
+  box-shadow: -14px 16px 45px rgba(38, 58, 89, 0.16);
+  overflow-y: auto;
+}
+.liquid-glass .portfolio-mobile-backdrop { background: rgba(66, 76, 98, 0.18); }
+
+@media (max-width: 1023px) {
+  .liquid-glass .portfolio-desktop-nav { display: none; }
+  .liquid-glass .portfolio-mobile-controls { display: flex; }
+  .liquid-glass .portfolio-mobile-backdrop, .liquid-glass .portfolio-mobile-drawer { display: flex; }
+}
+
+/* Hero and content: keep the existing sections and photography, refine the treatment. */
+.liquid-glass #home { padding-block: clamp(100px, 12vw, 152px) 64px; min-height: min(900px, 100svh); }
+.liquid-glass #home .grid-bg-animated, .liquid-glass .glow-dot { display: none; }
+.liquid-glass .portfolio-hero-content {
+  padding: clamp(24px, 5vw, 64px);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, rgba(255,255,255,0.87), rgba(255,255,255,0.55));
+  border: 1px solid rgba(255,255,255,0.95);
+  box-shadow: 0 26px 66px -32px rgba(37, 59, 103, 0.26), inset 0 1px 0 #fff;
+}
+.liquid-glass #home h1 { font-size: clamp(2.65rem, 6vw, 4.8rem); font-weight: 750; line-height: 1.04; }
+.liquid-glass #home h2 { line-height: 1.35; }
+.liquid-glass .portfolio-hero-portrait { filter: drop-shadow(0 18px 26px rgba(40, 67, 115, 0.16)); }
+.liquid-glass .portfolio-hero-portrait > div:first-child { background: linear-gradient(135deg, #fff, #b8d8fb, #eee8fc) !important; }
+.liquid-glass #home a[aria-label], .liquid-glass #contact a[aria-label], .liquid-glass footer a[aria-label] {
+  background: var(--liquid-surface);
+  box-shadow: 0 4px 12px -6px rgba(30, 49, 80, 0.2), inset 0 1px 0 #fff;
+}
+.liquid-glass #home .portfolio-hero-content > div:last-child { bottom: 12px; }
+.liquid-glass section:not(#home) { padding-block: clamp(56px, 8vw, 94px); }
+.liquid-glass #skills .glass { min-width: 0; gap: 10px; border-radius: 20px; }
+.liquid-glass #skills .glass > div { flex-shrink: 0; }
+.liquid-glass #skills .glass > span { overflow-wrap: anywhere; }
+.liquid-glass #projects article.glass { overflow: hidden; }
+.liquid-glass .project-image-overlay { background: rgba(242,242,247,0.88) !important; }
+.liquid-glass .project-image-overlay:focus-within { opacity: 1; }
+@media (hover: none) {
+  .liquid-glass .project-image-overlay { opacity: 1; inset: auto 8px 8px auto; padding: 5px; border-radius: 24px; }
+}
+
+/* Glossy buttons and segmented filters retain visible focus and readable labels. */
+.liquid-glass .liquid-button {
+  min-height: 44px;
+  border-radius: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.liquid-glass .liquid-button--primary {
+  background: var(--liquid-sheen);
+  border: 1px solid rgba(0, 79, 170, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 6px 16px rgba(0,96,201,0.18);
+}
+.liquid-glass .liquid-button--primary:hover { background: linear-gradient(#005ec4, #004caa); }
+.liquid-glass .liquid-button--ghost, .liquid-glass .liquid-button--outline {
+  background: var(--liquid-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent-primary);
+  box-shadow: inset 0 1px 0 #fff, 0 3px 8px rgba(44,65,100,0.06);
+}
+.liquid-glass .liquid-button--ghost:hover, .liquid-glass .liquid-button--outline:hover { color: var(--accent-primary-hover); background: white; border-color: var(--border-hover); }
+.liquid-glass #skills button[aria-pressed], .liquid-glass #projects button[aria-pressed] {
+  border-radius: 12px;
+  min-height: 44px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 3px 8px rgba(44,65,100,0.06);
+}
+.liquid-glass #skills button[aria-pressed="true"], .liquid-glass #projects button[aria-pressed="true"] { background: var(--liquid-sheen) !important; }
+.liquid-glass #contact input, .liquid-glass #contact textarea {
+  background: rgba(242,242,247,0.88) !important;
+  box-shadow: inset 0 1px 3px rgba(60,75,100,0.08);
+  border-radius: 12px;
+}
+.liquid-glass #contact input { min-height: 44px; }
+.liquid-glass #contact input:focus, .liquid-glass #contact textarea:focus {
+  outline: 2px solid var(--liquid-blue); outline-offset: 2px;
+}
+.liquid-glass #contact input::placeholder, .liquid-glass #contact textarea::placeholder { color: var(--text-muted); }
+.liquid-glass footer { background: var(--liquid-surface) !important; border-top: 1px solid var(--border-subtle); }
+.liquid-glass .loading-screen { background: var(--bg-primary); }
+.liquid-glass .scroll-progress { background: linear-gradient(90deg, var(--liquid-blue), #7d8ce8); }
+
+/* Command interface and Ask Arun share the light glass treatment. */
+.liquid-glass .terminal-overlay { background: rgba(46,60,83,0.25); }
+.liquid-glass .terminal-window { background: #fbfcff; border-color: var(--border-subtle); box-shadow: var(--shadow-card); }
+.liquid-glass .terminal-header { background: #eef1f7; border-bottom-color: var(--border-subtle); }
+.liquid-glass .terminal-body, .liquid-glass .terminal-body .output { color: var(--text-secondary); }
+.liquid-glass .terminal-body input { color: var(--text-primary) !important; }
+.liquid-glass .terminal-body .text-red-400 { color: #b42318; }
+.liquid-glass .ask-arun-fab { background: var(--liquid-sheen); box-shadow: 0 9px 22px rgba(0,102,204,0.2), inset 0 1px 0 rgba(255,255,255,0.42); }
+.liquid-glass .ask-arun-fab:hover { background: var(--accent-primary-hover); }
+.liquid-glass .ask-arun-panel { border-radius: 24px; }
+.liquid-glass .ask-arun-backdrop { background: rgba(46,60,83,0.2); }
+
+@media (max-width: 640px) {
+  .liquid-glass #home { padding-inline: 12px; padding-block: 92px 40px; min-height: auto; }
+  .liquid-glass .portfolio-hero-content { padding: 26px 16px 32px; }
+  .liquid-glass .portfolio-hero-portrait { width: min(230px, 76vw); height: min(230px, 76vw); }
+  .liquid-glass #skills .glass { padding: 12px; }
+  .liquid-glass #skills .glass > div { width: 34px; height: 34px; }
+  .liquid-glass .ask-arun-panel { border-radius: 24px 24px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .liquid-glass *, .liquid-glass *::before, .liquid-glass *::after { scroll-behavior: auto; }
+}

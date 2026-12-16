@@ -1,0 +1,36 @@
+import { test, expect } from "@playwright/test";
+import { waitForAppReady } from "../helpers/browser";
+
+for (const width of [390, 820, 1440]) {
+  test(`Liquid Glass at ${width}px uses light glass and fits the viewport`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.addInitScript(() => {
+      localStorage.setItem("portfolio-theme", "liquid-glass");
+      localStorage.setItem("portfolio-visited", "true");
+    });
+    await page.goto("/");
+    await waitForAppReady(page);
+    await expect(page.locator("html")).toHaveClass(/liquid-glass/);
+    await expect(page.getByRole("heading", { name: "Arun Kumar" })).toBeVisible();
+    const palette = await page.evaluate(() => {
+      const root = getComputedStyle(document.documentElement);
+      return {
+        background: root.getPropertyValue("--bg-primary").trim().toLowerCase(),
+        accent: root.getPropertyValue("--accent-primary").trim().toLowerCase(),
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+      };
+    });
+    expect(palette.background).toBe("#f2f2f7");
+    expect(palette.accent).toBe("#0066cc");
+    expect(palette.overflow).toBeLessThanOrEqual(2);
+
+    if (width < 1024) {
+      await page.getByRole("button", { name: "Open menu" }).click();
+      await expect(page.locator(".portfolio-mobile-drawer")).toBeVisible();
+      await page.getByRole("button", { name: "Close menu" }).click();
+      await expect(page.locator(".portfolio-mobile-drawer")).not.toBeVisible();
+    }
+    await page.getByRole("button", { name: /open ask arun ai assistant/i }).click();
+    await expect(page.getByRole("dialog", { name: /ask arun/i })).toBeVisible();
+  });
+}

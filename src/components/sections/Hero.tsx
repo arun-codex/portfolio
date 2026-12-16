@@ -29,7 +29,7 @@ export function Hero() {
       <div className="glow-dot glow-dot-purple top-20 -left-32" />
       <div className="glow-dot glow-dot-cyan bottom-20 -right-32" />
 
-      <div className="relative z-10 max-w-6xl mx-auto w-full">
+      <div className="portfolio-hero-content relative z-10 max-w-6xl mx-auto w-full">
         <motion.div
           variants={staggerContainer}
           initial={false}
@@ -140,7 +140,7 @@ export function Hero() {
             variants={fadeInUp}
             initial={false}
             animate="visible"
-            className="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 shrink-0"
+            className="portfolio-hero-portrait relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 shrink-0"
           >
             <div
               className="absolute inset-0 rounded-full"

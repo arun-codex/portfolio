@@ -32,7 +32,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
         <div
-          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3"
+          className="project-image-overlay absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3"
           style={{ background: "rgba(11, 15, 20, 0.8)" }}
         >
           {project.github && (

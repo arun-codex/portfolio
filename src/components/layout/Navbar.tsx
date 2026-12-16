@@ -89,7 +89,7 @@ function ThemeMenuControl({
   const panelClass = isCyberpunk
     ? "border border-[#FFFFFF] bg-black"
     : isLiquidGlass
-    ? "border border-white/15 bg-[#07111f]/95 shadow-[0_16px_40px_rgba(0,0,0,0.4),0_0_20px_rgba(93,220,255,0.15)] text-[#f4f8ff]"
+    ? "liquid-theme-menu border border-[var(--border-subtle)] bg-[var(--bg-glass)] text-[var(--text-primary)]"
     : "border border-[var(--border-subtle)] bg-[var(--bg-glass)]";
 
   return (
@@ -101,10 +101,10 @@ function ThemeMenuControl({
           isCyberpunk
             ? "border border-[#333333] bg-black text-white hover:border-[#00FF00]"
             : isLiquidGlass
-            ? "border border-white/20 bg-white/5 text-[#f4f8ff] hover:bg-white/10 hover:border-cyan-400/40"
+            ? "liquid-theme-toggle border border-[var(--border-subtle)] bg-[var(--bg-glass)] hover:bg-[var(--bg-surface-hover)]"
             : "border border-[var(--border-subtle)] bg-[var(--bg-glass)] hover:bg-[var(--bg-surface-hover)]"
         )}
-        style={{ color: isCyberpunk ? "#FFFFFF" : isLiquidGlass ? "#f4f8ff" : "var(--text-secondary)" }}
+        style={{ color: isCyberpunk ? "#FFFFFF" : isLiquidGlass ? "var(--accent-primary)" : "var(--text-secondary)" }}
         aria-haspopup="menu"
         aria-expanded={open}
       >
@@ -129,7 +129,7 @@ function ThemeMenuControl({
             <div
               className={cn(
                 "px-2 pb-2 text-[11px] font-semibold uppercase tracking-[0.18em]",
-                isCyberpunk ? "text-[#FFFFFF]" : isLiquidGlass ? "text-cyan-300" : "text-[var(--text-muted)]"
+                isCyberpunk ? "text-[#FFFFFF]" : isLiquidGlass ? "text-[var(--accent-primary)]" : "text-[var(--text-muted)]"
               )}
             >
               Theme List
@@ -153,14 +153,14 @@ function ThemeMenuControl({
                         ? isCyberpunk
                           ? "#00FF00"
                           : isLiquidGlass
-                          ? "rgba(93, 220, 255, 0.16)"
+                          ? "var(--accent-primary-glow)"
                           : "var(--accent-primary)"
                         : "transparent",
                       color: isActive
                         ? isCyberpunk
                           ? "#000000"
                           : isLiquidGlass
-                          ? "#5DDCFF"
+                          ? "var(--accent-primary)"
                           : "#ffffff"
                         : isCyberpunk
                         ? "#FFFFFF"
@@ -170,7 +170,7 @@ function ThemeMenuControl({
                           ? isCyberpunk
                             ? "#00FF00"
                             : isLiquidGlass
-                            ? "rgba(93, 220, 255, 0.45)"
+                            ? "var(--border-accent)"
                             : "var(--accent-primary)"
                           : isCyberpunk
                           ? "#333333"
@@ -190,7 +190,7 @@ function ThemeMenuControl({
                           ? isCyberpunk
                             ? "#00FF00"
                             : isLiquidGlass
-                            ? "#5DDCFF"
+                            ? "var(--accent-primary)"
                             : "#ffffff"
                           : isCyberpunk
                           ? "#888888"
@@ -222,14 +222,14 @@ function ThemeMenuControl({
                     ? isCyberpunk
                       ? "#00FF00"
                       : isLiquidGlass
-                      ? "rgba(93, 220, 255, 0.16)"
+                      ? "var(--accent-primary-glow)"
                       : "var(--accent-primary)"
                     : "transparent",
                   color: winterMode
                     ? isCyberpunk
                       ? "#000000"
                       : isLiquidGlass
-                      ? "#5DDCFF"
+                      ? "var(--accent-primary)"
                       : "#ffffff"
                     : isCyberpunk
                     ? "#FFFFFF"
@@ -239,7 +239,7 @@ function ThemeMenuControl({
                       ? isCyberpunk
                         ? "#00FF00"
                         : isLiquidGlass
-                        ? "rgba(93, 220, 255, 0.45)"
+                        ? "var(--border-accent)"
                         : "var(--accent-primary)"
                       : isCyberpunk
                       ? "#333333"
@@ -258,7 +258,7 @@ function ThemeMenuControl({
                       ? isCyberpunk
                         ? "#000000"
                         : isLiquidGlass
-                        ? "#5DDCFF"
+                        ? "var(--accent-primary)"
                         : "#ffffff"
                       : isCyberpunk
                       ? "#888888"
@@ -464,6 +464,7 @@ export function Navbar() {
   /* ── Default (dark / light) Navbar ── */
   return (
     <motion.header
+      data-portfolio-navbar
       variants={navbarVariants}
       initial={false}
       animate="visible"
@@ -492,7 +493,7 @@ export function Navbar() {
         </a>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="portfolio-desktop-nav hidden md:flex items-center gap-3">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -528,7 +529,7 @@ export function Navbar() {
         </div>
 
         {/* Mobile Controls */}
-        <div className="flex md:hidden items-center gap-2">
+        <div className="portfolio-mobile-controls flex md:hidden items-center gap-2">
           {mounted && (
             <ThemeMenuControl
               theme={theme}
@@ -559,7 +560,7 @@ export function Navbar() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 top-16 bg-black/50 backdrop-blur-sm md:hidden"
+              className="portfolio-mobile-backdrop fixed inset-0 top-16 bg-black/50 backdrop-blur-sm md:hidden"
               onClick={() => setMobileOpen(false)}
             />
             <motion.div
@@ -567,7 +568,7 @@ export function Navbar() {
               initial="closed"
               animate="open"
               exit="closed"
-              className="fixed top-16 right-0 bottom-0 w-72 md:hidden p-6 flex flex-col gap-2"
+              className="portfolio-mobile-drawer fixed top-16 right-0 bottom-0 w-72 md:hidden p-6 flex flex-col gap-2"
               style={{ background: "var(--bg-surface)", borderLeft: "1px solid var(--border-subtle)" }}
             >
               {mounted && (
