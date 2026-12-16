@@ -67,8 +67,7 @@ export function Button({
   const baseStyles = cn(
     "inline-flex items-center justify-center gap-2 font-medium rounded-[var(--radius-md)] transition-all duration-[var(--transition-base)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]",
     isColobus && "btn-colobus",
-    theme === "liquid-glass" && `liquid-button liquid-button--${variant}`,
-    theme === "duskline" && `duskline-button duskline-button--${variant}`
+    theme === "liquid-glass" && `liquid-button liquid-button--${variant}`
   );
 
   const variants = {

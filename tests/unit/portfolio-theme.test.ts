@@ -26,20 +26,9 @@ describe("Main Portfolio Theme Engine", () => {
     expect(localStorage.getItem("portfolio-theme")).toBe("liquid-glass");
   });
 
-  it("restores Duskline and removes its class when another theme is selected", () => {
-    setStoredTheme("duskline");
+  it("cycles correctly through all 6 themes including liquid-glass", () => {
     const { result } = renderHook(() => useTheme());
-    expect(result.current.theme).toBe("duskline");
-    expect(document.documentElement).toHaveClass("duskline");
-    act(() => result.current.setTheme("colobus"));
-    expect(document.documentElement).not.toHaveClass("duskline");
-    expect(document.documentElement).toHaveClass("colobus");
-    expect(getStoredTheme()).toBe("colobus");
-  });
-
-  it("cycles correctly through all 7 themes including Duskline", () => {
-    const { result } = renderHook(() => useTheme());
-    const expectedOrder: Theme[] = ["dark", "light", "cyberpunk", "terminal", "colobus", "liquid-glass", "duskline"];
+    const expectedOrder: Theme[] = ["dark", "light", "cyberpunk", "terminal", "colobus", "liquid-glass"];
 
     let current = result.current.theme;
     for (let i = 0; i < expectedOrder.length; i++) {

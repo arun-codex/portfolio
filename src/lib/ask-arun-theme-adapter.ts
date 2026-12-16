@@ -154,25 +154,6 @@ const themes: Record<Theme, AskArunThemeVars> = {
     "--ask-code-bg": "#e7dfd7",
     "--ask-glow-shadow": "0 24px 70px -24px rgba(91, 68, 51, 0.24), inset 0 1px 0 #fff",
   },
-  duskline: {
-    "--ask-panel-bg": "#211b30",
-    "--ask-panel-surface": "#2d253d",
-    "--ask-panel-border": "#69516a",
-    "--ask-panel-text": "#fff1e5",
-    "--ask-panel-muted": "#d6c1cd",
-    "--ask-accent": "#f3b77e",
-    "--ask-accent-hover": "#ffce9c",
-    "--ask-accent-glow": "#e6a57530",
-    "--ask-user-bg": "#f3b77e",
-    "--ask-user-text": "#251b2d",
-    "--ask-assistant-bg": "#382b43",
-    "--ask-assistant-border": "#69516a",
-    "--ask-assistant-text": "#fff1e5",
-    "--ask-input-bg": "#201a2e",
-    "--ask-input-border": "#69516a",
-    "--ask-code-bg": "#171524",
-    "--ask-glow-shadow": "0 22px 65px -25px #080711",
-  },
 };
 
 /**
