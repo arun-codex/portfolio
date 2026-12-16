@@ -594,13 +594,13 @@
             btn.disabled = true; label.textContent = 'Encrypting & sending...';
             setStatus('> opening secure channel...', '');
             try {
-                const res = await fetch('https://api.web3forms.com/submit', {
+                const res = await fetch('https://formspree.io/f/xzdovwke', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
                     body: JSON.stringify(data)
                 });
                 const json = await res.json().catch(() => ({}));
-                if (res.ok && json.success !== false) {
+                if (res.ok) {
                     setStatus('[+] transmission received. I\'ll get back to you soon.', 'ok');
                     form.reset();
                 } else {

@@ -1,0 +1,3 @@
+
+# Keep v86 binaries and runtime scripts byte-exact for SHA-256 verification
+public/linux/* -text
