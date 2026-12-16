@@ -39,7 +39,7 @@ export function markVisited(): void {
 /**
  * Get current theme from localStorage.
  */
-export function getStoredTheme(): "dark" | "light" | "cyberpunk" | "terminal" | "colobus" | "liquid-glass" | null {
+export function getStoredTheme(): "dark" | "light" | "cyberpunk" | "terminal" | "colobus" | "liquid-glass" | "signal-ops" | null {
   if (!isBrowser()) return null;
   try {
     const stored = localStorage.getItem("portfolio-theme");
@@ -49,7 +49,8 @@ export function getStoredTheme(): "dark" | "light" | "cyberpunk" | "terminal" | 
       stored === "cyberpunk" ||
       stored === "terminal" ||
       stored === "colobus" ||
-      stored === "liquid-glass"
+      stored === "liquid-glass" ||
+      stored === "signal-ops"
     ) return stored;
     return null;
   } catch {
@@ -60,7 +61,7 @@ export function getStoredTheme(): "dark" | "light" | "cyberpunk" | "terminal" | 
 /**
  * Store theme preference.
  */
-export function setStoredTheme(theme: "dark" | "light" | "cyberpunk" | "terminal" | "colobus" | "liquid-glass"): void {
+export function setStoredTheme(theme: "dark" | "light" | "cyberpunk" | "terminal" | "colobus" | "liquid-glass" | "signal-ops"): void {
   if (!isBrowser()) return;
   try {
     localStorage.setItem("portfolio-theme", theme);

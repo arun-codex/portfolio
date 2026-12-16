@@ -34,6 +34,7 @@ const themeOptions = [
   { key: "terminal", label: "Terminal", icon: "⌨️" },
   { key: "colobus", label: "Colobus Curio", icon: "🎨" },
   { key: "liquid-glass", label: "Liquid Glass", icon: "💧" },
+  { key: "signal-ops", label: "Signal Ops", icon: "📡" },
 ] as const;
 
 function ThemeMenuControl({
@@ -127,7 +128,7 @@ function ThemeMenuControl({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             className={cn(
-              "absolute right-0 top-full z-[100] mt-2 w-[220px] max-w-[calc(100vw-24px)] rounded-[var(--radius-md)] p-2 shadow-2xl backdrop-blur-md",
+              "absolute right-0 top-full z-[100] mt-2 w-[220px] max-w-[calc(100vw-24px)] max-h-[calc(100dvh-100px)] overflow-y-auto rounded-[var(--radius-md)] p-2 shadow-2xl backdrop-blur-md",
               panelClass,
               isCyberpunk && "font-mono"
             )}
@@ -167,7 +168,7 @@ function ThemeMenuControl({
                           ? "#000000"
                           : isLiquidGlass
                           ? "var(--accent-primary)"
-                          : "#ffffff"
+                          : theme === "signal-ops" ? "#081c20" : "#ffffff"
                         : isCyberpunk
                         ? "#FFFFFF"
                         : "var(--text-secondary)",
@@ -197,7 +198,7 @@ function ThemeMenuControl({
                             ? "#00FF00"
                             : isLiquidGlass
                             ? "var(--accent-primary)"
-                            : "#ffffff"
+                            : theme === "signal-ops" ? "#081c20" : "#ffffff"
                           : isCyberpunk
                           ? "#888888"
                           : "var(--text-muted)",
@@ -236,7 +237,7 @@ function ThemeMenuControl({
                       ? "#000000"
                       : isLiquidGlass
                       ? "var(--accent-primary)"
-                      : "#ffffff"
+                      : theme === "signal-ops" ? "#081c20" : "#ffffff"
                     : isCyberpunk
                     ? "#FFFFFF"
                     : "var(--text-secondary)",
@@ -265,7 +266,7 @@ function ThemeMenuControl({
                         ? "#000000"
                         : isLiquidGlass
                         ? "var(--accent-primary)"
-                        : "#ffffff"
+                        : theme === "signal-ops" ? "#081c20" : "#ffffff"
                       : isCyberpunk
                       ? "#888888"
                       : "var(--text-muted)",

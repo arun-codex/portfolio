@@ -9,6 +9,7 @@ const allThemes: Theme[] = [
   "terminal",
   "colobus",
   "liquid-glass",
+  "signal-ops",
 ];
 
 const requiredVars = [
@@ -36,7 +37,7 @@ describe("Ask Arun Theme Adapter", () => {
     expect(typeof getAskArunThemeVars).toBe("function");
   });
 
-  it("returns complete CSS variable maps for all 6 portfolio themes", () => {
+  it("returns complete CSS variable maps for all 7 portfolio themes", () => {
     for (const theme of allThemes) {
       const vars = getAskArunThemeVars(theme);
       for (const key of requiredVars) {
@@ -95,8 +96,8 @@ describe("Ask Arun Theme Adapter", () => {
       (t) => getAskArunThemeVars(t)["--ask-panel-bg"]
     );
     const unique = new Set(backgrounds);
-    // All 6 themes should have distinct backgrounds
-    expect(unique.size).toBe(6);
+    // All 7 themes should have distinct backgrounds
+    expect(unique.size).toBe(7);
   });
 
   it("light theme has clearly different text colour from dark (readability)", () => {

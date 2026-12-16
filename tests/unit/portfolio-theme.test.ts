@@ -26,9 +26,9 @@ describe("Main Portfolio Theme Engine", () => {
     expect(localStorage.getItem("portfolio-theme")).toBe("liquid-glass");
   });
 
-  it("cycles correctly through all 6 themes including liquid-glass", () => {
+  it("cycles correctly through all 7 themes including Signal Ops", () => {
     const { result } = renderHook(() => useTheme());
-    const expectedOrder: Theme[] = ["dark", "light", "cyberpunk", "terminal", "colobus", "liquid-glass"];
+    const expectedOrder: Theme[] = ["dark", "light", "cyberpunk", "terminal", "colobus", "liquid-glass", "signal-ops"];
 
     let current = result.current.theme;
     for (let i = 0; i < expectedOrder.length; i++) {

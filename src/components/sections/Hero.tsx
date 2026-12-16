@@ -6,6 +6,8 @@ import { motion } from "framer-motion";
 import { fadeInUp, fadeInLeft, staggerContainer } from "@/lib/animations";
 import { personal, typingRoles, socialLinks } from "@/data/personal";
 import { Button } from "@/components/ui/Button";
+import { SignalConsole } from "@/components/ui/SignalConsole";
+import { useThemeContext } from "@/components/providers/ThemeProvider";
 import { CurioHeadingText } from "@/components/ui/CurioHeadingText";
 import { TypeWriter } from "@/components/ui/TypeWriter";
 import { AnimatedGrid } from "@/components/ui/AnimatedGrid";
@@ -22,6 +24,8 @@ const socialIconMap: Record<string, React.ElementType> = {
 };
 
 export function Hero() {
+  const { theme } = useThemeContext();
+  const isSignal = theme === "signal-ops";
   return (
     <section
       id="home"
@@ -51,7 +55,7 @@ export function Hero() {
               className="portfolio-hero-eyebrow font-mono text-sm mb-4 tracking-wider"
               style={{ color: "var(--accent-secondary)" }}
             >
-              <CurioText text="Hello, I'm" variant="find" />
+              {isSignal ? "Cybersecurity portfolio" : <CurioText text="Hello, I'm" variant="find" />}
             </p>
 
             {/* Main name */}
@@ -139,8 +143,8 @@ export function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* Profile Image */}
-          <motion.div
+          {/* Theme-specific interactive console or standard portrait */}
+          {isSignal ? <SignalConsole /> : <motion.div
             variants={fadeInUp}
             initial={false}
             animate="visible"
@@ -177,7 +181,7 @@ export function Hero() {
               }}
               aria-hidden="true"
             />
-          </motion.div>
+          </motion.div>}
         </motion.div>
 
         {/* Scroll Indicator */}
