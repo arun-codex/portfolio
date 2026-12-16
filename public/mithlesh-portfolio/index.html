@@ -1,0 +1,735 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arun Kumar | Ethical Hacker &amp; Penetration Tester</title>
+    <meta name="description"
+        content="Arun Kumar — aspiring Ethical Hacker and Penetration Tester, BCA (Cyber Security) student from India. Web application security, network security and AI-assisted security tooling.">
+    <meta name="keywords"
+        content="Arun Kumar, ethical hacker, penetration tester, cybersecurity portfolio, web application security, OWASP, Surat">
+    <meta name="author" content="Arun Kumar">
+    <meta name="theme-color" content="#050807">
+    <link rel="canonical" href="https://arun-codex.github.io/Arunrana-portfolio/">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Arun Kumar | Ethical Hacker &amp; Penetration Tester">
+    <meta property="og:description"
+        content="Think like an attacker. Secure like a defender. Portfolio of Arun Kumar — aspiring cybersecurity professional.">
+    <meta property="og:url" content="https://arun-codex.github.io/Arunrana-portfolio/">
+    <meta property="og:image" content="https://arunx.xyz/images/og-image.png">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23050807'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='30' fill='%2300ff88'%3EMR%3C/text%3E%3C/svg%3E">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Arun Kumar",
+        "jobTitle": "Aspiring Ethical Hacker & Penetration Tester",
+        "address": { "@type": "PostalAddress", "addressLocality": "India", "addressCountry": "IN" },
+        "url": "https://arun-codex.github.io/Arunrana-portfolio/",
+        "sameAs": ["https://github.com/arun-codex", "https://www.linkedin.com/in/arun-codex/"]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="portfolio.css">
+    <noscript>
+        <style>
+            #loader { display: none; }
+            body.is-loading { overflow: auto; }
+            .reveal, .skill-list li { opacity: 1 !important; transform: none !important; }
+        </style>
+    </noscript>
+</head>
+
+<body class="is-loading">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ============ BOOT LOADER ============ -->
+    <div id="loader" role="status" aria-label="Loading">
+        <div class="loader-box">
+            <div class="loader-logo glitch" data-text="AK://">AK://</div>
+            <pre class="loader-log" id="loaderLog"></pre>
+            <div class="loader-bar"><span id="loaderBar"></span></div>
+            <div class="loader-meta"><span id="loaderPct">0%</span><span>SECURE_BOOT</span></div>
+        </div>
+    </div>
+
+    <!-- ambient layers -->
+    <canvas id="netCanvas" aria-hidden="true"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+    <!-- ============ HEADER ============ -->
+    <header class="header" id="header">
+        <nav class="nav container" aria-label="Primary">
+            <a href="#home" class="logo" aria-label="Arun Kumar — home">
+                <span class="logo-bracket">[</span>AK<span class="logo-blink">_</span><span
+                    class="logo-bracket">]</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about" class="nav-link">about</a></li>
+                <li><a href="#skills" class="nav-link">skills</a></li>
+                <li><a href="#projects" class="nav-link">projects</a></li>
+                <li><a href="#experience" class="nav-link">journey</a></li>
+                <li><a href="#certs" class="nav-link">certs</a></li>
+                <li><a href="#terminal" class="nav-link">terminal</a></li>
+                <li><a href="#game" class="nav-link">play<sup class="nav-new">NEW</sup></a></li>
+                <li><a href="#contact" class="nav-link nav-cta">contact</a></li>
+            </ul>
+            <div class="nav-clock" title="Your local time">
+                <span class="dot-live"></span><span id="navClock">--:--:--</span>
+            </div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"
+                aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main">
+
+        <!-- ============ HERO ============ -->
+        <section class="hero" id="home">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <p class="hero-kicker reveal"><span class="dot-live"></span> AVAILABLE FOR INTERNSHIPS &amp;
+                        SECURITY ROLES</p>
+
+                    <h1 class="hero-name glitch reveal" data-text="Arun Kumar">Arun Kumar</h1>
+
+                    <p class="hero-title reveal">ETHICAL HACKER <span class="sep">|</span> PENETRATION TESTER</p>
+                    <p class="hero-sub reveal">Aspiring Cybersecurity Professional <span class="sep">|</span> BCA
+                        Student</p>
+
+                    <p class="hero-typed reveal" aria-live="polite">
+                        <span class="prompt">&gt;</span> <span id="typedRole"></span><span class="caret">█</span>
+                    </p>
+
+                    <p class="hero-desc reveal">Combining offensive security fundamentals, AI automation, and 3+ years of
+                        professional operational experience — learning to break systems so they can be built
+                        stronger.</p>
+
+                    <div class="hero-actions reveal">
+                        <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-terminal"></i> Explore My
+                            Work</a>
+                        <a href="Arun_Resume.pdf" class="btn btn-ghost" download><i
+                                class="fa-solid fa-download"></i> Download Resume</a>
+                    </div>
+
+                    <div class="hero-socials reveal">
+                        <a href="https://github.com/arun-codex" target="_blank" rel="noopener"
+                            aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/arun-codex/" target="_blank" rel="noopener"
+                            aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="mailto:arun.cyberx@gmail.com" aria-label="Email"><i
+                                class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal">
+                    <div class="id-card tilt">
+                        <span class="corner tl"></span><span class="corner tr"></span>
+                        <span class="corner bl"></span><span class="corner br"></span>
+                        <div class="id-photo">
+                            <img src="/images/profile.png" alt="Portrait of Arun Kumar" width="320"
+                                height="320">
+                            <div class="id-scan" aria-hidden="true"></div>
+                        </div>
+                        <div class="id-online"><span class="dot-live"></span> ONLINE</div>
+                    </div>
+
+                    <div class="status-panel" aria-label="Status">
+                        <div class="panel-head"><span>SYS_STATUS</span><span class="blink-green">●
+                                LIVE</span></div>
+                        <ul>
+                            <li><span>operator</span><b>arun.x</b></li>
+                            <li><span>location</span><b>India</b></li>
+                            <li><span>mode</span><b class="g">learning + building</b></li>
+                            <li><span>focus</span><b id="focusCycle">web app security</b></li>
+                            <li><span>local_time</span><b id="panelClock">--:--</b></li>
+                        </ul>
+                        <div class="panel-pulse" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    </div>
+
+                    <div class="term-window hero-term">
+                        <div class="term-bar"><i></i><i></i><i></i><span>Arun@kali: ~</span></div>
+                        <pre class="term-body" id="heroTerm" aria-label="Terminal introduction"></pre>
+                    </div>
+                </div>
+            </div>
+            <a href="#about" class="scroll-hint" aria-label="Scroll to About"><span>scroll</span><i
+                    class="fa-solid fa-chevron-down"></i></a>
+        </section>
+
+        <!-- marquee -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <span>PENETRATION TESTING</span><b>//</b><span>WEB APP SECURITY</span><b>//</b><span>OWASP TOP
+                    10</span><b>//</b><span>NETWORK SECURITY</span><b>//</b><span>VULNERABILITY
+                    ASSESSMENT</span><b>//</b><span>AI + CYBERSECURITY</span><b>//</b>
+                <span>PENETRATION TESTING</span><b>//</b><span>WEB APP SECURITY</span><b>//</b><span>OWASP TOP
+                    10</span><b>//</b><span>NETWORK SECURITY</span><b>//</b><span>VULNERABILITY
+                    ASSESSMENT</span><b>//</b><span>AI + CYBERSECURITY</span><b>//</b>
+            </div>
+        </div>
+
+        <!-- ============ ABOUT ============ -->
+        <section class="section" id="about">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="tag">&lt;about&gt;</span>
+                    <h2>Operator <em>Profile</em></h2>
+                    <p>Who's behind the terminal.</p>
+                </header>
+
+                <div class="about-grid">
+                    <article class="profile-card reveal">
+                        <span class="corner tl"></span><span class="corner br"></span>
+                        <div class="profile-top">
+                            <img src="/images/profile.png" alt="" width="96" height="96" loading="lazy">
+                            <div>
+                                <h3>Arun Kumar</h3>
+                                <p class="mono g">ethical_hacker // pentester</p>
+                                <p class="mono muted"><i class="fa-solid fa-location-dot"></i> India</p>
+                            </div>
+                        </div>
+                        <dl class="profile-facts">
+                            <div><dt>education</dt><dd>BCA (Cyber Security) — pursuing</dd></div>
+                            <div><dt>experience</dt><dd>3+ yrs data ops &amp; office management</dd></div>
+                            <div><dt>focus</dt><dd>Pentesting · Web security · Networking</dd></div>
+                            <div><dt>exploring</dt><dd>AI-assisted security automation</dd></div>
+                        </dl>
+                        <div class="profile-status"><span class="dot-live"></span> Open to internships &amp;
+                            collaboration</div>
+                    </article>
+
+                    <div class="term-window about-term reveal">
+                        <div class="term-bar"><i></i><i></i><i></i><span>~/about.md</span></div>
+                        <div class="term-body about-body">
+                            <p><span class="ps">$</span> cat about.md</p>
+                            <p>My name is <b class="g">Arun Kumar</b>. I'm pursuing a <b>BCA</b> with a focus on
+                                cybersecurity, and I'm deeply interested in <b>ethical hacking</b> and
+                                <b>penetration testing</b>.</p>
+                            <p>I spend my time exploring <b>vulnerability assessment</b>, <b>web application
+                                    security</b>, <b>networking</b>, and how <b>AI automation</b> can speed up
+                                security research — building small tools and practicing in lab environments.</p>
+                            <p>Before (and alongside) security, I've built professional experience in <b>data
+                                    operations</b> and <b>office management</b> — work that taught me accuracy,
+                                documentation discipline, and attention to detail. Those habits carry straight into
+                                recon notes and reports.</p>
+                            <p><span class="ps">$</span> echo $MOTTO</p>
+                            <p class="g">"Think like an attacker. Secure like a defender."</p>
+                            <p><span class="ps">$</span> <span class="caret">█</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ SKILLS ============ -->
+        <section class="section section-alt" id="skills">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="tag">&lt;skills&gt;</span>
+                    <h2>Security <em>Arsenal</em></h2>
+                    <p>Tools and concepts I work with in labs and projects. No inflated percentages — just what's
+                        loaded.</p>
+                </header>
+
+                <div class="skill-filter reveal" role="tablist" aria-label="Filter skills">
+                    <button class="chip active" data-filter="all" role="tab" aria-selected="true">all</button>
+                    <button class="chip" data-filter="offensive" role="tab" aria-selected="false">offensive</button>
+                    <button class="chip" data-filter="network" role="tab" aria-selected="false">network</button>
+                    <button class="chip" data-filter="tools" role="tab" aria-selected="false">tools</button>
+                    <button class="chip" data-filter="code" role="tab" aria-selected="false">code</button>
+                    <button class="chip" data-filter="other" role="tab" aria-selected="false">other</button>
+                </div>
+
+                <div class="skills-grid">
+                    <article class="skill-card reveal" data-cat="offensive">
+                        <span class="corner tl"></span><span class="corner br"></span>
+                        <div class="skill-head"><i class="fa-solid fa-user-secret"></i>
+                            <div>
+                                <h3>Offensive Security</h3><span class="mono">module_01</span>
+                            </div>
+                        </div>
+                        <ul class="skill-list">
+                            <li><i class="fa-solid fa-crosshairs"></i>Penetration Testing</li>
+                            <li><i class="fa-solid fa-magnifying-glass-chart"></i>Vulnerability Assessment</li>
+                            <li><i class="fa-solid fa-list-ol"></i>OWASP Top 10</li>
+                            <li><i class="fa-solid fa-globe"></i>Web Application Security</li>
+                            <li><i class="fa-solid fa-bug"></i>Bug Bounty Research</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-card reveal" data-cat="network">
+                        <span class="corner tl"></span><span class="corner br"></span>
+                        <div class="skill-head"><i class="fa-solid fa-network-wired"></i>
+                            <div>
+                                <h3>Network Security</h3><span class="mono">module_02</span>
+                            </div>
+                        </div>
+                        <ul class="skill-list">
+                            <li><i class="fa-solid fa-satellite-dish"></i>Nmap</li>
+                            <li><i class="fa-solid fa-fish"></i>Wireshark</li>
+                            <li><i class="fa-solid fa-diagram-project"></i>TCP/IP</li>
+                            <li><i class="fa-solid fa-tower-broadcast"></i>Network Scanning</li>
+                            <li><i class="fa-solid fa-chart-line"></i>Network Analysis</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-card reveal" data-cat="tools">
+                        <span class="corner tl"></span><span class="corner br"></span>
+                        <div class="skill-head"><i class="fa-solid fa-toolbox"></i>
+                            <div>
+                                <h3>Security Tools</h3><span class="mono">module_03</span>
+                            </div>
+                        </div>
+                        <ul class="skill-list">
+                            <li><i class="fa-brands fa-linux"></i>Kali Linux</li>
+                            <li><i class="fa-solid fa-shield-halved"></i>Burp Suite</li>
+                            <li><i class="fa-solid fa-skull-crossbones"></i>Metasploit</li>
+                            <li><i class="fa-solid fa-bolt"></i>OWASP ZAP</li>
+                            <li><i class="fa-solid fa-fish"></i>Wireshark</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-card reveal" data-cat="code">
+                        <span class="corner tl"></span><span class="corner br"></span>
+                        <div class="skill-head"><i class="fa-solid fa-code"></i>
+                            <div>
+                                <h3>Programming &amp; Automation</h3><span class="mono">module_04</span>
+                            </div>
+                        </div>
+                        <ul class="skill-list">
+                            <li><i class="fa-brands fa-python"></i>Python</li>
+                            <li><i class="fa-solid fa-c"></i>C</li>
+                            <li><i class="fa-brands fa-js"></i>JavaScript</li>
+                            <li><i class="fa-solid fa-robot"></i>AI Automation</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-card reveal" data-cat="other">
+                        <span class="corner tl"></span><span class="corner br"></span>
+                        <div class="skill-head"><i class="fa-solid fa-layer-group"></i>
+                            <div>
+                                <h3>Other Technologies</h3><span class="mono">module_05</span>
+                            </div>
+                        </div>
+                        <ul class="skill-list">
+                            <li><i class="fa-brands fa-git-alt"></i>Git</li>
+                            <li><i class="fa-brands fa-github"></i>GitHub</li>
+                            <li><i class="fa-brands fa-docker"></i>Docker</li>
+                            <li><i class="fa-brands fa-linux"></i>Linux</li>
+                            <li><i class="fa-solid fa-database"></i>MySQL</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-card skill-card-info reveal" data-cat="all-only">
+                        <span class="corner tl"></span><span class="corner br"></span>
+                        <pre class="mono">$ ./arsenal --status
+[+] 5 modules loaded
+[+] 24 entries indexed
+[i] proficiency: growing daily
+[i] method: labs, projects,
+    and documentation
+$ <span class="caret">█</span></pre>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PROJECTS ============ -->
+        <section class="section" id="projects">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="tag">&lt;projects&gt;</span>
+                    <h2>Featured <em>Operations</em></h2>
+                    <p>Real things I've built — security tooling, AI, and the web.</p>
+                </header>
+
+                <div class="projects-grid">
+                    <!-- 01 -->
+                    <article class="project-card reveal tilt">
+                        <span class="corner tl"></span><span class="corner br"></span>
+                        <div class="project-head">
+                            <span class="project-no">01</span>
+                            <h3>AI-Powered Pentesting Agent</h3>
+                            <span class="badge badge-red">AI + SECURITY</span>
+                        </div>
+                        <div class="project-preview">
+                            <img src="output2.png" alt="Screenshot of the AI-Powered Pentesting Agent" loading="lazy"
+                                width="1200" height="675">
+                        </div>
+                        <pre class="project-exec" data-lines='[
+"$ git clone github.com/arun-codex/AI-Powered-Pentesting-Agent-",
+"$ cat stack.txt",
+"Python · LangChain · OpenAI API · Metasploit",
+"$ cat pipeline.txt",
+"recon → exploitation → structured report"
+]'></pre>
+                        <p class="project-desc">An autonomous LLM-driven security agent that orchestrates complete
+                            penetration test workflows — from initial reconnaissance through exploitation to
+                            structured reporting. Reduces manual recon time by automating Nmap scans and CVE
+                            cross-referencing in a single pipeline.</p>
+                        <ul class="stack"><li>Python</li><li>LangChain</li><li>OpenAI API</li><li>Metasploit</li></ul>
+                        <div class="project-actions">
+                            <a class="btn btn-primary btn-sm"
+                                href="https://github.com/arun-codex/AI-Powered-Pentesting-Agent-"
+                                target="_blank" rel="noopener"><i class="fab fa-github"></i> Source</a>
+                        </div>
+                    </article>
+
+                    <!-- 02 -->
+                    <article class="project-card reveal tilt">
+                        <span class="corner tl"></span><span class="corner br"></span>
+                        <div class="project-head">
+                            <span class="project-no">02</span>
+                            <h3>Cybersecurity Learning Journey</h3>
+                            <span class="badge">ACTIVE</span>
+                        </div>
+                        <div class="project-preview">
+                            <img src="/images/projects/cybersecurity-learning.png" alt="Screenshot of Cybersecurity Learning Journey"
+                                loading="lazy" width="1200" height="675">
+                        </div>
+                        <pre class="project-exec" data-lines='[
+"$ git clone https://github.com/arun-codex/cybersecurity-learning",
+"[ok] networking, Linux, SOC & Blue Team labs",
+"$ cat stack.txt",
+"Linux · Networking · SOC · Blue Team",
+"$ cat focus.txt",
+"OSI, TCP/IP, permissions, threat analysis"
+]'></pre>
+                        <p class="project-desc">Hands-on cybersecurity learning journey focused on networking, Linux,
+                            SOC, Blue Team, security analysis, and practical labs.</p>
+                        <ul class="stack"><li>Linux</li><li>Networking</li><li>SOC</li><li>Blue Team</li></ul>
+                        <div class="project-actions">
+                            <a class="btn btn-primary btn-sm" href="https://github.com/arun-codex/cybersecurity-learning" target="_blank"
+                                rel="noopener"><i class="fa-brands fa-github"></i> View Repo</a>
+                        </div>
+                    </article>
+
+                    <!-- 03 -->
+                    <article class="project-card reveal tilt">
+                        <span class="corner tl"></span><span class="corner br"></span>
+                        <div class="project-head">
+                            <span class="project-no">03</span>
+                            <h3>Weather UI Dashboard</h3>
+                            <span class="badge">LIVE</span>
+                        </div>
+                        <div class="project-preview">
+                            <img src="/images/projects/weather.png" alt="Screenshot of the Weather UI Dashboard" loading="lazy"
+                                width="1200" height="675">
+                        </div>
+                        <pre class="project-exec" data-lines='[
+"$ open https://weather-omega-pink.vercel.app",
+"[ok] demo online",
+"$ cat stack.txt",
+"React · Next.js · TypeScript · API",
+"$ cat about.txt",
+"saved cities → 7-day forecast → responsive UI"
+]'></pre>
+                        <p class="project-desc">A modern weather dashboard built with React and deployed on Vercel.
+                            Features saved cities, 7-day forecasts, and a responsive UI with smooth animations.</p>
+                        <ul class="stack"><li>React</li><li>Next.js</li><li>TypeScript</li></ul>
+                        <div class="project-actions">
+                            <a class="btn btn-primary btn-sm" href="https://weather-omega-pink.vercel.app/"
+                                target="_blank" rel="noopener"><i class="fa-solid fa-play"></i> Live Demo</a>
+                        </div>
+                    </article>
+                </div>
+
+                <p class="more-link reveal"><a href="https://github.com/arun-codex" target="_blank"
+                        rel="noopener"><span class="g">$</span> ls github.com/arun-codex --all <i
+                            class="fa-solid fa-arrow-right"></i></a></p>
+            </div>
+        </section>
+
+        <!-- ============ EXPERIENCE & EDUCATION ============ -->
+        <section class="section section-alt" id="experience">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="tag">&lt;journey&gt;</span>
+                    <h2>Operation <em>Logs</em></h2>
+                    <p>Experience and education, in order.</p>
+                </header>
+
+                <ol class="timeline" id="timeline">
+                    <span class="timeline-line" aria-hidden="true"><span id="timelineFill"></span></span>
+
+                    <li class="tl-item reveal">
+                        <span class="tl-node" aria-hidden="true"></span>
+                        <div class="tl-card">
+                            <span class="corner tl"></span><span class="corner br"></span>
+                            <div class="tl-meta"><span class="mono">2023 — PRESENT</span><span
+                                    class="badge">ACTIVE</span></div>
+                            <h3>Data Entry &amp; Office Management Specialist</h3>
+                            <p class="tl-org"><i class="fa-solid fa-building"></i> Dutch Glass · Surat, IN</p>
+                            <p>Managing daily data operations with zero errors, automating Excel reporting
+                                pipelines, and handling multi-channel customer queries with structured discipline.
+                            </p>
+                            <ul class="stack"><li>Data Ops</li><li>Excel Automation</li><li>Documentation</li></ul>
+                        </div>
+                    </li>
+
+                    <li class="tl-item reveal">
+                        <span class="tl-node tl-node-edu" aria-hidden="true"></span>
+                        <div class="tl-card">
+                            <span class="corner tl"></span><span class="corner br"></span>
+                            <div class="tl-meta"><span class="mono">2025 — 2028 · PURSUING</span><span
+                                    class="badge badge-red">EDUCATION</span></div>
+                            <h3>BCA — Cyber Security</h3>
+                            <p class="tl-org"><i class="fa-solid fa-graduation-cap"></i> Parul University · Vadodara</p>
+                            <p>Cybersecurity-focused learning: offensive security, penetration testing, networking,
+                                and AI-augmented security research alongside the academic curriculum.</p>
+                            <ul class="stack"><li>Offensive Security</li><li>Networking</li><li>Programming</li></ul>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============ CERTIFICATIONS & LEARNING ============ -->
+        <section class="section" id="certs">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="tag">&lt;certifications&gt;</span>
+                    <h2>Training <em>Roadmap</em></h2>
+                    <p>Verified entries only. Slots marked <span class="mono r">AWAITING_VERIFICATION</span> are
+                        reserved and will be filled as they're earned.</p>
+                </header>
+
+                <!--
+                    HOW TO FILL A SLOT:
+                    1. Change class "cert-card pending" to "cert-card verified".
+                    2. Replace the <h3> / <p> text with the real title and issuer.
+                    3. Change the status badge text to VERIFIED and add a link to the credential
+                       or public profile in the .cert-link anchor (remove the "hidden" attribute).
+                -->
+                <div class="certs-grid">
+                    <article class="cert-card verified reveal">
+                        <div class="cert-icon"><i class="fa-solid fa-flask"></i></div>
+                        <h3>Independent Security Research</h3>
+                        <p>Building an AI-powered pentesting agent that automates recon, CVE cross-referencing and
+                            reporting.</p>
+                        <div class="cert-foot"><span class="badge">ACTIVE</span>
+                            <a class="cert-link" href="https://github.com/arun-codex/AI-Powered-Pentesting-Agent-"
+                                target="_blank" rel="noopener">view <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="cert-card reveal">
+                        <div class="cert-icon"><i class="fa-solid fa-certificate"></i></div>
+                        <h3>Introduction to Cybersecurity</h3>
+                        <p>Cisco Networking Academy · 2026</p>
+                        <div class="cert-foot"><span class="badge">VERIFIED</span>
+                            <a class="cert-link" href="https://www.credly.com/badges/88f06a0c-96a7-46f7-821c-69edb48a0ba0"
+                                target="_blank" rel="noopener">verify <i class="fa-solid fa-arrow-right"></i></a></div>
+                    </article>
+
+                    <article class="cert-card pending reveal">
+                        <div class="cert-icon"><i class="fa-solid fa-dragon"></i></div>
+                        <h3>TryHackMe</h3>
+                        <p>[ rank · rooms completed · badges ]</p>
+                        <div class="cert-foot"><span class="badge badge-red">AWAITING_VERIFICATION</span>
+                            <a class="cert-link" href="#" hidden>profile</a></div>
+                    </article>
+
+                    <article class="cert-card pending reveal">
+                        <div class="cert-icon"><i class="fa-solid fa-cube"></i></div>
+                        <h3>Hack The Box</h3>
+                        <p>[ rank · machines owned · challenges ]</p>
+                        <div class="cert-foot"><span class="badge badge-red">AWAITING_VERIFICATION</span>
+                            <a class="cert-link" href="#" hidden>profile</a></div>
+                    </article>
+
+                    <article class="cert-card pending reveal">
+                        <div class="cert-icon"><i class="fa-solid fa-bug"></i></div>
+                        <h3>Bug Bounty Activity</h3>
+                        <p>[ platform · reports submitted / accepted ]</p>
+                        <div class="cert-foot"><span class="badge badge-red">AWAITING_VERIFICATION</span>
+                            <a class="cert-link" href="#" hidden>profile</a></div>
+                    </article>
+
+                    <article class="cert-card pending reveal">
+                        <div class="cert-icon"><i class="fa-solid fa-flag"></i></div>
+                        <h3>CTF Participation</h3>
+                        <p>[ event · team · placement ]</p>
+                        <div class="cert-foot"><span class="badge badge-red">AWAITING_VERIFICATION</span>
+                            <a class="cert-link" href="#" hidden>details</a></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ TERMINAL EMULATOR ============ -->
+        <section class="section section-alt" id="terminal">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="tag">&lt;shell&gt;</span>
+                    <h2>ArunX <em>Linux Lab</em></h2>
+                    <p>Real, isolated browser-based Linux OS powered by WebAssembly &amp; v86. Click <span class="mono g">Start Linux</span> to boot <span class="mono g">guest@arunx:~$</span>.</p>
+                </header>
+
+                <div class="reveal" style="max-width: 960px; margin: 0 auto;">
+                    <iframe
+                        src="/terminal/embed"
+                        title="ArunX Linux Lab"
+                        style="width: 100%; height: 660px; border: 0; border-radius: 16px; background: transparent;"
+                    ></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ MINI GAME ============ -->
+        <section class="section" id="game">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="tag">&lt;play&gt;</span>
+                    <h2>Packet <em>Snake 2.0</em></h2>
+                    <p>Cybersecurity arcade break — 6 modes, 4 difficulties, firewalls, power-ups, achievements &amp; local leaderboard.</p>
+                </header>
+
+                <div class="reveal" style="max-width: 920px; margin: 0 auto;">
+                    <iframe
+                        src="/packet-snake"
+                        title="Packet Snake 2.0"
+                        loading="lazy"
+                        style="width: 100%; height: 760px; border: 0; border-radius: 16px; background: transparent;"
+                    ></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CONTACT ============ -->
+        <section class="section section-alt" id="contact">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="tag">&lt;contact&gt;</span>
+                    <h2>Establish <em>Uplink</em></h2>
+                    <p>Have an opportunity, a project, or a question about security? Let's talk.</p>
+                </header>
+
+                <div class="contact-grid">
+                    <div class="contact-channels reveal">
+                        <p class="mono g uplink"><span class="dot-live"></span> UPLINK_ESTABLISHED</p>
+                        <a class="channel" href="mailto:arun.cyberx@gmail.com">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div><span>ENCRYPTED_MAIL</span><b>arun.cyberx@gmail.com</b></div>
+                            <em>SECURE</em>
+                        </a>
+                        <a class="channel" href="https://www.linkedin.com/in/arun-codex/" target="_blank"
+                            rel="noopener">
+                            <i class="fab fa-linkedin-in"></i>
+                            <div><span>PROFESSIONAL_NET</span><b>linkedin.com/in/arun-codex</b></div>
+                            <em>ACTIVE</em>
+                        </a>
+                        <a class="channel" href="https://github.com/arun-codex" target="_blank" rel="noopener">
+                            <i class="fab fa-github"></i>
+                            <div><span>CODE_REPOSITORY</span><b>github.com/arun-codex</b></div>
+                            <em>SYNCED</em>
+                        </a>
+                        <a class="channel" href="https://arunx.xyz" target="_blank" rel="noopener">
+                            <i class="fa-solid fa-globe"></i>
+                            <div><span>MAIN_PORTAL</span><b>arunx.xyz</b></div>
+                            <em>ONLINE</em>
+                        </a>
+                        <a class="channel" href="https://www.instagram.com/arunx.xyz/" target="_blank"
+                            rel="noopener">
+                            <i class="fab fa-instagram"></i>
+                            <div><span>SOCIAL_FEED</span><b>@arunx.xyz</b></div>
+                            <em>PUBLIC</em>
+                        </a>
+                        <p class="mono muted small">India · <span id="istClock">--:--</span> IST</p>
+                    </div>
+
+                    <form class="contact-form reveal" id="contactForm" novalidate>
+                        <span class="corner tl"></span><span class="corner br"></span>
+                        <p class="mono form-title">&gt; TRANSMISSION</p>
+                        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off"
+                            aria-hidden="true">
+
+                        <div class="field">
+                            <label for="cfName">&gt; IDENTITY</label>
+                            <input id="cfName" name="name" type="text" placeholder="Your name" required
+                                maxlength="100" autocomplete="name">
+                        </div>
+                        <div class="field">
+                            <label for="cfEmail">&gt; RETURN_ADDRESS</label>
+                            <input id="cfEmail" name="email" type="email" placeholder="you@example.com" required
+                                maxlength="150" autocomplete="email">
+                        </div>
+                        <div class="field">
+                            <label for="cfSubject">&gt; SUBJECT</label>
+                            <input id="cfSubject" name="subject" type="text" placeholder="What's this about?"
+                                maxlength="150">
+                        </div>
+                        <div class="field">
+                            <label for="cfMsg">&gt; MESSAGE</label>
+                            <textarea id="cfMsg" name="message" rows="5" placeholder="Your message..." required
+                                maxlength="5000"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block" id="cfSubmit"><i
+                                class="fa-solid fa-paper-plane"></i> <span>Send Message</span></button>
+                        <p class="form-status mono" id="cfStatus" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <p class="footer-name glitch" data-text="Arun Kumar">Arun Kumar</p>
+                <p class="mono g">Ethical Hacker | Penetration Tester</p>
+                <blockquote>"Think Like an Attacker. Secure Like a Defender."</blockquote>
+            </div>
+            <nav class="footer-nav" aria-label="Footer">
+                <h4>// navigate</h4>
+                <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+                <a href="#experience">Journey</a><a href="#certs">Certifications</a><a href="#contact">Contact</a>
+                <a href="/terminal" target="_top">🐧 Real Linux Lab</a>
+            </nav>
+            <div class="footer-nav">
+                <h4>// connect</h4>
+                <a href="https://github.com/arun-codex" target="_blank" rel="noopener"><i
+                        class="fab fa-github"></i> GitHub</a>
+                <a href="https://www.linkedin.com/in/arun-codex/" target="_blank" rel="noopener"><i
+                        class="fab fa-linkedin-in"></i> LinkedIn</a>
+                <a href="mailto:arun.cyberx@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
+                <a href="/resume.pdf" download><i class="fa-solid fa-file-arrow-down"></i> Resume</a>
+            </div>
+        </div>
+        <div class="container footer-bottom mono">
+            <span>© <span id="year"></span> Arun Kumar. All rights reserved.</span>
+            <span><span class="dot-live"></span> all systems nominal · India</span>
+        </div>
+    </footer>
+
+    <button class="to-top" id="toTop" aria-label="Back to top">
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+            <circle cx="18" cy="18" r="16" class="ring-bg" />
+            <circle cx="18" cy="18" r="16" class="ring-fg" id="toTopRing" />
+        </svg>
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script src="portfolio.js"></script>
+</body>
+
+</html>

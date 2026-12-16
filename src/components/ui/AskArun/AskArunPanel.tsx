@@ -9,7 +9,7 @@ import { TypingIndicator } from "./TypingIndicator";
 import { type ChatMessage } from "./types";
 import { generateClientId } from "@/lib/utils";
 import { useThemeContext } from "@/components/providers/ThemeProvider";
-import { getAskArunThemeVars } from "@/lib/ask-arun-theme-adapter";
+import { getAskArunThemeVars, ARUN_TERMINAL_ASK_VARS } from "@/lib/ask-arun-theme-adapter";
 
 /* ── Constants ─────────────────────────────────────────────────────────── */
 
@@ -149,7 +149,25 @@ interface AskArunPanelProps {
 
 export function AskArunPanel({ isOpen, onClose }: AskArunPanelProps) {
   const { theme } = useThemeContext();
-  const askArunVars = getAskArunThemeVars(theme);
+  const [isArunTerminal, setIsArunTerminal] = useState(() =>
+    typeof document !== "undefined" && document.documentElement.dataset.arunTerminal === "true"
+  );
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const sync = () => {
+      setIsArunTerminal(document.documentElement.dataset.arunTerminal === "true");
+    };
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-arun-terminal"],
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  const askArunVars = isArunTerminal ? ARUN_TERMINAL_ASK_VARS : getAskArunThemeVars(theme);
   const [messages, setMessages] = useState<ChatMessage[]>(() => {
     // Fast initial render: use sessionStorage cache if available
     const cached = loadCachedHistory();

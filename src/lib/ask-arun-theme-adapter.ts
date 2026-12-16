@@ -160,6 +160,26 @@ const themes: Record<Theme, AskArunThemeVars> = {
  * Returns the Ask Arun CSS custom-property map for the given portfolio theme.
  * Pure function — no side effects, no state.
  */
+export const ARUN_TERMINAL_ASK_VARS: AskArunThemeVars = {
+  "--ask-panel-bg": "#050807",
+  "--ask-panel-surface": "rgba(5, 8, 7, 0.96)",
+  "--ask-panel-border": "rgba(0, 255, 136, 0.35)",
+  "--ask-panel-text": "#f1f5f9",
+  "--ask-panel-muted": "#94a3b8",
+  "--ask-accent": "#00ff88",
+  "--ask-accent-hover": "#00cc6a",
+  "--ask-accent-glow": "rgba(0, 255, 136, 0.2)",
+  "--ask-user-bg": "linear-gradient(135deg, #00ff88, #00cc6a)",
+  "--ask-user-text": "#050807",
+  "--ask-assistant-bg": "rgba(10, 18, 14, 0.92)",
+  "--ask-assistant-border": "rgba(0, 255, 136, 0.22)",
+  "--ask-assistant-text": "#e2e8f0",
+  "--ask-input-bg": "rgba(10, 16, 13, 0.92)",
+  "--ask-input-border": "rgba(0, 255, 136, 0.3)",
+  "--ask-code-bg": "rgba(10, 16, 13, 0.96)",
+  "--ask-glow-shadow": "0 0 30px rgba(0, 255, 136, 0.18)",
+};
+
 export function getAskArunThemeVars(theme: Theme): AskArunThemeVars {
   return themes[theme] ?? themes.dark;
 }

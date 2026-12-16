@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTerminal } from "@/hooks/useTerminal";
 
@@ -96,6 +97,13 @@ export function Terminal() {
               >
                 arun@portfolio:~
               </span>
+              <Link
+                href="/terminal"
+                onClick={() => setIsOpen(false)}
+                className="ml-auto rounded-md border border-[var(--border-accent)] bg-[var(--accent-primary-glow)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--accent-primary)] transition hover:opacity-90"
+              >
+                Launch Real Linux
+              </Link>
             </div>
 
             {/* Body */}

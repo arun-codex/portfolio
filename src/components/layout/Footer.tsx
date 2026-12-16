@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { personal, brandTagline, socialLinks, navLinks } from "@/data/personal";
 import { Mail } from "lucide-react";
 import { Github, Linkedin, Instagram } from "@/components/ui/SocialIcons";
@@ -60,6 +61,15 @@ export function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/terminal"
+                  className="text-sm transition-colors hover:underline"
+                  style={{ color: "var(--accent-secondary)" }}
+                >
+                  🐧 Real Linux Lab
+                </Link>
+              </li>
             </ul>
           </nav>
 

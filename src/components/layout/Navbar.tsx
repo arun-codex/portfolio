@@ -29,7 +29,6 @@ const themeOptions = [
   { key: "dark", label: "Arun Dark", icon: "🌑" },
   { key: "light", label: "Light", icon: "☀️" },
   { key: "cyberpunk", label: "Cyberpunk", icon: "⚡" },
-  { key: "terminal", label: "Terminal", icon: "⌨️" },
   { key: "colobus", label: "Colobus Curio", icon: "🎨" },
   { key: "liquid-glass", label: "Liquid Glass", icon: "💧" },
 ] as const;
@@ -52,6 +51,19 @@ function ThemeMenuControl({
   const isLiquidGlass = theme === "liquid-glass";
   const popoverLens = useLiquidRefraction<HTMLDivElement>(isLiquidGlass && open);
   const [winterMode, setWinterMode] = useState(true);
+  const [showMithleshSite, setShowMithleshSite] = useState(true);
+  const [terminalThemeOpen, setTerminalThemeOpen] = useState(false);
+
+  useEffect(() => {
+    if (showMithleshSite) {
+      document.documentElement.dataset.arunTerminal = "true";
+    } else {
+      delete document.documentElement.dataset.arunTerminal;
+    }
+    return () => {
+      delete document.documentElement.dataset.arunTerminal;
+    };
+  }, [showMithleshSite]);
 
   useEffect(() => {
     const saved = window.localStorage.getItem(WINTER_MODE_STORAGE_KEY);
@@ -206,6 +218,35 @@ function ThemeMenuControl({
                   </button>
                 );
               })}
+              <button
+                type="button"
+                onClick={() => {
+                  setShowMithleshSite(true);
+                  onClose();
+                }}
+                className={cn(
+                  "flex items-center justify-between rounded-[var(--radius-sm)] px-3 py-2 text-sm transition-all duration-200",
+                  isCyberpunk && "text-[11px] uppercase tracking-[0.08em]"
+                )}
+                style={{
+                  background: "transparent",
+                  color: isCyberpunk ? "#FFFFFF" : "var(--text-secondary)",
+                  border: `1px solid ${isCyberpunk ? "#333333" : "transparent"}`,
+                }}
+              >
+                <span className="font-medium flex items-center gap-1.5">
+                  <span className="text-xs" aria-hidden="true">⌨️</span>
+                  Arun Terminal
+                </span>
+                <span
+                  className="text-[11px] uppercase tracking-[0.16em]"
+                  style={{
+                    color: isCyberpunk ? "#888888" : "var(--text-muted)",
+                  }}
+                >
+                  Select
+                </span>
+              </button>
             </div>
             <div
               className="mt-2 border-t pt-2"
@@ -276,6 +317,59 @@ function ThemeMenuControl({
           </motion.div>
         )}
       </AnimatePresence>
+      {showMithleshSite && (
+        <div className="fixed inset-0 z-[200] bg-black">
+          <div className="fixed bottom-5 left-5 z-[210] font-mono">
+            {terminalThemeOpen && (
+              <div className="mb-2 w-[210px] rounded-[var(--radius-md)] border border-[#00ff88]/30 bg-[#050807]/95 p-2 shadow-2xl backdrop-blur-md">
+                <div className="px-2 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#00ff88]/70">
+                  Switch Theme
+                </div>
+                <div className="flex flex-col gap-1">
+                  {themeOptions.map((option) => (
+                    <button
+                      key={option.key}
+                      type="button"
+                      onClick={() => {
+                        setTheme(option.key);
+                        setTerminalThemeOpen(false);
+                        setShowMithleshSite(false);
+                      }}
+                      className="flex items-center justify-between rounded-[var(--radius-sm)] px-3 py-2 text-xs text-white/85 transition hover:bg-[#00ff88]/15 hover:text-[#00ff88]"
+                    >
+                      <span className="flex items-center gap-1.5 font-medium">
+                        <span aria-hidden="true">{option.icon}</span>
+                        {option.label}
+                      </span>
+                      <span className="text-[10px] uppercase tracking-wider text-white/40">
+                        Select
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setTerminalThemeOpen((prev) => !prev)}
+              aria-expanded={terminalThemeOpen}
+              className="flex items-center gap-2 rounded-full border border-[#00ff88]/40 bg-[#050807]/90 px-3.5 py-2 text-xs font-medium text-[#00ff88] shadow-lg backdrop-blur-md transition hover:bg-[#00ff88]/15"
+            >
+              <span>Theme: Arun Terminal</span>
+              <ChevronDown
+                size={14}
+                className={cn("transition-transform", !terminalThemeOpen && "rotate-180")}
+              />
+            </button>
+          </div>
+          <iframe
+            src="/mithlesh-portfolio/index.html"
+            title="Arun Kumar Portfolio"
+            className="h-full w-full border-0"
+          />
+        </div>
+      )}
     </div>
   );
 }
