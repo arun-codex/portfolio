@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { waitForAppReady } from "../helpers/browser";
 
 for (const width of [390, 820, 1440]) {
-  test(`Liquid Glass at ${width}px uses light glass and fits the viewport`, async ({ page }) => {
+  test(`Liquid Glass at ${width}px uses transparent pink and purple glass and fits the viewport`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.addInitScript(() => {
       localStorage.setItem("portfolio-theme", "liquid-glass");
@@ -20,18 +20,21 @@ for (const width of [390, 820, 1440]) {
         overflow: document.documentElement.scrollWidth - window.innerWidth,
       };
     });
-    expect(palette.background).toBe("#f2f2f7");
-    expect(palette.accent).toBe("#0066cc");
+    expect(palette.background).toBe("#f8ecfb");
+    expect(palette.accent).toBe("#7419a8");
     expect(palette.overflow).toBeLessThanOrEqual(2);
     await expect(page.locator(".portfolio-hero-content")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     const resume = page.locator("#home .liquid-button--primary");
-    await expect(resume).toHaveCSS("color", "rgb(16, 40, 77)");
+    await expect(resume).toHaveCSS("color", "rgb(56, 17, 79)");
     await expect(resume).toHaveCSS("border-radius", "999px");
     await expect(resume).toHaveAttribute("download", "");
     const chrome = page.locator("[data-portfolio-navbar] > nav");
-    await expect(chrome).toHaveCSS("background-color", "rgba(255, 255, 255, 0.43)");
+    await expect(chrome).toHaveCSS("background-color", "rgba(255, 255, 255, 0.36)");
+    const card = page.locator("#about .glass").first();
+    await expect(card).toHaveCSS("background-color", "rgba(255, 255, 255, 0.48)");
     await page.emulateMedia({ contrast: "more" });
     await expect(chrome).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(card).toHaveCSS("background-color", "rgb(255, 247, 255)");
     await page.emulateMedia({ contrast: "no-preference" });
 
     if (width < 1024) {
