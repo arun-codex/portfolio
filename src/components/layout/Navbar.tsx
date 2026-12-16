@@ -168,7 +168,7 @@ function ThemeMenuControl({
                           ? "#000000"
                           : isLiquidGlass
                           ? "var(--accent-primary)"
-                          : theme === "signal-ops" ? "#081c20" : "#ffffff"
+                          : "#ffffff"
                         : isCyberpunk
                         ? "#FFFFFF"
                         : "var(--text-secondary)",
@@ -198,7 +198,7 @@ function ThemeMenuControl({
                             ? "#00FF00"
                             : isLiquidGlass
                             ? "var(--accent-primary)"
-                            : theme === "signal-ops" ? "#081c20" : "#ffffff"
+                            : "#ffffff"
                           : isCyberpunk
                           ? "#888888"
                           : "var(--text-muted)",
@@ -237,7 +237,7 @@ function ThemeMenuControl({
                       ? "#000000"
                       : isLiquidGlass
                       ? "var(--accent-primary)"
-                      : theme === "signal-ops" ? "#081c20" : "#ffffff"
+                      : "#ffffff"
                     : isCyberpunk
                     ? "#FFFFFF"
                     : "var(--text-secondary)",
@@ -266,7 +266,7 @@ function ThemeMenuControl({
                         ? "#000000"
                         : isLiquidGlass
                         ? "var(--accent-primary)"
-                        : theme === "signal-ops" ? "#081c20" : "#ffffff"
+                        : "#ffffff"
                       : isCyberpunk
                       ? "#888888"
                       : "var(--text-muted)",
