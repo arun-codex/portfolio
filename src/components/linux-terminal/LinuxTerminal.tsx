@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import "@xterm/xterm/css/xterm.css";
 import { useThemeContext } from "@/components/providers/ThemeProvider";
 import { useLinuxVM } from "@/hooks/useLinuxVM";
@@ -10,7 +10,13 @@ import { TerminalSettings } from "./TerminalSettings";
 import { TerminalWindow } from "./TerminalWindow";
 import { TerminalErrorBoundary } from "./TerminalErrorBoundary";
 
-export function LinuxTerminal() {
+export function LinuxTerminal({
+  autoStart = false,
+  themeOverride,
+}: {
+  autoStart?: boolean;
+  themeOverride?: string;
+} = {}) {
   const { theme } = useThemeContext();
   const [fontSize, setFontSize] = useState(14);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -23,10 +29,17 @@ export function LinuxTerminal() {
     focus: () => void;
     getSelection: () => string;
   } | null>(null);
+  const pendingOutputRef = useRef<string[]>([]);
 
   const handleOutput = useCallback((chunk: string) => {
-    terminalApiRef.current?.write(chunk);
+    if (terminalApiRef.current) {
+      terminalApiRef.current.write(chunk);
+    } else {
+      pendingOutputRef.current.push(chunk);
+    }
   }, []);
+
+  const startedRef = useRef(false);
 
   const {
     status,
@@ -43,6 +56,13 @@ export function LinuxTerminal() {
     deleteSavedVM,
     sendInput,
   } = useLinuxVM({ onOutput: handleOutput });
+
+  useEffect(() => {
+    if (autoStart && !startedRef.current) {
+      startedRef.current = true;
+      startVM(false);
+    }
+  }, [autoStart, startVM]);
 
   const showNotice = (msg: string) => {
     setNotice(msg);
@@ -129,10 +149,14 @@ export function LinuxTerminal() {
           <>
             <TerminalWindow
               fontSize={fontSize}
-              themeKey={theme}
+              themeKey={themeOverride ?? theme}
               onInput={sendInput}
               onTerminalReady={(api) => {
                 terminalApiRef.current = api;
+                if (pendingOutputRef.current.length > 0) {
+                  api.write(pendingOutputRef.current.join(""));
+                  pendingOutputRef.current = [];
+                }
               }}
             />
             <div className="flex flex-wrap items-center gap-1.5 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-[11px]">

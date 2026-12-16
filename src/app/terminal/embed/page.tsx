@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import dynamic from "next/dynamic";
 
 const LinuxTerminal = dynamic(
@@ -8,9 +9,16 @@ const LinuxTerminal = dynamic(
 );
 
 export default function TerminalEmbedPage() {
+  useEffect(() => {
+    document.documentElement.dataset.arunTerminal = "true";
+    return () => {
+      delete document.documentElement.dataset.arunTerminal;
+    };
+  }, []);
+
   return (
     <main className="min-h-screen bg-transparent p-2 md:p-4">
-      <LinuxTerminal />
+      <LinuxTerminal autoStart themeOverride="arun-terminal" />
     </main>
   );
 }
