@@ -189,68 +189,199 @@
   .liquid-glass .portfolio-mobile-backdrop, .liquid-glass .portfolio-mobile-drawer { display: flex; }
 }
 
-/* Hero and content: keep the existing sections and photography, refine the treatment. */
-/* A clean editorial hero over a custom, dimensional amber and smoke wallpaper.
-   Two curved shapes remain behind the content instead of frosting the copy. */
+/* App-like landing: unboxed typography next to a layered, original glass sculpture.
+   The vibrant hero is intentionally distinct from the calm amber reading sections. */
 .liquid-glass #home {
   isolation: isolate;
   overflow: hidden;
-  padding-block: clamp(132px, 12vw, 170px) 80px;
+  padding-block: clamp(116px, 10vw, 154px) 72px;
   min-height: min(940px, 100svh);
   background:
-    radial-gradient(ellipse at 5% 24%, #fff 0%, rgba(255,255,255,.75) 28%, transparent 62%),
-    radial-gradient(ellipse at 96% 23%, #dbaa7d 0%, transparent 62%),
-    radial-gradient(ellipse at 60% 92%, #eed1b6 0%, transparent 59%),
-    linear-gradient(150deg, #fbf8f4 12%, #e9ddd0 52%, #d6cbc1 85%, #eeeae5 100%);
+    radial-gradient(ellipse at 4% 30%, #fffaf5 0%, rgba(255,250,245,.86) 31%, transparent 65%),
+    radial-gradient(ellipse at 92% 13%, rgba(147,99,249,.71), transparent 53%),
+    radial-gradient(ellipse at 95% 85%, rgba(76,205,247,.64), transparent 50%),
+    radial-gradient(ellipse at 52% 94%, rgba(255,139,184,.56), transparent 52%),
+    linear-gradient(135deg, #fff8f0 4%, #f5e1f5 45%, #b8c4f6 100%);
 }
 .liquid-glass #home::before {
   content: "";
   position: absolute;
   z-index: -1;
-  width: clamp(460px, 67vw, 1080px);
-  aspect-ratio: 1.1;
-  right: -22%;
-  top: 2%;
-  border-radius: 43% 57% 66% 34% / 49% 38% 62% 51%;
-  transform: rotate(-28deg);
+  width: clamp(430px, 69vw, 1050px);
+  aspect-ratio: 1.15;
+  right: -21%;
+  top: -8%;
+  border-radius: 42% 58% 68% 32% / 55% 42% 58% 45%;
+  transform: rotate(-27deg);
   background:
-    radial-gradient(ellipse at 25% 24%, #fff 0%, rgba(255,255,255,.6) 18%, transparent 49%),
-    radial-gradient(ellipse at 76% 73%, #b9977c 0%, transparent 50%),
-    linear-gradient(135deg, #f8f2e9 2%, #e5b68a 35%, #b6a9a1 65%, #e3d7cc 94%);
-  box-shadow: inset 2px 5px 8px rgba(255,255,255,.9), inset -12px -14px 38px rgba(120,91,68,.20), 0 22px 70px rgba(116,83,61,.18);
+    radial-gradient(ellipse at 19% 18%, rgba(255,255,255,.94), transparent 45%),
+    radial-gradient(ellipse at 82% 80%, rgba(44,191,248,.75), transparent 58%),
+    linear-gradient(150deg, #f9c7ed 3%, #aa86fa 45%, #85ccf4 84%);
+  box-shadow: inset 4px 5px 12px rgba(255,255,255,.86), inset -13px -16px 45px rgba(92,66,185,.27), 0 28px 90px rgba(121,91,199,.22);
   pointer-events: none;
 }
 .liquid-glass #home::after {
   content: "";
   position: absolute;
   z-index: -1;
-  width: clamp(340px, 51vw, 800px);
-  height: clamp(170px, 27vw, 380px);
-  bottom: -21%;
-  left: -16%;
-  transform: rotate(-24deg);
+  width: clamp(330px, 45vw, 640px);
+  height: clamp(145px, 22vw, 300px);
+  bottom: -24%;
+  left: -12%;
+  transform: rotate(-23deg);
   border-radius: 50%;
-  background: linear-gradient(155deg, rgba(255,255,255,.96), #e7b991 42%, #bfb5ad 75%);
-  box-shadow: inset 0 4px 10px #fff, 0 -12px 50px rgba(187,142,103,.19);
+  background: linear-gradient(150deg, #fff6ee, #ffd1a8 35%, #f0a8d7 72%, #c5b2f0);
+  box-shadow: inset 0 3px 12px #fff, 0 -12px 42px rgba(238,132,189,.24);
   pointer-events: none;
 }
 .liquid-glass #home .grid-bg-animated, .liquid-glass .glow-dot { display: none; }
 .liquid-glass .portfolio-hero-content {
-  padding: clamp(22px, 4vw, 52px);
+  padding: clamp(8px, 2vw, 30px);
   background: transparent;
   border: 0;
   box-shadow: none;
 }
-.liquid-glass #home h1 { font-size: clamp(3.1rem, 7vw, 5.6rem); font-weight: 750; line-height: 1.02; letter-spacing: -.065em; }
-.liquid-glass #home h2 { line-height: 1.35; letter-spacing: -.025em; }
-.liquid-glass #home p { text-wrap: pretty; }
-.liquid-glass .portfolio-hero-portrait { filter: drop-shadow(0 26px 32px rgba(98, 74, 54, 0.23)); }
-.liquid-glass .portfolio-hero-portrait > div:first-child {
-  background: linear-gradient(145deg, #fff 7%, #f3d2b4 32%, rgba(255,255,255,.3) 50%, #fdfaff 89%) !important;
-  padding: 7px !important;
-  box-shadow: 0 0 0 1px rgba(255,255,255,.8), inset 1px 2px 4px #fff, inset -3px -5px 9px rgba(156,111,77,.20);
+.liquid-glass .portfolio-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  align-items: center;
+  gap: clamp(34px, 5vw, 76px);
 }
-.liquid-glass .portfolio-hero-portrait > div:last-child { animation: none; opacity: .8; border-color: rgba(255,255,255,.65) !important; }
+.liquid-glass .portfolio-hero-copy { min-width: 0; --accent-primary: #542671; --accent-secondary: #5c367c; }
+.liquid-glass .portfolio-hero-eyebrow {
+  font-family: var(--font-sans);
+  font-size: .95rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  color: #5c367c !important;
+  margin-bottom: 10px;
+}
+.liquid-glass #home h1 {
+  font-size: clamp(3.5rem, 6.5vw, 5.7rem);
+  font-weight: 780;
+  line-height: .99;
+  letter-spacing: -.065em;
+  color: #21182e !important;
+  margin-bottom: 17px;
+}
+.liquid-glass #home h2 { line-height: 1.28; letter-spacing: -.025em; color: #45364e !important; }
+.liquid-glass .portfolio-hero-role { font-family: var(--font-sans); font-weight: 600; color: #542671 !important; }
+.liquid-glass #home p { text-wrap: pretty; }
+.liquid-glass .portfolio-hero-bio { color: #443c4a !important; }
+.liquid-glass .portfolio-hero-actions { gap: 12px; margin-bottom: 22px; }
+.liquid-glass #home .liquid-button--primary {
+  background: radial-gradient(ellipse at 12% 12%, rgba(255,255,255,.92), transparent 45%),
+    linear-gradient(132deg, rgba(255,212,234,.83), rgba(193,177,252,.75) 60%, rgba(147,223,251,.66));
+  box-shadow: var(--liquid-button-shadow), 0 10px 24px -10px rgba(135,92,213,.42);
+}
+.liquid-glass .portfolio-hero-socials {
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px;
+  gap: 8px;
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 999px;
+  background: rgba(255,255,255,.30);
+  box-shadow: var(--liquid-chrome-shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.liquid-glass .portfolio-hero-scroll { display: none; }
+
+/* Real uploaded portrait sits inside a floating pair of frosted glass panes. */
+.liquid-glass .portfolio-hero-portrait {
+  isolation: isolate;
+  place-self: center;
+  width: min(100%, 450px);
+  height: auto;
+  aspect-ratio: 1;
+  /* Pane shadows provide depth without creating a filtered backdrop root. */
+}
+.liquid-glass .portfolio-hero-portrait::before,
+.liquid-glass .portfolio-hero-portrait::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid rgba(255,255,255,.84);
+  box-shadow: inset 2px 3px 6px rgba(255,255,255,.88), inset -3px -5px 12px rgba(97,87,174,.16), 0 18px 28px rgba(83,64,157,.13);
+}
+.liquid-glass .portfolio-hero-portrait::before {
+  z-index: -1;
+  inset: 8% 5%;
+  border-radius: 12%;
+  transform: rotate(-10deg);
+  background: linear-gradient(150deg, rgba(255,255,255,.62), rgba(255,255,255,.15) 56%, rgba(182,209,255,.28));
+  backdrop-filter: saturate(150%) blur(14px);
+  -webkit-backdrop-filter: saturate(150%) blur(14px);
+}
+.liquid-glass .portfolio-hero-portrait::after {
+  z-index: -2;
+  inset: 11% 7% 5%;
+  border-radius: 12%;
+  transform: rotate(9deg);
+  background: linear-gradient(145deg, rgba(250,213,243,.56), rgba(190,173,255,.28), rgba(140,228,251,.38));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.liquid-glass .portfolio-hero-portrait > [data-hero-portrait-shell] {
+  z-index: 2;
+  inset: 17%;
+  background: linear-gradient(145deg, #fff 5%, #f5d1f8 31%, rgba(142,209,249,.82) 69%, #fff 95%) !important;
+  padding: 7px !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.9), inset 1px 2px 4px #fff, inset -3px -5px 9px rgba(116,95,197,.23), 0 14px 29px rgba(70,58,132,.20);
+}
+.liquid-glass .portfolio-hero-portrait > [data-hero-portrait-ring] {
+  inset: 13%;
+  z-index: 1;
+  animation: none;
+  opacity: .92;
+  border-color: rgba(255,255,255,.86) !important;
+  box-shadow: 0 0 17px rgba(246,201,250,.58);
+}
+.liquid-glass .liquid-hero-art {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.liquid-glass .liquid-hero-orb {
+  position: absolute;
+  top: 2%;
+  right: 1%;
+  width: 21%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.88);
+  background: radial-gradient(circle at 30% 18%, #fff, rgba(255,255,255,.66) 18%, rgba(242,150,230,.47) 45%, rgba(117,128,249,.50) 78%);
+  box-shadow: inset -4px -6px 9px rgba(105,67,184,.25), 0 8px 24px rgba(116,75,175,.24);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.liquid-glass .liquid-hero-tile {
+  position: absolute;
+  bottom: 6%;
+  left: 0;
+  width: 23%;
+  aspect-ratio: 1;
+  border-radius: 28%;
+  transform: rotate(-16deg);
+  border: 1px solid rgba(255,255,255,.9);
+  background: linear-gradient(145deg, rgba(255,255,255,.72), rgba(143,223,251,.44) 65%, rgba(125,174,244,.62));
+  box-shadow: inset 2px 3px 4px #fff, inset -3px -4px 8px rgba(75,144,210,.22), 0 8px 21px rgba(74,124,181,.20);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.liquid-glass .liquid-hero-loop {
+  position: absolute;
+  right: 0;
+  bottom: 12%;
+  width: 16%;
+  aspect-ratio: 1;
+  border: 8px solid rgba(255,239,249,.68);
+  border-radius: 50%;
+  box-shadow: inset 0 0 5px rgba(255,255,255,.9), 0 0 0 1px rgba(255,255,255,.64), 0 5px 13px rgba(153,93,189,.22);
+}
 /* Round, actually translucent social controls and buttons over the wallpaper. */
 .liquid-glass #home a[aria-label], .liquid-glass #contact a[aria-label], .liquid-glass footer a[aria-label] {
   position: relative;
@@ -261,7 +392,7 @@
   -webkit-backdrop-filter: saturate(165%) blur(12px);
   backdrop-filter: saturate(165%) blur(12px);
 }
-.liquid-glass #home .portfolio-hero-content > div:last-child { bottom: 12px; }
+
 .liquid-glass section:not(#home) { padding-block: clamp(56px, 8vw, 94px); }
 .liquid-glass #about, .liquid-glass #projects, .liquid-glass #resume {
   background: radial-gradient(ellipse at 95% 44%, rgba(210,163,118,.34), transparent 68%),
@@ -455,17 +586,28 @@
 }
 
 @media (max-width: 1023px) {
-  .liquid-glass #home::before { top: auto; bottom: -10%; right: -25%; width: 96%; }
-  .liquid-glass #home::after { bottom: -15%; }
+  .liquid-glass #home { min-height: auto; padding-block: 116px 54px; }
+  .liquid-glass #home::before { top: auto; bottom: -8%; right: -28%; width: 110%; }
+  .liquid-glass #home::after { bottom: -18%; }
+  .liquid-glass .portfolio-hero-layout { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .liquid-glass .portfolio-hero-copy { text-align: center; }
+  .liquid-glass .portfolio-hero-socials { margin-inline: auto; }
+  .liquid-glass .portfolio-hero-portrait { width: min(78vw, 380px); }
 }
 @media (max-width: 640px) {
-  .liquid-glass #home { padding-inline: 16px; padding-block: 114px 48px; min-height: auto; }
-  .liquid-glass #home::before { top: auto; bottom: -7%; right: -48%; opacity: .83; width: 138%; }
-  .liquid-glass #home::after { bottom: -17%; }
-  .liquid-glass .portfolio-hero-content { padding: 8px 6px 18px; }
-  .liquid-glass #home h1 { font-size: clamp(3.1rem, 10.5vw, 4.7rem); }
+  .liquid-glass #home { padding-inline: 18px; padding-block: 100px 38px; }
+  .liquid-glass #home::before { bottom: -9%; right: -58%; opacity: .83; width: 158%; }
+  .liquid-glass #home::after { bottom: -22%; }
+  .liquid-glass .portfolio-hero-content { padding: 0; }
+  .liquid-glass .portfolio-hero-layout { gap: 26px; }
+  .liquid-glass #home h1 { font-size: clamp(3rem, 12vw, 4.2rem); margin-bottom: 12px; }
+  .liquid-glass .portfolio-hero-role { margin-bottom: 14px; }
+  .liquid-glass .portfolio-hero-bio { margin-bottom: 20px; font-size: .95rem; }
+  .liquid-glass .portfolio-hero-actions { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 9px; margin-bottom: 18px; }
+  .liquid-glass .portfolio-hero-actions .liquid-button--primary { grid-column: 1 / -1; }
+  .liquid-glass .portfolio-hero-actions .liquid-button { width: 100%; padding-inline: 10px; }
   .liquid-glass [data-portfolio-navbar] > nav { width: calc(100% - 20px); }
-  .liquid-glass .portfolio-hero-portrait { width: min(230px, 76vw); height: min(230px, 76vw); }
+  .liquid-glass .portfolio-hero-portrait { width: min(76vw, 290px); }
   .liquid-glass #skills .glass { padding: 12px; }
   .liquid-glass #skills .glass > div { width: 34px; height: 34px; }
   .liquid-glass .ask-arun-panel { border-radius: 24px 24px 0 0; }
@@ -474,6 +616,9 @@
 }
 /* Opaque fallback when the browser or OS requests less transparency. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass .portfolio-hero-portrait::before { background: #f6edf8; }
+  .liquid-glass .portfolio-hero-portrait::after { background: #dce7f7; }
+  .liquid-glass .portfolio-hero-socials { background: #faf7f3; }
   .liquid-glass body { --bg-surface: #faf7f3; --bg-glass: #faf7f3; --bg-glass-hover: #f5eee6; --liquid-hover-field: #f3e6d9; --liquid-hover-glow: none; --liquid-hover-edge: none; }
   .liquid-glass main .glass, .liquid-glass footer, .liquid-glass .ask-arun-panel, .liquid-glass .terminal-window { background: #faf7f3 !important; }
   .liquid-glass .liquid-button--primary { background: var(--liquid-button-base); }
@@ -487,7 +632,10 @@
     -webkit-backdrop-filter: none !important;
     border-color: #73737d;
   }
-  .liquid-glass #home::before, .liquid-glass #home::after, .liquid-glass [data-portfolio-navbar] > nav::after { display: none; }
+  .liquid-glass #home::before, .liquid-glass #home::after, .liquid-glass [data-portfolio-navbar] > nav::after,
+  .liquid-glass .portfolio-hero-portrait::before, .liquid-glass .portfolio-hero-portrait::after, .liquid-glass .liquid-hero-art { display: none; }
+  .liquid-glass .portfolio-hero-socials { background: #faf7f3; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .liquid-glass .portfolio-hero-portrait > [data-hero-portrait-shell] { background: #fff !important; }
   .liquid-glass #home, .liquid-glass section:not(#home), .liquid-glass body { background: var(--bg-primary); }
   .liquid-glass main .glass, .liquid-glass footer, .liquid-glass .ask-arun-panel, .liquid-glass .terminal-window {
     background: #faf7f3 !important;

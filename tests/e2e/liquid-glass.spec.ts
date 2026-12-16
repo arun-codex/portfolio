@@ -23,6 +23,10 @@ for (const width of [390, 820, 1440]) {
     expect(palette.background).toBe("#eeeae5");
     expect(palette.accent).toBe("#853710");
     expect(palette.overflow).toBeLessThanOrEqual(2);
+    await expect(page.getByRole("img", { name: "Profile photo of Arun Kumar" })).toBeVisible();
+    await expect(page.locator(".liquid-hero-art")).toBeVisible();
+    await expect(page.locator(".portfolio-hero-layout")).toHaveCSS("display", "grid");
+    await expect(page.locator(".portfolio-hero-socials")).toBeVisible();
     await expect(page.locator(".portfolio-hero-content")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     const resume = page.locator("#home .liquid-button--primary");
     await expect(resume).toHaveCSS("color", "rgb(57, 41, 33)");
@@ -44,6 +48,7 @@ for (const width of [390, 820, 1440]) {
     await page.emulateMedia({ contrast: "more" });
     await expect(chrome).toHaveCSS("background-color", "rgb(255, 255, 255)");
     await expect(card).toHaveCSS("background-color", "rgb(250, 247, 243)");
+    await expect(page.locator(".liquid-hero-art")).not.toBeVisible();
     await page.emulateMedia({ contrast: "no-preference" });
     await card.hover();
     await expect.poll(() => card.evaluate((el) => getComputedStyle(el, "::after").opacity)).toBe("1");

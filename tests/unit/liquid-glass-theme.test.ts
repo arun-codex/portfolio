@@ -75,6 +75,17 @@ describe("Liquid Glass theme isolation and accessibility", () => {
     expect(contrast(palette.get("--liquid-hover-ink")!, "#f3e6d9")).toBeGreaterThanOrEqual(4.5);
   });
 
+  it("layers the original portrait in a responsive hero without changing other themes", () => {
+    expect(css).toContain(".liquid-glass .portfolio-hero-layout");
+    expect(css).toContain(".liquid-glass .portfolio-hero-portrait::before");
+    expect(css).toContain(".liquid-glass .portfolio-hero-portrait::after");
+    expect(css).toContain(".liquid-glass .liquid-hero-art");
+    expect(css).toContain("grid-column: 1 / -1");
+    expect(contrast("#21182e", "#c8b6f1")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast("#45364e", "#e9d4ee")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast("#542671", "#e9d4ee")).toBeGreaterThanOrEqual(4.5);
+  });
+
   it("uses accessible colors for text on the base surface and button labels", () => {
     const background = palette.get("--bg-primary")!;
     for (const token of ["--text-primary", "--text-secondary", "--text-muted", "--accent-primary", "--accent-secondary"]) {

@@ -34,18 +34,18 @@ export function Hero() {
           variants={staggerContainer}
           initial={false}
           animate="visible"
-          className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16"
+          className="portfolio-hero-layout flex flex-col lg:flex-row items-center gap-12 lg:gap-16"
         >
           {/* Text Content */}
           <motion.div
             variants={fadeInLeft}
             initial={false}
             animate="visible"
-            className="flex-1 text-center lg:text-left"
+            className="portfolio-hero-copy flex-1 text-center lg:text-left"
           >
             {/* Eyebrow */}
             <p
-              className="font-mono text-sm mb-4 tracking-wider"
+              className="portfolio-hero-eyebrow font-mono text-sm mb-4 tracking-wider"
               style={{ color: "var(--accent-secondary)" }}
             >
               Hello, I&apos;m
@@ -69,7 +69,7 @@ export function Hero() {
 
             {/* Typewriter */}
             <div
-              className="text-lg sm:text-xl font-mono mb-6 h-8"
+              className="portfolio-hero-role text-lg sm:text-xl font-mono mb-6 h-8"
               style={{ color: "var(--text-muted)" }}
             >
               <TypeWriter words={typingRoles} />
@@ -77,14 +77,14 @@ export function Hero() {
 
             {/* Description */}
             <p
-              className="text-base max-w-lg mb-8 leading-relaxed mx-auto lg:mx-0"
+              className="portfolio-hero-bio text-base max-w-lg mb-8 leading-relaxed mx-auto lg:mx-0"
               style={{ color: "var(--text-secondary)" }}
             >
               {personal.bio}
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap gap-3 justify-center lg:justify-start mb-8">
+            <div className="portfolio-hero-actions flex flex-wrap gap-3 justify-center lg:justify-start mb-8">
               <Button
                 variant="primary"
                 href={personal.resumeUrl}
@@ -111,7 +111,7 @@ export function Hero() {
             {/* Social Links */}
             <motion.div
               variants={fadeInUp}
-              className="flex gap-3 justify-center lg:justify-start"
+              className="portfolio-hero-socials flex gap-3 justify-center lg:justify-start"
             >
               {socialLinks.professional.map((link) => {
                 const Icon = socialIconMap[link.icon] || LucideIcons.Link;
@@ -143,6 +143,7 @@ export function Hero() {
             className="portfolio-hero-portrait relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 shrink-0"
           >
             <div
+              data-hero-portrait-shell
               className="absolute inset-0 rounded-full"
               style={{
                 background: "linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))",
@@ -165,12 +166,18 @@ export function Hero() {
             </div>
             {/* Decorative ring */}
             <div
+              data-hero-portrait-ring
               className="absolute -inset-3 rounded-full opacity-20 animate-pulse"
               style={{
                 border: "1px solid var(--accent-primary)",
               }}
               aria-hidden="true"
             />
+            <div className="liquid-hero-art hidden" aria-hidden="true">
+              <span className="liquid-hero-orb" />
+              <span className="liquid-hero-tile" />
+              <span className="liquid-hero-loop" />
+            </div>
           </motion.div>
         </motion.div>
 
@@ -179,7 +186,7 @@ export function Hero() {
           variants={fadeInUp}
           initial={false}
           animate="visible"
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2"
+          className="portfolio-hero-scroll absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2"
         >
           <span className="text-xs font-mono" style={{ color: "var(--text-muted)" }}>
             scroll
