@@ -4,17 +4,134 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import "@xterm/xterm/css/xterm.css";
 import { useThemeContext } from "@/components/providers/ThemeProvider";
 import { useLinuxVM } from "@/hooks/useLinuxVM";
+import { useTerminal } from "@/hooks/useTerminal";
 import { BootScreen } from "./BootScreen";
 import { TerminalToolbar } from "./TerminalToolbar";
 import { TerminalSettings } from "./TerminalSettings";
 import { TerminalWindow } from "./TerminalWindow";
 import { TerminalErrorBoundary } from "./TerminalErrorBoundary";
 
+function InstantFallbackShell({
+  status,
+  progress,
+  error,
+  onRetry,
+}: {
+  status: string;
+  progress: { loaded: number; total: number };
+  error: string | null;
+  onRetry: () => void;
+}) {
+  const { lines, execute, navigateHistory } = useTerminal();
+  const [input, setInput] = useState("");
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    }
+  }, [lines]);
+
+  const pct =
+    progress.total > 0
+      ? Math.min(100, Math.round((progress.loaded / progress.total) * 100))
+      : 0;
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    execute(input);
+    setInput("");
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setInput(navigateHistory("up"));
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setInput(navigateHistory("down"));
+    }
+  };
+
+  return (
+    <div className="flex h-[460px] flex-col bg-[#050807] font-mono text-xs text-white md:h-[540px]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#00ff88]/20 bg-[#0a100d] px-4 py-2 text-[11px]">
+        <span className="text-[#00ff88]">
+          {error
+            ? `Real Linux error: ${error}`
+            : status === "downloading"
+            ? `Downloading real Linux OS in background... ${pct > 0 ? `${pct}%` : ""}`
+            : "Booting real Linux kernel (guest@arunx)..."}
+        </span>
+        {error ? (
+          <button
+            type="button"
+            onClick={onRetry}
+            className="rounded border border-[#00ff88]/40 px-2 py-0.5 text-[#00ff88] hover:bg-[#00ff88]/10"
+          >
+            Retry Linux Boot
+          </button>
+        ) : (
+          <span className="text-white/50">Instant shell active while VM boots</span>
+        )}
+      </div>
+
+      <div ref={scrollRef} className="flex-1 space-y-1 overflow-y-auto p-4 leading-relaxed">
+        {lines.map((line, i) => (
+          <pre
+            key={i}
+            className={
+              line.type === "input"
+                ? "whitespace-pre-wrap text-[#00ff88]"
+                : line.type === "error"
+                ? "whitespace-pre-wrap text-red-400"
+                : "whitespace-pre-wrap text-white/85"
+            }
+          >
+            {line.content}
+          </pre>
+        ))}
+      </div>
+
+      <div className="flex flex-wrap gap-1.5 border-t border-[#00ff88]/15 px-4 py-2">
+        {["help", "about", "skills", "projects", "contact", "clear"].map((cmd) => (
+          <button
+            key={cmd}
+            type="button"
+            onClick={() => execute(cmd)}
+            className="rounded border border-[#00ff88]/25 bg-black/50 px-2 py-0.5 text-[11px] text-[#00ff88]/90 hover:bg-[#00ff88]/15"
+          >
+            {cmd}
+          </button>
+        ))}
+      </div>
+
+      <form
+        onSubmit={handleSubmit}
+        className="flex items-center gap-2 border-t border-[#00ff88]/20 bg-black/60 px-4 py-2.5"
+      >
+        <span className="text-[#00ff88]">guest@arunx:~$</span>
+        <input
+          type="text"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={handleKeyDown}
+          placeholder="type 'help' while real Linux boots..."
+          aria-label="Fallback terminal command input"
+          className="flex-1 bg-transparent text-white outline-none placeholder:text-white/35"
+        />
+      </form>
+    </div>
+  );
+}
+
 export function LinuxTerminal({
   autoStart = false,
+  fallbackUntilReady = false,
   themeOverride,
 }: {
   autoStart?: boolean;
+  fallbackUntilReady?: boolean;
   themeOverride?: string;
 } = {}) {
   const { theme } = useThemeContext();
@@ -30,6 +147,7 @@ export function LinuxTerminal({
     getSelection: () => string;
   } | null>(null);
   const pendingOutputRef = useRef<string[]>([]);
+  const startedRef = useRef(false);
 
   const handleOutput = useCallback((chunk: string) => {
     if (terminalApiRef.current) {
@@ -38,8 +156,6 @@ export function LinuxTerminal({
       pendingOutputRef.current.push(chunk);
     }
   }, []);
-
-  const startedRef = useRef(false);
 
   const {
     status,
@@ -95,7 +211,10 @@ export function LinuxTerminal({
     }
   };
 
-  const showTerminal = status === "booting" || status === "ready" || status === "paused";
+  const isVmRunning = status === "booting" || status === "ready" || status === "paused";
+  const isRealVisible = fallbackUntilReady
+    ? status === "ready" || status === "paused"
+    : isVmRunning;
 
   return (
     <TerminalErrorBoundary>
@@ -136,83 +255,104 @@ export function LinuxTerminal({
           </div>
         )}
 
-        {!showTerminal ? (
-          <BootScreen
-            status={status}
-            progress={progress}
-            error={error}
-            hasSaved={hasSaved}
-            onStart={startVM}
-            onCancel={stopVM}
-          />
-        ) : (
-          <>
-            <TerminalWindow
-              fontSize={fontSize}
-              themeKey={themeOverride ?? theme}
-              onInput={sendInput}
-              onTerminalReady={(api) => {
-                terminalApiRef.current = api;
-                if (pendingOutputRef.current.length > 0) {
-                  api.write(pendingOutputRef.current.join(""));
-                  pendingOutputRef.current = [];
-                }
-              }}
-            />
-            <div className="flex flex-wrap items-center gap-1.5 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-[11px]">
-              <button
-                type="button"
-                onClick={() => {
-                  sendInput("\t");
-                  terminalApiRef.current?.focus();
+        <div className="relative">
+          {!isRealVisible &&
+            (fallbackUntilReady ? (
+              <InstantFallbackShell
+                status={status}
+                progress={progress}
+                error={error}
+                onRetry={() => startVM(false)}
+              />
+            ) : (
+              <BootScreen
+                status={status}
+                progress={progress}
+                error={error}
+                hasSaved={hasSaved}
+                onStart={startVM}
+                onCancel={stopVM}
+              />
+            ))}
+
+          {isVmRunning && (
+            <div
+              className={
+                isRealVisible
+                  ? "block"
+                  : "pointer-events-none invisible absolute inset-0"
+              }
+            >
+              <TerminalWindow
+                fontSize={fontSize}
+                themeKey={themeOverride ?? theme}
+                onInput={sendInput}
+                onTerminalReady={(api) => {
+                  terminalApiRef.current = api;
+                  if (pendingOutputRef.current.length > 0) {
+                    api.write(pendingOutputRef.current.join(""));
+                    pendingOutputRef.current = [];
+                  }
                 }}
-                className="rounded border border-[var(--border-subtle)] px-2 py-0.5 font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              >
-                Tab
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  sendInput("\x03");
-                  terminalApiRef.current?.focus();
-                }}
-                className="rounded border border-[var(--border-subtle)] px-2 py-0.5 font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              >
-                Ctrl+C
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  sendInput("\x1b");
-                  terminalApiRef.current?.focus();
-                }}
-                className="rounded border border-[var(--border-subtle)] px-2 py-0.5 font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              >
-                Esc
-              </button>
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="rounded border border-[var(--border-subtle)] px-2 py-0.5 font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              >
-                Copy
-              </button>
-              <button
-                type="button"
-                onClick={handlePaste}
-                className="rounded border border-[var(--border-subtle)] px-2 py-0.5 font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              >
-                Paste
-              </button>
-              <button
-                type="button"
-                onClick={() => terminalApiRef.current?.focus()}
-                className="ml-auto rounded border border-[var(--border-subtle)] px-2 py-0.5 font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] md:hidden"
-              >
-                Keyboard
-              </button>
+              />
             </div>
-          </>
+          )}
+        </div>
+
+        {isRealVisible && (
+          <div className="flex flex-wrap items-center gap-1.5 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-[11px]">
+            <button
+              type="button"
+              onClick={() => {
+                sendInput("\t");
+                terminalApiRef.current?.focus();
+              }}
+              className="rounded border border-[var(--border-subtle)] px-2 py-0.5 font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            >
+              Tab
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                sendInput("\x03");
+                terminalApiRef.current?.focus();
+              }}
+              className="rounded border border-[var(--border-subtle)] px-2 py-0.5 font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            >
+              Ctrl+C
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                sendInput("\x1b");
+                terminalApiRef.current?.focus();
+              }}
+              className="rounded border border-[var(--border-subtle)] px-2 py-0.5 font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            >
+              Esc
+            </button>
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="rounded border border-[var(--border-subtle)] px-2 py-0.5 font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            >
+              Copy
+            </button>
+            <button
+              type="button"
+              onClick={handlePaste}
+              className="rounded border border-[var(--border-subtle)] px-2 py-0.5 font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            >
+              Paste
+            </button>
+            <button
+              type="button"
+              onClick={() => terminalApiRef.current?.focus()}
+              className="ml-auto rounded border border-[var(--border-subtle)] px-2 py-0.5 font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] md:hidden"
+            >
+              Keyboard
+            </button>
+          </div>
         )}
       </div>
     </TerminalErrorBoundary>

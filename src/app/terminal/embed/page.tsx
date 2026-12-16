@@ -18,7 +18,7 @@ export default function TerminalEmbedPage() {
 
   return (
     <main className="min-h-screen bg-transparent p-2 md:p-4">
-      <LinuxTerminal autoStart themeOverride="arun-terminal" />
+      <LinuxTerminal autoStart fallbackUntilReady themeOverride="arun-terminal" />
     </main>
   );
 }
