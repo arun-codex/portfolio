@@ -62,6 +62,19 @@ describe("Liquid Glass theme isolation and accessibility", () => {
     expect(css).toContain("var(--liquid-button-edge)");
   });
 
+  it("adds a vibrant interaction layer only on hover, focus and press", () => {
+    const field = palette.get("--liquid-hover-field")!;
+    expect(field).toContain("255,105,166");
+    expect(field).toContain("71,169,255");
+    expect(field).toContain("161,108,250");
+    expect(css).toContain("@media (hover: hover) and (pointer: fine)");
+    expect(css).toContain(".liquid-glass main .glass:hover::after");
+    expect(css).toContain(":is(:focus-visible, :active)");
+    expect(contrast(palette.get("--liquid-hover-ink")!, "#c4b6e7")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(palette.get("--liquid-hover-accent")!, "#c4b6e7")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(palette.get("--liquid-hover-ink")!, "#f3e6d9")).toBeGreaterThanOrEqual(4.5);
+  });
+
   it("uses accessible colors for text on the base surface and button labels", () => {
     const background = palette.get("--bg-primary")!;
     for (const token of ["--text-primary", "--text-secondary", "--text-muted", "--accent-primary", "--accent-secondary"]) {

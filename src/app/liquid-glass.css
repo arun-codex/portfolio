@@ -44,6 +44,21 @@
     inset 0 1px 2px rgba(255,255,255,.97),
     inset 0 -2px 5px rgba(171,113,68,.19),
     inset 0 0 0 3px rgba(255,255,255,.36);
+  /* Interactive spectrum appears only while hovering, focusing or pressing. */
+  --liquid-hover-ink: #23182f;
+  --liquid-hover-accent: #542671;
+  --liquid-hover-field:
+    radial-gradient(ellipse at 3% 8%, rgba(255,105,166,.48) 0%, transparent 52%),
+    radial-gradient(ellipse at 96% 90%, rgba(71,169,255,.52) 0%, transparent 56%),
+    radial-gradient(ellipse at 80% 0%, rgba(161,108,250,.44) 0%, transparent 44%),
+    radial-gradient(ellipse at 12% 95%, rgba(255,186,83,.40) 0%, transparent 48%),
+    linear-gradient(125deg, rgba(255,239,247,.70), rgba(232,245,255,.60));
+  --liquid-hover-edge: linear-gradient(128deg, #fff 2%, rgba(255,129,198,.88) 24%, rgba(172,126,255,.73) 46%, rgba(89,193,255,.82) 76%, #fff 98%);
+  --liquid-hover-glow:
+    0 9px 25px -13px rgba(113,74,215,.35),
+    0 4px 18px -12px rgba(230,70,156,.38),
+    inset 0 1px 2px rgba(255,255,255,.96),
+    inset 0 -2px 7px rgba(109,153,233,.18);
   --liquid-surface: var(--bg-glass);
   --liquid-chrome: rgba(255, 255, 255, 0.28);
   --liquid-chrome-thick: rgba(249, 244, 238, 0.70);
@@ -314,13 +329,6 @@
     radial-gradient(ellipse 36% 20% at 81% 100%, rgba(255,255,255,.84), transparent 85%);
   pointer-events: none;
 }
-@media (hover: hover) {
-  .liquid-glass .liquid-button:not(:disabled):hover {
-    color: var(--liquid-button-ink);
-    filter: brightness(1.045) saturate(1.12);
-    box-shadow: var(--liquid-button-shadow), 0 9px 20px -7px rgba(151,100,61,.24);
-  }
-}
 .liquid-glass .liquid-button:not(:disabled):active { filter: brightness(.97); }
 .liquid-glass .liquid-button:disabled { opacity: .68; cursor: not-allowed; }
 /* A neutral segmented track, with a raised opaque selection. */
@@ -379,13 +387,72 @@
   border: 1px solid rgba(255,255,255,.94);
   box-shadow: var(--liquid-button-shadow);
 }
-.liquid-glass .ask-arun-fab:hover { background: var(--liquid-button-fill); filter: brightness(1.045); }
+
 .liquid-glass .ask-arun-panel { border-radius: 24px; backdrop-filter: saturate(145%) blur(18px); -webkit-backdrop-filter: saturate(145%) blur(18px); }
 .liquid-glass .ask-arun-header { border: 0; border-bottom: 1px solid var(--border-subtle); box-shadow: var(--liquid-rim); }
 .liquid-glass .ask-arun-icon-btn { min-width: 44px; min-height: 44px; }
 .liquid-glass .ask-arun-header-actions { gap: 0; }
 .liquid-glass .ask-arun-header-identity { min-width: 0; }
 .liquid-glass .ask-arun-backdrop { background: rgba(54,43,36,0.20); }
+
+/* Colorful frosted interaction layer. The amber/gray resting theme is unchanged. */
+.liquid-glass main .glass {
+  isolation: isolate;
+}
+.liquid-glass main .glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--liquid-hover-field);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+.liquid-glass main .glass:focus-within::after {
+  opacity: 1;
+}
+.liquid-glass main .glass:focus-within {
+  --accent-primary: var(--liquid-hover-accent);
+  --accent-secondary: #49305f;
+  box-shadow: var(--liquid-hover-glow);
+}
+@media (hover: hover) and (pointer: fine) {
+  .liquid-glass main .glass:hover::after {
+    opacity: 1;
+  }
+  .liquid-glass main .glass:hover {
+    --accent-primary: var(--liquid-hover-accent);
+    --accent-secondary: #49305f;
+    border-color: rgba(255,255,255,.9);
+    box-shadow: var(--liquid-hover-glow);
+  }
+  .liquid-glass main .glass:hover::before {
+    background: var(--liquid-hover-edge);
+  }
+  .liquid-glass :is(.liquid-button, .liquid-theme-toggle, .portfolio-desktop-nav > a, .portfolio-mobile-controls > button, .portfolio-mobile-drawer a, .liquid-theme-menu button, [data-liquid-segmented] button, #home a[aria-label], #contact a[aria-label], footer a[aria-label], .project-image-overlay a, .ask-arun-fab, .ask-arun-icon-btn, .ask-arun-send-btn):not(:disabled):hover {
+    background: var(--liquid-hover-field) !important;
+    color: var(--liquid-hover-ink) !important;
+    border-color: rgba(255,255,255,.88) !important;
+    box-shadow: var(--liquid-hover-glow);
+  }
+  .liquid-glass .liquid-button:not(:disabled):hover::before,
+  .liquid-glass .ask-arun-fab:hover::before {
+    background: var(--liquid-hover-edge);
+  }
+}
+/* Keyboard and touch provide the same color feedback, without requiring hover. */
+.liquid-glass :is(.liquid-button, .liquid-theme-toggle, .portfolio-desktop-nav > a, .portfolio-mobile-controls > button, .portfolio-mobile-drawer a, .liquid-theme-menu button, [data-liquid-segmented] button, #home a[aria-label], #contact a[aria-label], footer a[aria-label], .project-image-overlay a, .ask-arun-fab, .ask-arun-icon-btn, .ask-arun-send-btn):not(:disabled):is(:focus-visible, :active) {
+  background: var(--liquid-hover-field) !important;
+  color: var(--liquid-hover-ink) !important;
+  border-color: rgba(255,255,255,.88) !important;
+  box-shadow: var(--liquid-hover-glow);
+}
+.liquid-glass .liquid-button:not(:disabled):is(:focus-visible, :active)::before,
+.liquid-glass .ask-arun-fab:is(:focus-visible, :active)::before {
+  background: var(--liquid-hover-edge);
+}
 
 @media (max-width: 1023px) {
   .liquid-glass #home::before { top: auto; bottom: -10%; right: -25%; width: 96%; }
@@ -407,13 +474,13 @@
 }
 /* Opaque fallback when the browser or OS requests less transparency. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .liquid-glass body { --bg-surface: #faf7f3; --bg-glass: #faf7f3; --bg-glass-hover: #f5eee6; }
+  .liquid-glass body { --bg-surface: #faf7f3; --bg-glass: #faf7f3; --bg-glass-hover: #f5eee6; --liquid-hover-field: #f3e6d9; --liquid-hover-glow: none; --liquid-hover-edge: none; }
   .liquid-glass main .glass, .liquid-glass footer, .liquid-glass .ask-arun-panel, .liquid-glass .terminal-window { background: #faf7f3 !important; }
   .liquid-glass .liquid-button--primary { background: var(--liquid-button-base); }
   .liquid-glass [data-liquid-chrome], .liquid-glass .ask-arun-header, .liquid-glass .liquid-button--ghost, .liquid-glass .liquid-button--outline, .liquid-glass #home a[aria-label], .liquid-glass #contact a[aria-label], .liquid-glass footer a[aria-label] { background: #ffffff !important; }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .liquid-glass body { --bg-surface: #faf7f3; --bg-glass: #faf7f3; --bg-glass-hover: #f5eee6; }
+  .liquid-glass body { --bg-surface: #faf7f3; --bg-glass: #faf7f3; --bg-glass-hover: #f5eee6; --liquid-hover-field: #f3e6d9; --liquid-hover-glow: none; --liquid-hover-edge: none; }
   .liquid-glass [data-liquid-chrome], .liquid-glass .ask-arun-header, .liquid-glass .liquid-theme-toggle, .liquid-glass .liquid-button, .liquid-glass #home a[aria-label], .liquid-glass #contact a[aria-label], .liquid-glass footer a[aria-label] {
     background: #ffffff !important;
     backdrop-filter: none !important;
@@ -430,7 +497,7 @@
   }
   .liquid-glass .ask-arun-panel { --ask-assistant-bg: #faf7f3 !important; --ask-input-bg: #faf7f3 !important; --ask-code-bg: #e9e1d9 !important; --ask-user-bg: #e7c9ad !important; }
   .liquid-glass #contact input, .liquid-glass #contact textarea, .liquid-glass .terminal-header { background: #faf7f3 !important; }
-  .liquid-glass main .glass::before { display: none; }
+  .liquid-glass main .glass::before, .liquid-glass main .glass::after { display: none; }
   .liquid-glass [data-liquid-segmented] { border: 1px solid #73737d; }
   .liquid-glass .liquid-button--primary { background: var(--liquid-button-base) !important; }
   .liquid-glass .liquid-button::before, .liquid-glass .liquid-button::after { display: none; }
@@ -438,6 +505,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .liquid-glass *, .liquid-glass *::before, .liquid-glass *::after { scroll-behavior: auto; }
-  .liquid-glass .liquid-button { transition: none; }
+  .liquid-glass .liquid-button, .liquid-glass main .glass::after { transition: none; }
   .liquid-glass .liquid-button:active, .liquid-glass [data-liquid-segmented] button:active { transform: none; }
 }

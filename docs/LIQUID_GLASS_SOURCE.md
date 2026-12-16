@@ -10,6 +10,7 @@ existing content, navigation links and other themes are preserved.
 - Amber glass action buttons use curved specular highlights, a double rim and dark
   charcoal-brown text, inspired by the user's glossy button concept. They remain native
   links and buttons, not bitmap images.
+- Hover, keyboard focus, and touch press introduce a vivid pink/violet/aqua/amber spectrum, reflective edges and a soft glow. The resting amber/gray design is unchanged; card overlays remain behind the content.
 - The rounded-rectangle lens displacement map is generated locally at control
   size, only on supporting Chromium browsers. It uses an inward rim field
   with a neutral centre. There is no external runtime, DOM cloning, or
