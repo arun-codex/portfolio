@@ -173,11 +173,6 @@ export function Hero() {
               }}
               aria-hidden="true"
             />
-            <div className="liquid-hero-art hidden" aria-hidden="true">
-              <span className="liquid-hero-orb" />
-              <span className="liquid-hero-tile" />
-              <span className="liquid-hero-loop" />
-            </div>
           </motion.div>
         </motion.div>
 

@@ -26,7 +26,7 @@ function contrast(a: string, b: string) {
 describe("Liquid Glass theme isolation and accessibility", () => {
   it("uses the requested muted orange, smoke gray and charcoal palette", () => {
     expect(palette.get("--bg-primary")).toBe("#eeeae5");
-    expect(palette.get("--bg-surface")).toBe("rgba(248,245,241,.68)");
+    expect(palette.get("--bg-surface")).toBe("rgba(248,245,241,.88)");
     expect(palette.get("--liquid-highlight")).toBe("#c86c3b");
     expect(palette.get("--text-primary")).toBe("#262323");
     expect(palette.get("--text-secondary")).toBe("#403b38");
@@ -39,13 +39,16 @@ describe("Liquid Glass theme isolation and accessibility", () => {
     });
   });
 
-  it("uses translucent content and clearer controls, with accessibility fallbacks", () => {
-    expect(palette.get("--bg-glass")).toBe("rgba(255,255,255,.32)");
-    expect(palette.get("--liquid-chrome")).toContain("0.28");
+  it("separates standard content, regular glass and clear glass, with accessible fallbacks", () => {
+    expect(palette.get("--bg-glass")).toBe("rgba(250,247,243,.84)");
+    expect(palette.get("--liquid-chrome")).toContain("0.72");
+    expect(palette.get("--liquid-chrome-clear")).toContain("0.28");
+    const content = stylesheet.nodes.find((node) => node.type === "rule" && node.selector === ".liquid-glass .glass");
+    expect(content?.toString()).toContain("backdrop-filter: none");
+    expect(css).not.toContain(".liquid-glass main .glass::before");
+    expect(css).not.toContain(".liquid-glass main .glass:hover::after");
     expect(css).toContain("var(--liquid-refraction");
-    expect(css).toContain("backdrop-filter: saturate(120%) blur(17px)");
-    expect(css).toContain(".liquid-glass main .glass::before");
-    expect(css).toContain("rgba(250,247,243,0.52)");
+    expect(css).toContain("[data-portfolio-navbar].glass::after");
     expect(css).toContain("--liquid-lens-rim");
     expect(css).toContain("mask-composite: exclude");
     expect(css).toContain("prefers-reduced-transparency: reduce");
@@ -58,36 +61,28 @@ describe("Liquid Glass theme isolation and accessibility", () => {
     expect(contrast(ink, palette.get("--liquid-button-base")!)).toBeGreaterThanOrEqual(4.5);
     expect(contrast(ink, "#cdb7a3")).toBeGreaterThanOrEqual(4.5);
     expect(contrast(ink, "#ffffff")).toBeGreaterThanOrEqual(4.5);
-    expect(css).toContain(".liquid-glass .liquid-button::after");
+    expect(css).toContain(".liquid-glass .liquid-button--primary::after");
     expect(css).toContain("var(--liquid-button-edge)");
   });
 
-  it("adds a vibrant interaction layer only on hover, focus and press", () => {
-    const field = palette.get("--liquid-hover-field")!;
-    expect(field).toContain("255,105,166");
-    expect(field).toContain("71,169,255");
-    expect(field).toContain("161,108,250");
+  it("uses restrained interaction feedback and reserves color reflections for prominent controls", () => {
+    expect(palette.get("--liquid-hover-field")).toBe("rgba(249,237,223,.88)");
     expect(css).toContain("@media (hover: hover) and (pointer: fine)");
-    expect(css).toContain(".liquid-glass main .glass:hover::after");
+    expect(css).toContain(".liquid-glass .liquid-button--primary:not(:disabled):hover::before");
     expect(css).toContain(":is(:focus-visible, :active)");
-    expect(contrast(palette.get("--liquid-hover-ink")!, "#c4b6e7")).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(palette.get("--liquid-hover-accent")!, "#c4b6e7")).toBeGreaterThanOrEqual(4.5);
+    expect(css).toContain("[data-liquid-segmented] button[aria-pressed]:active");
     expect(contrast(palette.get("--liquid-hover-ink")!, "#f3e6d9")).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("layers the original portrait in a responsive hero without changing other themes", () => {
+  it("keeps the responsive hero content-first and free of extra glass slabs", () => {
     expect(css).toContain(".liquid-glass .portfolio-hero-layout");
     expect(css).toContain(".liquid-glass .portfolio-hero-portrait::before");
-    expect(css).toContain(".liquid-glass .portfolio-hero-portrait::after");
-    expect(css).toContain(".liquid-glass .liquid-hero-art");
+    expect(css).not.toContain(".liquid-glass .portfolio-hero-portrait::after");
+    expect(css).not.toContain(".liquid-glass .liquid-hero-art");
     expect(css).toContain("grid-column: 1 / -1");
     expect(contrast("#262323", "#d6cbc1")).toBeGreaterThanOrEqual(4.5);
     expect(contrast("#403b38", "#e9ddd0")).toBeGreaterThanOrEqual(4.5);
     expect(contrast("#853710", "#e9ddd0")).toBeGreaterThanOrEqual(4.5);
-    const hero = css.slice(css.indexOf("/* App-like landing:"), css.indexOf("/* Round, actually translucent social controls"));
-    expect(hero).not.toContain("147,99,249");
-    expect(hero).not.toContain("76,205,247");
-    expect(hero).not.toContain("255,139,184");
   });
 
   it("uses accessible colors for text on the base surface and button labels", () => {

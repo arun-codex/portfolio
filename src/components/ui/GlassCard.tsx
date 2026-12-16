@@ -4,6 +4,7 @@ import { motion, type HTMLMotionProps } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { cardHover, cardTap } from "@/lib/animations";
 import { type ReactNode } from "react";
+import { useThemeContext } from "@/components/providers/ThemeProvider";
 
 interface GlassCardProps extends Omit<HTMLMotionProps<"div">, "children"> {
   children: ReactNode;
@@ -19,10 +20,12 @@ export function GlassCard({
   glow = false,
   ...props
 }: GlassCardProps) {
+  const { theme } = useThemeContext();
+  const animateCard = hover && theme !== "liquid-glass";
   return (
     <motion.div
-      whileHover={hover ? cardHover : undefined}
-      whileTap={hover ? cardTap : undefined}
+      whileHover={animateCard ? cardHover : undefined}
+      whileTap={animateCard ? cardTap : undefined}
       className={cn(
         "glass rounded-[var(--radius-lg)] p-6",
         hover && "glass-hover cursor-default",

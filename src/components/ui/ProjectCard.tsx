@@ -5,6 +5,7 @@ import { fadeInUp, cardHover, cardTap } from "@/lib/animations";
 import { ExternalLink } from "lucide-react";
 import { Github } from "@/components/ui/SocialIcons";
 import Image from "next/image";
+import { useThemeContext } from "@/components/providers/ThemeProvider";
 import type { Project } from "@/data/projects";
 
 interface ProjectCardProps {
@@ -13,12 +14,14 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
+  const { theme } = useThemeContext();
+  const animateCard = theme !== "liquid-glass";
   return (
     <motion.article
       variants={fadeInUp}
       custom={index}
-      whileHover={cardHover}
-      whileTap={cardTap}
+      whileHover={animateCard ? cardHover : undefined}
+      whileTap={animateCard ? cardTap : undefined}
       layout
       className="glass rounded-[var(--radius-lg)] overflow-hidden group"
     >

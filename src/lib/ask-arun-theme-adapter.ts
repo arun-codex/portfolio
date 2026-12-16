@@ -136,22 +136,22 @@ const themes: Record<Theme, AskArunThemeVars> = {
 
   /* ── Liquid Glass ───────────────────────────────────────────────────── */
   "liquid-glass": {
-    "--ask-panel-bg": "rgba(250, 243, 234, 0.72)",
-    "--ask-panel-surface": "rgba(255, 255, 255, 0.52)",
+    "--ask-panel-bg": "#faf7f3",
+    "--ask-panel-surface": "#ffffff",
     "--ask-panel-border": "rgba(110, 86, 67, 0.19)",
     "--ask-panel-text": "#262323",
     "--ask-panel-muted": "#514b46",
     "--ask-accent": "#853710",
     "--ask-accent-hover": "#64290d",
     "--ask-accent-glow": "rgba(174, 81, 28, 0.13)",
-    "--ask-user-bg": "linear-gradient(145deg, rgba(240, 204, 171, 0.86), rgba(224, 176, 134, 0.65))",
+    "--ask-user-bg": "#f0d9c3",
     "--ask-user-text": "#392921",
-    "--ask-assistant-bg": "rgba(255, 255, 255, 0.52)",
+    "--ask-assistant-bg": "#ffffff",
     "--ask-assistant-border": "rgba(110, 86, 67, 0.16)",
     "--ask-assistant-text": "#403b38",
-    "--ask-input-bg": "rgba(250, 247, 243, 0.66)",
+    "--ask-input-bg": "#f5eee6",
     "--ask-input-border": "rgba(110, 86, 67, 0.21)",
-    "--ask-code-bg": "rgba(231, 223, 215, 0.72)",
+    "--ask-code-bg": "#e7dfd7",
     "--ask-glow-shadow": "0 24px 70px -24px rgba(91, 68, 51, 0.24), inset 0 1px 0 #fff",
   },
 };

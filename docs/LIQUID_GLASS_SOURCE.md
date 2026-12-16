@@ -3,17 +3,25 @@
 Only the `liquid-glass` theme opts into the material system. The portfolio's
 existing content, navigation links and other themes are preserved.
 
-- At the owner's request, the theme uses transparent frosted content cards as
-  well as clearer navigation, popovers, buttons, and assistant controls.
-  Warm amber and smoke-gray reading sections remain visible behind the
-  translucent layers. The landing hero uses the same understated amber and
-  smoke-gray palette with two floating glass planes framing the existing
-  profile photo, three decorative glass shapes, and a responsive action grid.
-  Hero text itself is unboxed.
-- Amber glass action buttons use curved specular highlights, a double rim and dark
-  charcoal-brown text, inspired by the user's glossy button concept. They remain native
-  links and buttons, not bitmap images.
-- Hover, keyboard focus, and touch press introduce a vivid pink/violet/aqua/amber spectrum, reflective edges and a soft glow. The resting amber/gray design is unchanged; card overlays remain behind the content.
+The current implementation adopts the principles of Apple's
+[Liquid Glass overview](https://developer.apple.com/documentation/technologyoverviews/liquid-glass),
+[adoption guide](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass),
+and [materials guidance](https://developer.apple.com/design/human-interface-guidelines/materials)
+as web-specific design guidance, not native Apple framework code.
+
+- Separate the functional glass layer from the content layer. Warm standard
+  materials keep project cards, skills, forms, chat messages, and the profile
+  photo readable. There are no glass refraction effects on content cards.
+- Clear navigation material sits over the rich hero; regular, more tinted glass
+  is used while scrolling, with a soft scroll-edge fade. Theme controls, the
+  social dock, and the assistant launcher group related interactions into
+  coherent rounded surfaces.
+- The prominent amber resume/contact actions retain a lens-like rim and a
+  restrained iridescent reflection on interaction. Ordinary controls receive
+  local neutral feedback; segmented controls briefly use glass during a press.
+- The existing hero layout and artwork remain original and responsive, with a
+  single matte portrait frame. The former floating slabs and decorative glass
+  shapes were removed to keep attention on the portfolio content.
 - The rounded-rectangle lens displacement map is generated locally at control
   size, only on supporting Chromium browsers. It uses an inward rim field
   with a neutral centre. There is no external runtime, DOM cloning, or

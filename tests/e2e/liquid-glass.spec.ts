@@ -24,7 +24,7 @@ for (const width of [390, 820, 1440]) {
     expect(palette.accent).toBe("#853710");
     expect(palette.overflow).toBeLessThanOrEqual(2);
     await expect(page.getByRole("img", { name: "Profile photo of Arun Kumar" })).toBeVisible();
-    await expect(page.locator(".liquid-hero-art")).toBeVisible();
+    await expect(page.locator(".liquid-hero-art")).toHaveCount(0);
     await expect(page.locator(".portfolio-hero-layout")).toHaveCSS("display", "grid");
     await expect(page.locator(".portfolio-hero-socials")).toBeVisible();
     await expect(page.locator(".portfolio-hero-content")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
@@ -32,10 +32,10 @@ for (const width of [390, 820, 1440]) {
     await expect(resume).toHaveCSS("color", "rgb(57, 41, 33)");
     await expect(resume).toHaveCSS("border-radius", "999px");
     await expect(resume).toHaveAttribute("download", "");
-    // The spectrum must appear on interaction, never at rest.
+    // Local interaction feedback must not alter the rest of the page.
     const rest = await resume.evaluate((el) => getComputedStyle(el).backgroundImage);
     await resume.hover();
-    await expect(resume).toHaveCSS("color", "rgb(35, 24, 47)");
+    await expect(resume).toHaveCSS("color", "rgb(57, 41, 33)");
     const hovered = await resume.evaluate((el) => getComputedStyle(el).backgroundImage);
     expect(hovered).not.toBe(rest);
     await page.mouse.move(0, 0);
@@ -44,16 +44,18 @@ for (const width of [390, 820, 1440]) {
     const chrome = page.locator("[data-portfolio-navbar] > nav");
     await expect(chrome).toHaveCSS("background-color", "rgba(255, 255, 255, 0.28)");
     const card = page.locator("#about .glass").first();
-    await expect(card).toHaveCSS("background-color", "rgba(255, 255, 255, 0.32)");
+    await expect(card).toHaveCSS("background-color", "rgba(250, 247, 243, 0.84)");
+    await expect(card).toHaveCSS("backdrop-filter", "none");
+    await card.scrollIntoViewIfNeeded();
+    await expect(chrome).toHaveCSS("background-color", "rgba(250, 247, 243, 0.72)");
     await page.emulateMedia({ contrast: "more" });
     await expect(chrome).toHaveCSS("background-color", "rgb(255, 255, 255)");
     await expect(card).toHaveCSS("background-color", "rgb(250, 247, 243)");
-    await expect(page.locator(".liquid-hero-art")).not.toBeVisible();
     await page.emulateMedia({ contrast: "no-preference" });
     await card.hover();
-    await expect.poll(() => card.evaluate((el) => getComputedStyle(el, "::after").opacity)).toBe("1");
+    await expect(card).toHaveCSS("backdrop-filter", "none");
     await page.mouse.move(0, 0);
-    await expect.poll(() => card.evaluate((el) => getComputedStyle(el, "::after").opacity)).toBe("0");
+    await expect(card).toHaveCSS("backdrop-filter", "none");
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
 
     if (width < 1024) {
