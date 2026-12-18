@@ -60,6 +60,12 @@
         loader.classList.add('done');
         document.body.classList.remove('is-loading');
         startHero();
+        try {
+            const savedY = Number(sessionStorage.getItem('arun_terminal_scroll_y') || '0');
+            if (savedY > 0) {
+                requestAnimationFrame(() => window.scrollTo({ top: savedY, behavior: 'auto' }));
+            }
+        } catch { /* ignore */ }
     }
 
     /* ---------------- HERO ---------------- */
@@ -245,6 +251,9 @@
             toTop.classList.toggle('show', y > innerHeight * .6);
             ring.style.strokeDashoffset = CIRC * (1 - p);
             timelineFill();
+            if (!document.body.classList.contains('is-loading')) {
+                try { sessionStorage.setItem('arun_terminal_scroll_y', String(Math.round(y))); } catch { /* ignore */ }
+            }
         }
         addEventListener('scroll', onScroll, { passive: true });
         onScroll();

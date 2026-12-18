@@ -61,7 +61,32 @@ function ThemeMenuControl({
     if (savedMode === "light" || savedMode === "dark") {
       setTerminalMode(savedMode);
     }
+    const savedTerminalActive = window.localStorage.getItem("arun-terminal-active");
+    if (savedTerminalActive === "true") {
+      setShowMithleshSite(true);
+    } else {
+      const savedScroll = Number(window.sessionStorage.getItem("arun-main-scroll-y") || "0");
+      if (savedScroll > 0) {
+        requestAnimationFrame(() => window.scrollTo(0, savedScroll));
+      }
+    }
   }, []);
+
+  useEffect(() => {
+    if (showMithleshSite) return;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const onScroll = () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        window.sessionStorage.setItem("arun-main-scroll-y", String(Math.round(window.scrollY)));
+      }, 100);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      if (timer) clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [showMithleshSite]);
 
   useEffect(() => {
     try {
@@ -198,6 +223,7 @@ function ThemeMenuControl({
                     key={option.key}
                     onClick={() => {
                       setTheme(option.key);
+                      window.localStorage.setItem("arun-terminal-active", "false");
                       onClose();
                     }}
                     className={cn(
@@ -261,6 +287,7 @@ function ThemeMenuControl({
               <button
                 type="button"
                 onClick={() => {
+                  window.localStorage.setItem("arun-terminal-active", "true");
                   setShowMithleshSite(true);
                   onClose();
                 }}
@@ -391,6 +418,7 @@ function ThemeMenuControl({
                       type="button"
                       onClick={() => {
                         setTheme(option.key);
+                        window.localStorage.setItem("arun-terminal-active", "false");
                         setTerminalThemeOpen(false);
                         setShowMithleshSite(false);
                       }}
