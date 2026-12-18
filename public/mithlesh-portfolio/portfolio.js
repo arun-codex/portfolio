@@ -79,7 +79,7 @@
         setTimeout(() => el.classList.remove('glitching'), 380);
     }
 
-    const ROLES = ['Ethical Hacker', 'Penetration Tester', 'Web App Security Learner', 'Vulnerability Assessor', 'Network Security Enthusiast', 'AI + Security Builder'];
+    const ROLES = ['Cybersecurity Learner', 'BCA Student', 'Linux Explorer', 'Security Builder'];
 
     async function typeRoles() {
         const el = $('#typedRole');
@@ -98,9 +98,9 @@
 
     const HERO_TERM = [
         ['cmd', 'whoami'], ['out', 'Arun Kumar'],
-        ['cmd', 'cat role.txt'], ['out', 'Ethical Hacker | Security Researcher'],
-        ['cmd', 'cat interests.txt'],
-        ['out', 'Penetration Testing'], ['out', 'Web Application Security'], ['out', 'Network Security'], ['out', 'AI + Cybersecurity']
+        ['cmd', 'cat role.txt'], ['out', 'Cybersecurity Student & Developer'],
+        ['cmd', 'cat focus.txt'],
+        ['out', 'Linux & Networking'], ['out', 'SOC & Blue Team'], ['out', 'Web Security (OWASP)'], ['out', 'Next.js & TypeScript']
     ];
 
     async function heroTerminal() {
@@ -131,7 +131,7 @@
     }
 
     // cycle "focus" in status panel
-    const FOCI = ['web app security', 'network scanning', 'OWASP Top 10', 'AI automation', 'vuln assessment'];
+    const FOCI = ['linux & networking', 'soc & blue team', 'owasp security', 'next.js & ts', 'practical labs'];
     let focusIdx = 0;
     setInterval(() => {
         const f = $('#focusCycle');
