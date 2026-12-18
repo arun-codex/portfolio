@@ -202,10 +202,14 @@ export function LinuxTerminal({
   } = useLinuxVM({ onOutput: handleOutput });
 
   useEffect(() => {
-    if (autoStart && !startedRef.current) {
+    if (!autoStart) return;
+    if (!startedRef.current) {
       startedRef.current = true;
       startVM(false);
     }
+    return () => {
+      startedRef.current = false;
+    };
   }, [autoStart, startVM]);
 
   const showNotice = (msg: string) => {

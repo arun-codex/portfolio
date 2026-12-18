@@ -103,12 +103,14 @@ test.describe("ArunX Linux Lab E2E", () => {
     await expect(page.getByRole("button", { name: /Start Linux/i })).toBeVisible();
   });
 
-  test("shows progress bar and percentage on /terminal/embed while loading Linux", async ({ page }) => {
-    test.setTimeout(60_000);
+  test("shows progress bar and percentage on /terminal/embed and boots to ready", async ({ page }) => {
+    test.setTimeout(120_000);
     await page.goto("/terminal/embed", { waitUntil: "domcontentloaded" });
     await expect(page.getByRole("progressbar", { name: /Linux VM loading progress/i })).toBeVisible({
       timeout: 15_000,
     });
     await expect(page.getByText(/\d+%/).first()).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText("ready", { exact: true })).toBeVisible({ timeout: 60_000 });
+    await expect(page.locator(".xterm")).toBeVisible();
   });
 });

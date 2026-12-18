@@ -88,9 +88,9 @@ async function fetchVerifiedAsset(
   return buffer;
 }
 
-export async function verifyAssetChecksums(): Promise<ChecksumManifest | null> {
+export async function verifyAssetChecksums(signal?: AbortSignal): Promise<ChecksumManifest | null> {
   try {
-    const res = await fetch(V86_ASSET_PATHS.checksums, { cache: "no-cache" });
+    const res = await fetch(V86_ASSET_PATHS.checksums, { cache: "no-cache", signal });
     if (!res.ok) return null;
     const data = (await res.json()) as ChecksumManifest;
     return data && typeof data.files === "object" ? data : null;
@@ -136,7 +136,10 @@ export async function createLinuxEmulator(
     signal.addEventListener("abort", () => abortController.abort(), { once: true });
   }
 
-  const manifest = await verifyAssetChecksums();
+  const manifest = await verifyAssetChecksums(abortController.signal);
+  if (abortController.signal.aborted) {
+    throw new DOMException("Aborted", "AbortError");
+  }
   const files = manifest?.files ?? {};
   const totalBytes = Object.values(files).reduce((sum, f) => sum + (f.size || 0), 0);
   let loadedBytes = 0;

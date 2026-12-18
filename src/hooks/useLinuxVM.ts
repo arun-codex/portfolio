@@ -32,6 +32,7 @@ export function useLinuxVM({ onOutput }: UseLinuxVMOptions) {
   const abortRef = useRef<AbortController | null>(null);
   const bootTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const cancelledRef = useRef(false);
+  const startingRef = useRef(false);
   const phaseRef = useRef<"booting" | "configuring" | "ready">("booting");
   const bootBufferRef = useRef("");
 
@@ -43,11 +44,14 @@ export function useLinuxVM({ onOutput }: UseLinuxVMOptions) {
   };
 
   useEffect(() => {
+    cancelledRef.current = false;
     hasSavedSession().then(setHasSaved);
     return () => {
       cancelledRef.current = true;
+      startingRef.current = false;
       clearBootTimer();
       abortRef.current?.abort();
+      abortRef.current = null;
       if (vmRef.current) {
         Promise.resolve(vmRef.current.destroy()).catch(() => {});
         vmRef.current = null;
@@ -108,7 +112,8 @@ export function useLinuxVM({ onOutput }: UseLinuxVMOptions) {
 
   const startVM = useCallback(
     async (restore = false) => {
-      if (vmRef.current) return;
+      if (vmRef.current || startingRef.current) return;
+      startingRef.current = true;
       cancelledRef.current = false;
       phaseRef.current = restore ? "ready" : "booting";
       bootBufferRef.current = "";
@@ -117,11 +122,14 @@ export function useLinuxVM({ onOutput }: UseLinuxVMOptions) {
 
       const controller = new AbortController();
       abortRef.current = controller;
+      const isStale = () =>
+        cancelledRef.current || abortRef.current !== controller || controller.signal.aborted;
 
       clearBootTimer();
       bootTimerRef.current = setTimeout(() => {
-        if (phaseRef.current !== "ready" && !cancelledRef.current) {
+        if (phaseRef.current !== "ready" && !isStale()) {
           cancelledRef.current = true;
+          startingRef.current = false;
           controller.abort();
           if (vmRef.current) {
             Promise.resolve(vmRef.current.destroy()).catch(() => {});
@@ -141,19 +149,22 @@ export function useLinuxVM({ onOutput }: UseLinuxVMOptions) {
           }
         }
 
-        if (cancelledRef.current) return;
+        if (isStale()) return;
 
         const instance = await createLinuxEmulator(
           {
-            onOutput: handleSerialOutput,
+            onOutput: (chunk) => {
+              if (!isStale()) handleSerialOutput(chunk);
+            },
             onStatusChange: (next) => {
-              if (!cancelledRef.current) setStatus(next);
+              if (!isStale()) setStatus(next);
             },
             onProgress: (loaded, total) => {
-              if (!cancelledRef.current) setProgress({ loaded, total });
+              if (!isStale()) setProgress({ loaded, total });
             },
             onError: (err) => {
-              if (!cancelledRef.current) {
+              if (!isStale()) {
+                startingRef.current = false;
                 clearBootTimer();
                 setError(err.message);
                 setStatus("error");
@@ -164,19 +175,21 @@ export function useLinuxVM({ onOutput }: UseLinuxVMOptions) {
           controller.signal
         );
 
-        if (cancelledRef.current) {
+        if (isStale()) {
           await Promise.resolve(instance.destroy()).catch(() => {});
           return;
         }
 
         vmRef.current = instance;
+        startingRef.current = false;
         if (restore) {
           clearBootTimer();
           setStatus("ready");
         }
       } catch (err) {
+        if (isStale()) return;
+        startingRef.current = false;
         clearBootTimer();
-        if (cancelledRef.current) return;
         const message =
           err instanceof Error ? err.message : "Failed to initialize Linux VM.";
         setError(message);
@@ -188,8 +201,10 @@ export function useLinuxVM({ onOutput }: UseLinuxVMOptions) {
 
   const stopVM = useCallback(async () => {
     cancelledRef.current = true;
+    startingRef.current = false;
     clearBootTimer();
     abortRef.current?.abort();
+    abortRef.current = null;
     if (vmRef.current) {
       await Promise.resolve(vmRef.current.destroy()).catch(() => {});
       vmRef.current = null;
