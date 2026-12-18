@@ -576,7 +576,7 @@
         reset(); draw();
     }
 
-    /* ---------------- CONTACT FORM (Web3Forms) ---------------- */
+    /* ---------------- CONTACT FORM (Formspree xzdovwke — matches Contact.tsx) ---------------- */
     function contact() {
         const form = $('#contactForm');
         if (!form) return;
@@ -599,27 +599,28 @@
         form.addEventListener('submit', async e => {
             e.preventDefault();
             if (!validate()) { setStatus('[!] please fill in the required fields correctly.', 'err'); return; }
-            if (form.botcheck.checked) return; // bot
+            if (form._gotcha && form._gotcha.value) return;
 
-            const data = Object.fromEntries(new FormData(form));
-            if (!data.subject) data.subject = 'New message from portfolio';
-            else data.subject = 'Portfolio: ' + data.subject;
-            delete data.botcheck;
+            const formData = new FormData(form);
+            formData.delete('_gotcha');
 
-            btn.disabled = true; label.textContent = 'Encrypting & sending...';
-            setStatus('> opening secure channel...', '');
+            btn.disabled = true; label.textContent = 'Sending...';
+            setStatus('> sending via Formspree...', '');
             try {
                 const res = await fetch('https://formspree.io/f/xzdovwke', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-                    body: JSON.stringify(data)
+                    headers: { Accept: 'application/json' },
+                    body: formData
                 });
                 const json = await res.json().catch(() => ({}));
                 if (res.ok) {
-                    setStatus('[+] transmission received. I\'ll get back to you soon.', 'ok');
+                    setStatus("[+] Message Sent! Thanks for reaching out. I'll get back to you as soon as possible.", 'ok');
                     form.reset();
                 } else {
-                    setStatus('[!] ' + (json.message || 'delivery failed') + ' — please email arun.cyberx@gmail.com directly.', 'err');
+                    const errMsg = Array.isArray(json.errors) && json.errors.length
+                        ? json.errors.map(er => er.message).join(', ')
+                        : (json.error || 'delivery failed');
+                    setStatus('[!] ' + errMsg + ' — please email arun.cyberx@gmail.com directly.', 'err');
                 }
             } catch {
                 setStatus('[!] network error — please email arun.cyberx@gmail.com directly.', 'err');
