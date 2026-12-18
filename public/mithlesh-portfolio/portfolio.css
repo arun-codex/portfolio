@@ -27,7 +27,7 @@
 *::before,
 *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 20px); }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
 
 body {
     background: var(--bg);
@@ -307,9 +307,9 @@ body.has-cursor.cursor-hover .cursor-ring {
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- sections ---------- */
-.section { padding: clamp(5rem, 8vw, 7rem) 0; position: relative; scroll-margin-top: calc(var(--header-h) + 16px); }
+.section { padding: 3.5rem 0 4.5rem; position: relative; scroll-margin-top: var(--header-h); }
 .section-alt { background: linear-gradient(180deg, transparent, rgba(0, 255, 136, .025) 20%, rgba(0, 255, 136, .025) 80%, transparent); }
-.section-head { text-align: center; margin-bottom: 2.8rem; }
+.section-head { text-align: center; margin-bottom: 2.2rem; }
 .section-head .tag { font-family: var(--mono); font-size: .82rem; color: var(--r); letter-spacing: .05em; }
 .section-head h2 { font-family: var(--sans); font-weight: 700; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; margin: .5rem 0 .8rem; color: #fff; }
 .section-head h2 em { font-style: normal; color: var(--g); text-shadow: 0 0 24px var(--g-glow); }
