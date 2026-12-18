@@ -126,5 +126,6 @@ export interface GameState {
   elapsedMs: number;
   shieldActive: boolean;
   usedPowerUpThisRun: boolean;
+  powerUpsCollectedThisRun: number;
   gameOverReason?: string;
 }

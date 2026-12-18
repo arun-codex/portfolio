@@ -32,6 +32,31 @@ describe("Packet Snake 2.0 engine", () => {
     expect(events.some((e) => e.type === "packet")).toBe(true);
   });
 
+  it("absorbs firewall collision when shield is active without killing player", () => {
+    const state = createInitialGameState("firewall", "medium", () => 0.5);
+    const head = state.snake[0];
+    state.firewalls = [{ x: head.x + 1, y: head.y }];
+    state.shieldActive = true;
+
+    const { state: next, events } = stepGame(state, 1000, () => 0.5);
+    expect(next.status).toBe("playing");
+    expect(next.shieldActive).toBe(false);
+    expect(next.firewalls).toEqual([]);
+    expect(events.some((e) => e.type === "shield_break")).toBe(true);
+  });
+
+  it("pulls nearby collectible packets when Packet Magnet is active", () => {
+    const state = createInitialGameState("classic", "medium", () => 0.5);
+    const head = state.snake[0];
+    state.packets = [{ id: "mag-pkt", x: head.x + 4, y: head.y, type: "regular" }];
+    state.activePowerUps = [{ type: "magnet", expiresAt: 5000, durationMs: 8000 }];
+
+    const { state: next } = stepGame(state, 1000, () => 0.5);
+    const pulled = next.packets.find((p) => p.id === "mag-pkt");
+    expect(pulled).toBeDefined();
+    expect(pulled!.x).toBeLessThan(head.x + 4);
+  });
+
   it("wraps around edges in endless mode and ends on wall hit in classic mode", () => {
     const classic = createInitialGameState("classic", "easy", () => 0.5);
     classic.snake = [{ x: 19, y: 10 }, { x: 18, y: 10 }, { x: 17, y: 10 }];

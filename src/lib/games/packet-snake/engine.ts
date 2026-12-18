@@ -97,6 +97,7 @@ export function createInitialGameState(
     elapsedMs: 0,
     shieldActive: false,
     usedPowerUpThisRun: false,
+    powerUpsCollectedThisRun: 0,
   };
 }
 
@@ -133,9 +134,13 @@ export function stepGame(
   if (hitWall || hitSelf || hitFw) {
     if (state.shieldActive && !hitWall) {
       events.push({ type: "shield_break", x: nextHead.x, y: nextHead.y });
+      const remainingFirewalls = hitFw
+        ? state.firewalls.filter((fw) => !(fw.x === nextHead.x && fw.y === nextHead.y))
+        : state.firewalls;
       return {
         state: {
           ...state,
+          firewalls: remainingFirewalls,
           shieldActive: false,
           activePowerUps: activePowerUps.filter((p) => p.type !== "shield"),
         },
@@ -162,6 +167,7 @@ export function stepGame(
   let timeRemainingMs = state.timeRemainingMs;
   let shieldActive = state.shieldActive;
   let usedPowerUpThisRun = state.usedPowerUpThisRun;
+  let powerUpsCollectedThisRun = state.powerUpsCollectedThisRun;
 
   // Check packet collection
   const collectedIdx = state.packets.findIndex(
@@ -200,6 +206,7 @@ export function stepGame(
     const pu = powerUpItems[puIdx];
     powerUpItems = powerUpItems.filter((p) => p.id !== pu.id);
     usedPowerUpThisRun = true;
+    powerUpsCollectedThisRun += 1;
 
     if (pu.type === "shield") {
       shieldActive = true;
@@ -235,6 +242,30 @@ export function stepGame(
       const fwCell = findFreeCell([...nextSnake, ...firewalls, ...packets], rng);
       if (fwCell) firewalls.push(fwCell);
     }
+  }
+
+  // Packet Magnet: pull nearby collectible packets 1 step toward snake head
+  const hasMagnet = activePowerUps.some((p) => p.type === "magnet");
+  if (hasMagnet) {
+    const blocked = new Set([
+      ...nextSnake.map((s) => `${s.x},${s.y}`),
+      ...state.firewalls.map((f) => `${f.x},${f.y}`),
+    ]);
+    packets = packets.map((pkt) => {
+      if (pkt.type === "corrupted") return pkt;
+      const dist = Math.abs(pkt.x - nextHead.x) + Math.abs(pkt.y - nextHead.y);
+      if (dist <= 1 || dist > 5) return pkt;
+      const stepX = pkt.x === nextHead.x ? 0 : pkt.x < nextHead.x ? 1 : -1;
+      const stepY = pkt.y === nextHead.y ? 0 : pkt.y < nextHead.y ? 1 : -1;
+      const cand =
+        Math.abs(pkt.x - nextHead.x) >= Math.abs(pkt.y - nextHead.y)
+          ? { x: pkt.x + stepX, y: pkt.y }
+          : { x: pkt.x, y: pkt.y + stepY };
+      if (!blocked.has(`${cand.x},${cand.y}`)) {
+        return { ...pkt, x: cand.x, y: cand.y };
+      }
+      return pkt;
+    });
   }
 
   // Ensure at least one regular packet exists
@@ -310,6 +341,7 @@ export function stepGame(
       timeRemainingMs,
       shieldActive,
       usedPowerUpThisRun,
+      powerUpsCollectedThisRun,
     },
     events,
   };

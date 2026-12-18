@@ -119,7 +119,11 @@ export function renderGameBoard(
     }
 
     ctx.beginPath();
-    ctx.roundRect(px, py, size, size, isHead ? 5 : 3);
+    if (typeof ctx.roundRect === "function") {
+      ctx.roundRect(px, py, size, size, isHead ? 5 : 3);
+    } else {
+      ctx.rect(px, py, size, size);
+    }
     ctx.fill();
   });
 

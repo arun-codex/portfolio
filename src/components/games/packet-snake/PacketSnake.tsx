@@ -40,6 +40,8 @@ export function PacketSnake() {
     resetStats,
     leaderboard,
     achievements,
+    nickname,
+    setNickname,
     personalBest,
     startGame,
     togglePause,
@@ -49,10 +51,17 @@ export function PacketSnake() {
 
   const [tab, setTab] = useState<ActiveTab>("game");
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [confirmResetStats, setConfirmResetStats] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
-  // Scoped keyboard controls (only when container is focused or playing)
+  const handleStartAndFocus = () => {
+    startGame();
+    requestAnimationFrame(() => {
+      containerRef.current?.focus({ preventScroll: true });
+    });
+  };
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -85,8 +94,13 @@ export function PacketSnake() {
           e.preventDefault();
           togglePause();
         }
+      } else if (e.key === "r" || e.key === "R") {
+        if (gameState.status === "gameover") {
+          handleStartAndFocus();
+        }
       } else if (e.key === "Escape") {
         if (isFullscreen) setIsFullscreen(false);
+        else if (tab !== "game") setTab("game");
         else pauseIfPlaying();
       } else if (e.key === "m" || e.key === "M") {
         setSettings((prev) => ({ ...prev, soundEnabled: !prev.soundEnabled }));
@@ -97,7 +111,7 @@ export function PacketSnake() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [changeDirection, gameState.status, isFullscreen, pauseIfPlaying, setSettings, togglePause]);
+  }, [changeDirection, gameState.status, isFullscreen, pauseIfPlaying, setSettings, tab, togglePause]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     const t = e.touches[0];
@@ -121,10 +135,12 @@ export function PacketSnake() {
   return (
     <div
       ref={containerRef}
+      tabIndex={0}
+      aria-label="Packet Snake 2.0 Game"
       className={
         isFullscreen
-          ? "fixed inset-0 z-[220] flex flex-col overflow-auto bg-[#050807] p-4 font-mono text-white"
-          : "mx-auto max-w-4xl rounded-2xl border border-[#00ff88]/30 bg-[#050807]/95 p-4 font-mono text-white shadow-2xl md:p-6"
+          ? "fixed inset-0 z-[220] flex flex-col overflow-auto bg-[#050807] p-4 font-mono text-white outline-none"
+          : "mx-auto max-w-4xl rounded-2xl border border-[#00ff88]/30 bg-[#050807]/95 p-4 font-mono text-white shadow-2xl outline-none md:p-6"
       }
     >
       {/* Header */}
@@ -151,7 +167,11 @@ export function PacketSnake() {
             type="button"
             onClick={() => setTab(tab === "settings" ? "game" : "settings")}
             aria-label="Settings"
-            className="rounded-lg border border-[#00ff88]/25 p-2 text-white/80 hover:bg-[#00ff88]/10 hover:text-[#00ff88]"
+            className={`rounded-lg border p-2 transition ${
+              tab === "settings"
+                ? "border-[#00ff88] bg-[#00ff88]/15 text-[#00ff88]"
+                : "border-[#00ff88]/25 text-white/80 hover:bg-[#00ff88]/10 hover:text-[#00ff88]"
+            }`}
           >
             <Settings className="h-4 w-4" />
           </button>
@@ -159,7 +179,11 @@ export function PacketSnake() {
             type="button"
             onClick={() => setTab(tab === "leaderboard" ? "game" : "leaderboard")}
             aria-label="Leaderboard"
-            className="rounded-lg border border-[#00ff88]/25 p-2 text-white/80 hover:bg-[#00ff88]/10 hover:text-[#00ff88]"
+            className={`rounded-lg border p-2 transition ${
+              tab === "leaderboard"
+                ? "border-[#00ff88] bg-[#00ff88]/15 text-[#00ff88]"
+                : "border-[#00ff88]/25 text-white/80 hover:bg-[#00ff88]/10 hover:text-[#00ff88]"
+            }`}
           >
             <Trophy className="h-4 w-4" />
           </button>
@@ -167,7 +191,11 @@ export function PacketSnake() {
             type="button"
             onClick={() => setTab(tab === "achievements" ? "game" : "achievements")}
             aria-label="Achievements"
-            className="rounded-lg border border-[#00ff88]/25 p-2 text-white/80 hover:bg-[#00ff88]/10 hover:text-[#00ff88]"
+            className={`rounded-lg border p-2 transition ${
+              tab === "achievements"
+                ? "border-[#00ff88] bg-[#00ff88]/15 text-[#00ff88]"
+                : "border-[#00ff88]/25 text-white/80 hover:bg-[#00ff88]/10 hover:text-[#00ff88]"
+            }`}
           >
             <Award className="h-4 w-4" />
           </button>
@@ -175,7 +203,11 @@ export function PacketSnake() {
             type="button"
             onClick={() => setTab(tab === "help" ? "game" : "help")}
             aria-label="How to Play"
-            className="rounded-lg border border-[#00ff88]/25 p-2 text-white/80 hover:bg-[#00ff88]/10 hover:text-[#00ff88]"
+            className={`rounded-lg border p-2 transition ${
+              tab === "help"
+                ? "border-[#00ff88] bg-[#00ff88]/15 text-[#00ff88]"
+                : "border-[#00ff88]/25 text-white/80 hover:bg-[#00ff88]/10 hover:text-[#00ff88]"
+            }`}
           >
             <HelpCircle className="h-4 w-4" />
           </button>
@@ -191,7 +223,7 @@ export function PacketSnake() {
       </div>
 
       {/* HUD */}
-      <div className="mb-4 grid grid-cols-2 gap-2 text-xs sm:grid-cols-5">
+      <div className="mb-4 grid grid-cols-2 gap-2 text-xs sm:grid-cols-5" aria-live="polite">
         <div className="rounded-lg border border-[#00ff88]/20 bg-black/50 p-2">
           <div className="text-[10px] text-white/50">SCORE</div>
           <div className="text-sm font-bold text-[#00ff88]">{gameState.score}</div>
@@ -240,6 +272,7 @@ export function PacketSnake() {
       {tab === "game" && (
         <div className="flex flex-col items-center">
           <div
+            onClick={() => containerRef.current?.focus({ preventScroll: true })}
             className="relative w-full max-w-[440px] touch-none overflow-hidden rounded-xl border border-[#00ff88]/30"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
@@ -264,8 +297,13 @@ export function PacketSnake() {
                   <div className="text-lg font-bold text-amber-300">PAUSED</div>
                 )}
                 {gameState.status === "menu" && (
-                  <div className="text-sm text-white/80">
-                    Collect packets, avoid firewalls &amp; corrupted nodes.
+                  <div className="space-y-2">
+                    <div className="text-sm text-white/85">
+                      Collect packets, avoid firewalls &amp; corrupted nodes.
+                    </div>
+                    <div className="text-[11px] text-white/50">
+                      {MODE_CONFIG[settings.mode].description}
+                    </div>
                   </div>
                 )}
 
@@ -273,7 +311,10 @@ export function PacketSnake() {
                   {gameState.status === "paused" ? (
                     <button
                       type="button"
-                      onClick={togglePause}
+                      onClick={() => {
+                        togglePause();
+                        containerRef.current?.focus({ preventScroll: true });
+                      }}
                       className="inline-flex items-center gap-1.5 rounded-lg bg-[#00ff88] px-4 py-2 text-xs font-bold text-black hover:opacity-90"
                     >
                       <Play className="h-3.5 w-3.5" /> Resume
@@ -281,7 +322,7 @@ export function PacketSnake() {
                   ) : (
                     <button
                       type="button"
-                      onClick={startGame}
+                      onClick={handleStartAndFocus}
                       className="inline-flex items-center gap-1.5 rounded-lg bg-[#00ff88] px-4 py-2 text-xs font-bold text-black hover:opacity-90"
                     >
                       <Play className="h-3.5 w-3.5" />{" "}
@@ -306,7 +347,7 @@ export function PacketSnake() {
             )}
             <button
               type="button"
-              onClick={startGame}
+              onClick={handleStartAndFocus}
               className="inline-flex items-center gap-1.5 rounded-lg border border-[#00ff88]/30 px-3 py-1.5 text-xs text-white hover:bg-[#00ff88]/10"
             >
               <RotateCcw className="h-3.5 w-3.5" /> Restart
@@ -356,6 +397,18 @@ export function PacketSnake() {
       {tab === "settings" && (
         <div className="space-y-4 text-xs">
           <div>
+            <label className="mb-1 block text-white/60">PLAYER NICKNAME</label>
+            <input
+              type="text"
+              value={nickname}
+              maxLength={16}
+              onChange={(e) => setNickname(e.target.value)}
+              placeholder="guest"
+              className="w-full max-w-xs rounded-lg border border-[#00ff88]/30 bg-black/60 px-3 py-1.5 text-white outline-none focus:border-[#00ff88]"
+            />
+          </div>
+
+          <div>
             <label className="mb-1 block text-white/60">GAME MODE</label>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {(Object.keys(MODE_CONFIG) as GameMode[]).map((m) => (
@@ -395,6 +448,21 @@ export function PacketSnake() {
             </div>
           </div>
 
+          <div>
+            <label className="mb-1 block text-white/60">
+              VOLUME ({Math.round(settings.volume * 100)}%)
+            </label>
+            <input
+              type="range"
+              min={0}
+              max={1}
+              step={0.1}
+              value={settings.volume}
+              onChange={(e) => setSettings((p) => ({ ...p, volume: Number(e.target.value) }))}
+              className="w-full max-w-xs accent-[#00ff88]"
+            />
+          </div>
+
           <div className="flex flex-wrap gap-3">
             <label className="flex items-center gap-2">
               <input
@@ -412,9 +480,17 @@ export function PacketSnake() {
               />
               Particles
             </label>
+            <label className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={settings.vibration}
+                onChange={(e) => setSettings((p) => ({ ...p, vibration: e.target.checked }))}
+              />
+              Vibration
+            </label>
           </div>
 
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={resetSettings}
@@ -422,12 +498,32 @@ export function PacketSnake() {
             >
               Reset Settings
             </button>
+            {!confirmResetStats ? (
+              <button
+                type="button"
+                onClick={() => setConfirmResetStats(true)}
+                className="rounded-lg border border-red-500/40 px-3 py-1.5 text-red-300 hover:bg-red-500/10"
+              >
+                Reset Statistics
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  resetStats();
+                  setConfirmResetStats(false);
+                }}
+                className="rounded-lg border border-red-500 bg-red-600/20 px-3 py-1.5 font-bold text-red-200"
+              >
+                Confirm Reset Stats
+              </button>
+            )}
             <button
               type="button"
-              onClick={resetStats}
-              className="rounded-lg border border-red-500/40 px-3 py-1.5 text-red-300 hover:bg-red-500/10"
+              onClick={() => setTab("game")}
+              className="ml-auto rounded-lg bg-[#00ff88] px-3 py-1.5 font-bold text-black"
             >
-              Reset Statistics
+              Back to Game
             </button>
           </div>
         </div>
@@ -435,7 +531,16 @@ export function PacketSnake() {
 
       {tab === "leaderboard" && (
         <div className="text-xs">
-          <p className="mb-2 text-white/60">Local Browser Leaderboard (Top 10)</p>
+          <div className="mb-2 flex items-center justify-between">
+            <p className="text-white/60">Local Browser Leaderboard (Top 10)</p>
+            <button
+              type="button"
+              onClick={() => setTab("game")}
+              className="text-[#00ff88] hover:underline"
+            >
+              Back to Game
+            </button>
+          </div>
           {leaderboard.length === 0 ? (
             <p className="text-white/50">No scores recorded yet. Play a run!</p>
           ) : (
@@ -446,7 +551,7 @@ export function PacketSnake() {
                   className="flex items-center justify-between rounded-lg border border-white/10 bg-black/40 px-3 py-2"
                 >
                   <span>
-                    #{idx + 1} · {entry.mode} ({entry.difficulty})
+                    #{idx + 1} · {entry.nickname} · {entry.mode} ({entry.difficulty})
                   </span>
                   <span className="font-bold text-[#00ff88]">{entry.score}</span>
                 </div>
@@ -457,20 +562,34 @@ export function PacketSnake() {
       )}
 
       {tab === "achievements" && (
-        <div className="grid gap-2 text-xs sm:grid-cols-2">
-          {achievements.map((ach) => (
-            <div
-              key={ach.id}
-              className={`rounded-lg border p-2.5 ${
-                ach.unlocked
-                  ? "border-[#00ff88]/50 bg-[#00ff88]/10"
-                  : "border-white/10 bg-black/40 opacity-60"
-              }`}
+        <div className="space-y-3 text-xs">
+          <div className="flex items-center justify-between">
+            <p className="text-white/60">
+              Achievements ({achievements.filter((a) => a.unlocked).length}/{achievements.length})
+            </p>
+            <button
+              type="button"
+              onClick={() => setTab("game")}
+              className="text-[#00ff88] hover:underline"
             >
-              <div className="font-bold text-white">{ach.name}</div>
-              <div className="text-[11px] text-white/60">{ach.description}</div>
-            </div>
-          ))}
+              Back to Game
+            </button>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {achievements.map((ach) => (
+              <div
+                key={ach.id}
+                className={`rounded-lg border p-2.5 ${
+                  ach.unlocked
+                    ? "border-[#00ff88]/50 bg-[#00ff88]/10"
+                    : "border-white/10 bg-black/40 opacity-60"
+                }`}
+              >
+                <div className="font-bold text-white">{ach.name}</div>
+                <div className="text-[11px] text-white/60">{ach.description}</div>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 
@@ -478,11 +597,16 @@ export function PacketSnake() {
         <div className="space-y-2 text-xs text-white/80">
           <p>
             <strong className="text-[#00ff88]">Controls:</strong> WASD / Arrow Keys (or Swipe /
-            D-Pad on mobile). Space to Pause, M to Mute, F for Fullscreen.
+            D-Pad on mobile). Space to Pause, R to Restart after Game Over, M to Mute, F for
+            Fullscreen.
           </p>
           <p>
             <strong className="text-[#00ff88]">Packets:</strong> ● Regular (+10), ◆ Encrypted
             (+25), ★ Critical (+50, timed), ✕ Corrupted (-15), + Recovery (trims tail).
+          </p>
+          <p>
+            <strong className="text-[#00ff88]">Power-Ups:</strong> 🛡️ Shield, 🐢 Slow Network, ⚡
+            2x Multiplier, 🧲 Packet Magnet, 👻 Ghost Protocol, 💙 Recovery, ⏱️ Time Extension.
           </p>
           <p>
             <strong className="text-[#00ff88]">Stats:</strong> Total Games: {stats.totalGames} ·
