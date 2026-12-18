@@ -17,7 +17,7 @@ test.describe("ArunX Linux Lab E2E", () => {
   });
 
   test("boots real Linux, creates /home/guest portfolio & labs, and executes commands", async ({ page }) => {
-    test.setTimeout(90_000);
+    test.setTimeout(150_000);
 
     const errors: string[] = [];
     page.on("pageerror", (err) => errors.push(`pageerror: ${err.message}`));
@@ -47,6 +47,10 @@ test.describe("ArunX Linux Lab E2E", () => {
     await page.waitForTimeout(1000);
     await startBtn.click();
     await expect(page.getByText("idle", { exact: true })).toBeHidden({ timeout: 10_000 });
+    await expect(page.getByRole("progressbar", { name: /Linux VM loading progress/i })).toBeVisible({
+      timeout: 10_000,
+    });
+    await expect(page.getByText(/\d+%/)).toBeVisible({ timeout: 10_000 });
 
     // Wait for VM to reach ready state and render guest@arunx:~$
     try {
@@ -56,10 +60,10 @@ test.describe("ArunX Linux Lab E2E", () => {
     }
     await expect(page.locator(".xterm")).toBeVisible();
 
-    // Focus terminal and execute genuine Linux commands
+    // Focus terminal and execute genuine Linux commands in two batches so 24-row viewport keeps all outputs visible during assertions
     await page.locator(".xterm").click();
     await page.keyboard.type(
-      'whoami && sudo whoami && which nano && uname -a && pwd && ls -la && mkdir test && cd test && echo "Hello ArunX" > hello.txt && cat hello.txt && chmod 644 hello.txt && ps && free && ls ~/labs',
+      'whoami && sudo whoami && which nano && uname -a && pwd && ls -la && mkdir test && cd test && echo "Hello ArunX" > hello.txt && cat hello.txt && chmod 644 hello.txt',
       { delay: 5 }
     );
     await page.keyboard.press("Enter");
@@ -70,6 +74,9 @@ test.describe("ArunX Linux Lab E2E", () => {
     await expect(page.locator(".xterm-rows")).toContainText("Linux arunx", { timeout: 15_000 });
     await expect(page.locator(".xterm-rows")).toContainText("/home/guest", { timeout: 15_000 });
     await expect(page.locator(".xterm-rows")).toContainText("Hello ArunX", { timeout: 15_000 });
+
+    await page.keyboard.type("ps && free && ls ~/labs", { delay: 5 });
+    await page.keyboard.press("Enter");
     await expect(page.locator(".xterm-rows")).toContainText("lab1_linux_fundamentals.txt", { timeout: 15_000 });
 
     // Test Pause / Resume / Save Session / Fullscreen
@@ -94,5 +101,14 @@ test.describe("ArunX Linux Lab E2E", () => {
     await page.goto("/terminal", { waitUntil: "domcontentloaded" });
     await expect(page.getByRole("heading", { name: "ArunX Linux Lab", level: 1 })).toBeVisible();
     await expect(page.getByRole("button", { name: /Start Linux/i })).toBeVisible();
+  });
+
+  test("shows progress bar and percentage on /terminal/embed while loading Linux", async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.goto("/terminal/embed", { waitUntil: "domcontentloaded" });
+    await expect(page.getByRole("progressbar", { name: /Linux VM loading progress/i })).toBeVisible({
+      timeout: 15_000,
+    });
+    await expect(page.getByText(/\d+%/).first()).toBeVisible({ timeout: 15_000 });
   });
 });

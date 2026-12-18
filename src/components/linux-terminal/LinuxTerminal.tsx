@@ -32,10 +32,19 @@ function InstantFallbackShell({
     }
   }, [lines]);
 
-  const pct =
+  const downloadPct =
     progress.total > 0
       ? Math.min(100, Math.round((progress.loaded / progress.total) * 100))
       : 0;
+  const displayPct =
+    status === "downloading"
+      ? Math.min(85, Math.round(downloadPct * 0.85))
+      : status === "booting"
+      ? 92
+      : 0;
+  const loadedMb = (progress.loaded / (1024 * 1024)).toFixed(1);
+  const totalMb =
+    progress.total > 0 ? (progress.total / (1024 * 1024)).toFixed(1) : "12.0";
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -55,24 +64,43 @@ function InstantFallbackShell({
 
   return (
     <div className="flex h-[460px] flex-col bg-[#050807] font-mono text-xs text-white md:h-[540px]">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#00ff88]/20 bg-[#0a100d] px-4 py-2 text-[11px]">
-        <span className="text-[#00ff88]">
-          {error
-            ? `Real Linux error: ${error}`
-            : status === "downloading"
-            ? `Downloading real Linux OS in background... ${pct > 0 ? `${pct}%` : ""}`
-            : "Booting real Linux kernel (guest@arunx)..."}
-        </span>
-        {error ? (
-          <button
-            type="button"
-            onClick={onRetry}
-            className="rounded border border-[#00ff88]/40 px-2 py-0.5 text-[#00ff88] hover:bg-[#00ff88]/10"
+      <div className="border-b border-[#00ff88]/20 bg-[#0a100d] px-4 py-2 text-[11px]">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-[#00ff88] font-medium">
+            {error
+              ? `Real Linux error: ${error}`
+              : status === "downloading"
+              ? `Downloading real Linux OS (${loadedMb} / ${totalMb} MB) — ${displayPct}%`
+              : `Booting real Linux kernel (guest@arunx)... ${displayPct}%`}
+          </span>
+          {error ? (
+            <button
+              type="button"
+              onClick={onRetry}
+              className="rounded border border-[#00ff88]/40 px-2 py-0.5 text-[#00ff88] hover:bg-[#00ff88]/10"
+            >
+              Retry Linux Boot
+            </button>
+          ) : (
+            <span className="text-white/60">
+              Instant shell active while VM boots
+            </span>
+          )}
+        </div>
+        {!error && (
+          <div
+            role="progressbar"
+            aria-label="Linux VM loading progress"
+            aria-valuenow={displayPct}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10"
           >
-            Retry Linux Boot
-          </button>
-        ) : (
-          <span className="text-white/50">Instant shell active while VM boots</span>
+            <div
+              className="h-full rounded-full bg-[#00ff88] shadow-[0_0_8px_rgba(0,255,136,0.55)] transition-[width] duration-300"
+              style={{ width: `${Math.max(4, displayPct)}%` }}
+            />
+          </div>
         )}
       </div>
 
@@ -212,9 +240,7 @@ export function LinuxTerminal({
   };
 
   const isVmRunning = status === "booting" || status === "ready" || status === "paused";
-  const isRealVisible = fallbackUntilReady
-    ? status === "ready" || status === "paused"
-    : isVmRunning;
+  const isRealVisible = status === "ready" || status === "paused";
 
   return (
     <TerminalErrorBoundary>

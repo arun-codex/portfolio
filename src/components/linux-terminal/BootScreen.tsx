@@ -20,10 +20,19 @@ export function BootScreen({
   onStart,
   onCancel,
 }: BootScreenProps) {
-  const pct =
+  const downloadPct =
     progress.total > 0
       ? Math.min(100, Math.round((progress.loaded / progress.total) * 100))
       : 0;
+  const displayPct =
+    status === "downloading"
+      ? Math.min(85, Math.round(downloadPct * 0.85))
+      : status === "booting"
+      ? 92
+      : 0;
+  const loadedMb = (progress.loaded / (1024 * 1024)).toFixed(1);
+  const totalMb =
+    progress.total > 0 ? (progress.total / (1024 * 1024)).toFixed(1) : "12.0";
 
   return (
     <div className="flex min-h-[420px] flex-col items-center justify-center p-6 text-center">
@@ -49,14 +58,25 @@ export function BootScreen({
         <div className="mt-6 w-full max-w-xs">
           <div className="mb-1.5 flex justify-between text-xs text-[var(--text-muted)]">
             <span>
-              {status === "downloading" ? "Downloading Linux assets..." : "Booting kernel..."}
+              {status === "downloading"
+                ? `Downloading Linux assets (${loadedMb} / ${totalMb} MB)...`
+                : "Booting kernel..."}
             </span>
-            <span>{pct > 0 ? `${pct}%` : ""}</span>
+            <span className="tabular-nums font-medium text-[var(--accent-primary)]">
+              {displayPct}%
+            </span>
           </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+          <div
+            role="progressbar"
+            aria-label="Linux VM loading progress"
+            aria-valuenow={displayPct}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            className="h-2 w-full overflow-hidden rounded-full bg-white/10"
+          >
             <div
-              className="h-full bg-[var(--accent-primary)] transition-all duration-200"
-              style={{ width: `${status === "booting" ? 100 : Math.max(8, pct)}%` }}
+              className="h-full bg-[var(--accent-primary)] transition-[width] duration-200"
+              style={{ width: `${Math.max(4, displayPct)}%` }}
             />
           </div>
           <button
