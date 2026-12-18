@@ -258,7 +258,20 @@
             document.body.style.overflow = open ? 'hidden' : '';
         }
         toggle.addEventListener('click', () => setMenu(!links.classList.contains('open')));
-        $$('.nav-link').forEach(a => a.addEventListener('click', () => setMenu(false)));
+        $$('.nav-link').forEach(a => a.addEventListener('click', (e) => {
+            setMenu(false);
+            const href = a.getAttribute('href');
+            if (!href || !href.startsWith('#')) return;
+            const target = $(href);
+            if (!target) return;
+            e.preventDefault();
+            const anchor = href === '#home' ? target : ($('.section-head', target) || target);
+            const headerH = header ? header.offsetHeight : 68;
+            const top = href === '#home'
+                ? 0
+                : Math.max(0, anchor.getBoundingClientRect().top + window.scrollY - headerH - 16);
+            window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
+        }));
         addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); toggle.focus(); } });
         addEventListener('resize', () => { if (innerWidth > 900) setMenu(false); });
 

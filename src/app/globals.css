@@ -75,6 +75,8 @@ html[data-arun-terminal="true"][data-arun-terminal-mode="light"] {
   --bg-surface: #ffffff;
   --bg-surface-hover: #e9f0ec;
   --bg-glass: rgba(255, 255, 255, 0.92);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
   --accent-primary: #058a4b;
   --accent-primary-hover: #046e3c;
   --accent-primary-glow: rgba(5, 138, 75, 0.18);

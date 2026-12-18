@@ -64,6 +64,14 @@ function ThemeMenuControl({
   }, []);
 
   useEffect(() => {
+    try {
+      terminalIframeRef.current?.contentDocument?.documentElement.classList.toggle(
+        "arun-terminal-light",
+        terminalMode === "light"
+      );
+    } catch {
+      // Ignore
+    }
     if (showMithleshSite) {
       document.documentElement.dataset.arunTerminal = "true";
       document.documentElement.dataset.arunTerminalMode = terminalMode;
@@ -81,6 +89,14 @@ function ThemeMenuControl({
     setTerminalMode((prev) => {
       const next = prev === "dark" ? "light" : "dark";
       window.localStorage.setItem("arun-terminal-mode", next);
+      try {
+        terminalIframeRef.current?.contentDocument?.documentElement.classList.toggle(
+          "arun-terminal-light",
+          next === "light"
+        );
+      } catch {
+        // Ignore cross-origin frame access if unavailable
+      }
       terminalIframeRef.current?.contentWindow?.postMessage(
         { type: "arun-terminal-mode", mode: next },
         "*"

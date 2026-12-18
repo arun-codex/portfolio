@@ -307,9 +307,9 @@ body.has-cursor.cursor-hover .cursor-ring {
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- sections ---------- */
-.section { padding: 3.5rem 0 4.5rem; position: relative; scroll-margin-top: var(--header-h); }
+.section { padding: 2rem 0 3.5rem; position: relative; scroll-margin-top: var(--header-h); }
 .section-alt { background: linear-gradient(180deg, transparent, rgba(0, 255, 136, .025) 20%, rgba(0, 255, 136, .025) 80%, transparent); }
-.section-head { text-align: center; margin-bottom: 2.2rem; }
+.section-head { text-align: center; margin-bottom: 2rem; }
 .section-head .tag { font-family: var(--mono); font-size: .82rem; color: var(--r); letter-spacing: .05em; }
 .section-head h2 { font-family: var(--sans); font-weight: 700; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; margin: .5rem 0 .8rem; color: #fff; }
 .section-head h2 em { font-style: normal; color: var(--g); text-shadow: 0 0 24px var(--g-glow); }
