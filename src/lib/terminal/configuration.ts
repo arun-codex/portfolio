@@ -1,6 +1,6 @@
 import type { ITheme } from "@xterm/xterm";
 
-export const LINUX_ASSET_VERSION = "1.0.0";
+export const LINUX_ASSET_VERSION = "1.1.0";
 
 export const V86_ASSET_PATHS = {
   runtime: `/linux/libv86.js?v=${LINUX_ASSET_VERSION}`,

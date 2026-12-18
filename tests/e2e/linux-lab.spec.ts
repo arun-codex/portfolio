@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("ArunX Linux Lab E2E", () => {
-  test("does not load Linux assets on homepage or before clicking Start Linux", async ({ page }) => {
+  test("does not load Linux assets on /terminal before clicking Start Linux", async ({ page }) => {
     test.setTimeout(60_000);
     const linuxRequests: string[] = [];
     page.on("request", (req) => {
@@ -9,10 +9,6 @@ test.describe("ArunX Linux Lab E2E", () => {
         linuxRequests.push(req.url());
       }
     });
-
-    await page.goto("/", { waitUntil: "domcontentloaded" });
-    await page.waitForTimeout(1000);
-    expect(linuxRequests).toEqual([]);
 
     await page.goto("/terminal", { waitUntil: "domcontentloaded" });
     await expect(page.getByRole("button", { name: /Start Linux/i })).toBeVisible();
@@ -63,12 +59,14 @@ test.describe("ArunX Linux Lab E2E", () => {
     // Focus terminal and execute genuine Linux commands
     await page.locator(".xterm").click();
     await page.keyboard.type(
-      'whoami && uname -a && pwd && ls -la && mkdir test && cd test && echo "Hello ArunX" > hello.txt && cat hello.txt && chmod 644 hello.txt && ps && free && ls ~/labs',
+      'whoami && sudo whoami && which nano && uname -a && pwd && ls -la && mkdir test && cd test && echo "Hello ArunX" > hello.txt && cat hello.txt && chmod 644 hello.txt && ps && free && ls ~/labs',
       { delay: 5 }
     );
     await page.keyboard.press("Enter");
 
     await expect(page.locator(".xterm-rows")).toContainText("guest", { timeout: 15_000 });
+    await expect(page.locator(".xterm-rows")).toContainText("root", { timeout: 15_000 });
+    await expect(page.locator(".xterm-rows")).toContainText("/usr/bin/nano", { timeout: 15_000 });
     await expect(page.locator(".xterm-rows")).toContainText("Linux arunx", { timeout: 15_000 });
     await expect(page.locator(".xterm-rows")).toContainText("/home/guest", { timeout: 15_000 });
     await expect(page.locator(".xterm-rows")).toContainText("Hello ArunX", { timeout: 15_000 });

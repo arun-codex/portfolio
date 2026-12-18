@@ -5,7 +5,7 @@ Browser-based, isolated Linux virtual machine integrated into `/terminal` (`http
 ## Architecture
 
 - **Emulator:** `v86` (`0.5.494+g3d290f2`) WebAssembly x86 emulator loaded dynamically only when the user clicks **Start Linux**.
-- **Linux Kernel & Userland:** Buildroot Linux `5.6.15` (`i686`, `linux-image.img`, 4.93 MB) with BusyBox (`sh`, `ash`, `vi`, `ps`, `free`, `chmod`, `grep`, `find`, `adduser`, `su`).
+- **Linux Kernel & Userland:** Buildroot Linux `6.8.12` (`i686`, `linux-image.img`, 9.6 MB) with BusyBox (`sh`, `ash`, `vi`, `ps`, `top`, `free`, `chmod`, `grep`, `find`, `adduser`, `su`), `joe`/`nano`, `sudo`, `tree`, `lua`, `xxd`, and `sha256sum`.
 - **Terminal UI:** `xterm.js` (`@xterm/xterm` + `@xterm/addon-fit`) synced with all portfolio themes.
 - **Session Persistence:** Optional IndexedDB state snapshots (`src/lib/terminal/storage.ts`).
 - **Portfolio Filesystem:** Generated from `src/data/personal.ts` and `src/data/projects.ts` via `src/lib/terminal/portfolio-files.ts` into `/home/guest/` (owned by non-root `guest:guest` on hostname `arunx`).
@@ -22,9 +22,9 @@ Browser-based, isolated Linux virtual machine integrated into `/terminal` (`http
    Invoke-WebRequest -Uri "https://raw.githubusercontent.com/copy/v86/master/bios/seabios.bin" -OutFile "public/linux/seabios.bin"
    Invoke-WebRequest -Uri "https://raw.githubusercontent.com/copy/v86/master/bios/vgabios.bin" -OutFile "public/linux/vgabios.bin"
    ```
-3. Fetch the Buildroot bzImage (`4.93 MB`):
+3. Fetch the Buildroot 6.8 bzImage (`9.6 MB`):
    ```powershell
-   Invoke-WebRequest -Uri "https://i.copy.sh/buildroot-bzimage.bin" -OutFile "public/linux/linux-image.img"
+   Invoke-WebRequest -Uri "https://i.copy.sh/buildroot-bzimage68.bin" -OutFile "public/linux/linux-image.img"
    ```
 4. Verify SHA-256 checksums against `public/linux/checksums.json`:
    ```powershell

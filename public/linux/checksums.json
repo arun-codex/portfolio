@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "v86Version": "0.5.494+g3d290f2",
   "files": {
     "libv86.js": {
@@ -19,8 +19,8 @@
       "sha256": "a4bc0d80cc3ca028c73dafa8fee396b8d054ce87ebd8abfbd31b06b437607880"
     },
     "linux-image.img": {
-      "size": 5166352,
-      "sha256": "7befbaea31e249d9a518c4b95fa42b2a193d0e3de46250d617cbdeb866ee28b0"
+      "size": 10068480,
+      "sha256": "507a759c70ab7a490a233be454d0b5b88bc667956a410b531cb4edc091e2eb1c"
     }
   }
 }

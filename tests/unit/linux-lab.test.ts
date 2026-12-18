@@ -33,6 +33,8 @@ describe("ArunX Linux Lab configuration, assets & security", () => {
     expect(script).toContain("hostname arunx");
     expect(script).toContain("adduser -D -h /home/guest -s /bin/sh guest");
     expect(script).toContain("chown -R guest:guest /home/guest");
+    expect(script).toContain("/usr/bin/sudo");
+    expect(script).toContain("/usr/bin/nano");
     expect(script).toContain("exec su guest");
   });
 

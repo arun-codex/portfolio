@@ -164,12 +164,11 @@ export function getPortfolioVirtualFiles(): VirtualFile[] {
     {
       path: "/home/guest/labs/lab7_programming.txt",
       content: [
-        "LAB 7: SHELL PROGRAMMING",
-        "Available interpreters and editors in this minimal Buildroot image:",
-        "  which sh",
-        "  which ash",
-        "  which vi",
+        "LAB 7: SHELL & SCRIPTING",
+        "Available interpreters and editors in this Buildroot Linux 6.8 image:",
+        "  which sh ash lua nano vi tree sudo",
         "Try running: sh ~/programming/hello.sh",
+        "Try editing with: nano ~/notes.txt  or  vi ~/notes.txt",
       ].join("\n"),
     },
     {
@@ -215,22 +214,33 @@ export function getPortfolioVirtualFiles(): VirtualFile[] {
 
 /**
  * Generates a POSIX sh script that configures hostname 'arunx', non-root 'guest'
- * user, populates /home/guest, and drops into an interactive guest shell.
+ * user, sudo/nano utilities, populates /home/guest, and drops into an interactive guest shell.
  */
 export function buildPortfolioInitScript(): string {
   const files = getPortfolioVirtualFiles();
+  const sudoScript = [
+    "#!/bin/sh",
+    'if [ $# -eq 0 ]; then echo "usage: sudo command..."; exit 1; fi',
+    'if [ "$1" = "-i" ] || [ "$1" = "-s" ]; then exec su -s /bin/sh root; fi',
+    'exec su -c "$*"',
+  ].join("\n") + "\n";
+
+  const toB64 = (s: string) =>
+    typeof Buffer !== "undefined"
+      ? Buffer.from(s, "utf-8").toString("base64")
+      : btoa(unescape(encodeURIComponent(s)));
+
   const lines: string[] = [
     "hostname arunx",
-    "adduser -D -h /home/guest -s /bin/sh guest 2>/dev/null || true",
+    "passwd -d root 2>/dev/null || true",
     "mkdir -p /home/guest/projects /home/guest/certifications /home/guest/resume /home/guest/cybersecurity /home/guest/programming /home/guest/labs",
+    "adduser -D -h /home/guest -s /bin/sh guest 2>/dev/null || true",
+    `echo '${toB64(sudoScript)}' | base64 -d > /usr/bin/sudo && chmod +x /usr/bin/sudo`,
+    "ln -sf /usr/bin/joe /usr/bin/nano",
   ];
 
   for (const file of files) {
-    const b64 =
-      typeof Buffer !== "undefined"
-        ? Buffer.from(file.content, "utf-8").toString("base64")
-        : btoa(unescape(encodeURIComponent(file.content)));
-    lines.push(`echo '${b64}' | base64 -d > '${file.path}'`);
+    lines.push(`echo '${toB64(file.content)}' | base64 -d > '${file.path}'`);
     if (file.executable) {
       lines.push(`chmod +x '${file.path}'`);
     }
@@ -239,7 +249,7 @@ export function buildPortfolioInitScript(): string {
   lines.push("chown -R guest:guest /home/guest");
   lines.push("echo __ARUNX_READY__");
   lines.push(
-    'exec su guest -c \'cd /home/guest && HOME=/home/guest PS1="\\u@\\h:\\w\\$ " exec /bin/sh -i\''
+    'exec su guest -c \'cd /home/guest && ENV=/dev/null HOME=/home/guest TERM=xterm-256color PS1="\\u@\\h:\\w\\$ " exec /bin/sh -i\''
   );
   return lines.join("\n") + "\n";
 }
