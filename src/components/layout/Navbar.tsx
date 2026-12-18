@@ -352,8 +352,20 @@ function ThemeMenuControl({
         {showMithleshSite && (
           <div className="fixed bottom-5 left-5 z-[210] font-mono">
             {terminalThemeOpen && (
-              <div className="mb-2 w-[210px] rounded-[var(--radius-md)] border border-[#00ff88]/30 bg-[#050807]/95 p-2 shadow-2xl backdrop-blur-md">
-                <div className="px-2 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#00ff88]/70">
+              <div
+                className={cn(
+                  "mb-2 w-[210px] rounded-[var(--radius-md)] border p-2 shadow-2xl backdrop-blur-md",
+                  terminalMode === "light"
+                    ? "border-[#058a4b]/35 bg-white/95 text-[#0f172a]"
+                    : "border-[#00ff88]/30 bg-[#050807]/95 text-white"
+                )}
+              >
+                <div
+                  className={cn(
+                    "px-2 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em]",
+                    terminalMode === "light" ? "text-[#058a4b]" : "text-[#00ff88]/70"
+                  )}
+                >
                   Switch Theme
                 </div>
                 <div className="flex flex-col gap-1">
@@ -366,13 +378,23 @@ function ThemeMenuControl({
                         setTerminalThemeOpen(false);
                         setShowMithleshSite(false);
                       }}
-                      className="flex items-center justify-between rounded-[var(--radius-sm)] px-3 py-2 text-xs text-white/85 transition hover:bg-[#00ff88]/15 hover:text-[#00ff88]"
+                      className={cn(
+                        "flex items-center justify-between rounded-[var(--radius-sm)] px-3 py-2 text-xs transition",
+                        terminalMode === "light"
+                          ? "text-[#1e293b] hover:bg-[#058a4b]/10 hover:text-[#058a4b]"
+                          : "text-white/85 hover:bg-[#00ff88]/15 hover:text-[#00ff88]"
+                      )}
                     >
                       <span className="flex items-center gap-1.5 font-medium">
                         <span aria-hidden="true">{option.icon}</span>
                         {option.label}
                       </span>
-                      <span className="text-[10px] uppercase tracking-wider text-white/40">
+                      <span
+                        className={cn(
+                          "text-[10px] uppercase tracking-wider",
+                          terminalMode === "light" ? "text-slate-400" : "text-white/40"
+                        )}
+                      >
                         Select
                       </span>
                     </button>
@@ -381,29 +403,49 @@ function ThemeMenuControl({
                     type="button"
                     onClick={() => setTerminalThemeOpen(false)}
                     aria-pressed="true"
-                    className="flex items-center justify-between rounded-[var(--radius-sm)] border border-[#00ff88]/50 bg-[#00ff88]/15 px-3 py-2 text-xs text-[#00ff88]"
+                    className={cn(
+                      "flex items-center justify-between rounded-[var(--radius-sm)] border px-3 py-2 text-xs",
+                      terminalMode === "light"
+                        ? "border-[#058a4b]/50 bg-[#058a4b]/15 text-[#058a4b]"
+                        : "border-[#00ff88]/50 bg-[#00ff88]/15 text-[#00ff88]"
+                    )}
                   >
                     <span className="flex items-center gap-1.5 font-medium">
                       <span aria-hidden="true">⌨️</span>
                       Arun Terminal
                     </span>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#00ff88]">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider">
                       Active
                     </span>
                   </button>
                 </div>
-                <div className="mt-2 border-t border-[#00ff88]/20 pt-2">
+                <div
+                  className={cn(
+                    "mt-2 border-t pt-2",
+                    terminalMode === "light" ? "border-[#058a4b]/20" : "border-[#00ff88]/20"
+                  )}
+                >
                   <button
                     type="button"
                     onClick={toggleTerminalMode}
                     aria-pressed={terminalMode === "light"}
-                    className="mb-1.5 flex w-full items-center justify-between rounded-[var(--radius-sm)] border border-[#00ff88]/30 bg-transparent px-3 py-2 text-xs text-white/90 transition hover:bg-[#00ff88]/15"
+                    className={cn(
+                      "mb-1.5 flex w-full items-center justify-between rounded-[var(--radius-sm)] border px-3 py-2 text-xs transition",
+                      terminalMode === "light"
+                        ? "border-[#058a4b]/35 text-[#0f172a] hover:bg-[#058a4b]/10"
+                        : "border-[#00ff88]/30 bg-transparent text-white/90 hover:bg-[#00ff88]/15"
+                    )}
                   >
                     <span className="flex items-center gap-1.5 font-medium">
                       <span aria-hidden="true">{terminalMode === "light" ? "☀️" : "🌑"}</span>
                       Terminal Mode
                     </span>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#00ff88]">
+                    <span
+                      className={cn(
+                        "text-[10px] font-semibold uppercase tracking-wider",
+                        terminalMode === "light" ? "text-[#058a4b]" : "text-[#00ff88]"
+                      )}
+                    >
                       {terminalMode === "light" ? "Light" : "Dark"}
                     </span>
                   </button>
@@ -414,7 +456,11 @@ function ThemeMenuControl({
                     className={cn(
                       "flex w-full items-center justify-between rounded-[var(--radius-sm)] border px-3 py-2 text-xs transition",
                       winterMode
-                        ? "border-[#00ff88] bg-[#00ff88] font-semibold text-[#050807]"
+                        ? terminalMode === "light"
+                          ? "border-[#058a4b] bg-[#058a4b] font-semibold text-white"
+                          : "border-[#00ff88] bg-[#00ff88] font-semibold text-[#050807]"
+                        : terminalMode === "light"
+                        ? "border-slate-300 text-slate-700 hover:bg-slate-100"
                         : "border-white/15 bg-transparent text-white/80 hover:bg-[#00ff88]/10"
                     )}
                   >
@@ -434,7 +480,12 @@ function ThemeMenuControl({
               type="button"
               onClick={() => setTerminalThemeOpen((prev) => !prev)}
               aria-expanded={terminalThemeOpen}
-              className="flex items-center gap-2 rounded-full border border-[#00ff88]/40 bg-[#050807]/90 px-3.5 py-2 text-xs font-medium text-[#00ff88] shadow-lg backdrop-blur-md transition hover:bg-[#00ff88]/15"
+              className={cn(
+                "flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium shadow-lg backdrop-blur-md transition",
+                terminalMode === "light"
+                  ? "border-[#058a4b]/40 bg-white/95 text-[#058a4b] hover:bg-[#058a4b]/10"
+                  : "border-[#00ff88]/40 bg-[#050807]/90 text-[#00ff88] hover:bg-[#00ff88]/15"
+              )}
             >
               <span>Theme: Arun Terminal</span>
               <ChevronDown

@@ -27,7 +27,7 @@
 *::before,
 *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 20px); }
 
 body {
     background: var(--bg);
@@ -307,9 +307,9 @@ body.has-cursor.cursor-hover .cursor-ring {
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- sections ---------- */
-.section { padding: clamp(5rem, 10vw, 8rem) 0; position: relative; }
+.section { padding: clamp(5rem, 8vw, 7rem) 0; position: relative; scroll-margin-top: calc(var(--header-h) + 16px); }
 .section-alt { background: linear-gradient(180deg, transparent, rgba(0, 255, 136, .025) 20%, rgba(0, 255, 136, .025) 80%, transparent); }
-.section-head { text-align: center; margin-bottom: 3.5rem; }
+.section-head { text-align: center; margin-bottom: 2.8rem; }
 .section-head .tag { font-family: var(--mono); font-size: .82rem; color: var(--r); letter-spacing: .05em; }
 .section-head h2 { font-family: var(--sans); font-weight: 700; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; margin: .5rem 0 .8rem; color: #fff; }
 .section-head h2 em { font-style: normal; color: var(--g); text-shadow: 0 0 24px var(--g-glow); }
@@ -367,7 +367,7 @@ body.has-cursor.cursor-hover .cursor-ring {
 .skill-card-info pre { font-size: .8rem; color: var(--muted); line-height: 1.8; white-space: pre-wrap; }
 
 /* ---------- projects ---------- */
-.projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+.projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; align-items: stretch; }
 .project-card {
     position: relative; background: var(--panel); border: 1px solid var(--line); padding: 1.3rem; display: flex; flex-direction: column; gap: 1rem;
     transition: border-color .3s, box-shadow .3s, transform .2s; transform-style: preserve-3d;
@@ -410,7 +410,7 @@ body.has-cursor.cursor-hover .cursor-ring {
 .tl-card > p:not(.tl-org) { color: var(--muted); font-size: .93rem; margin-bottom: .9rem; }
 
 /* ---------- certs ---------- */
-.certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
+.certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.3rem; max-width: 820px; margin-inline: auto; }
 .cert-card { background: var(--panel); border: 1px solid var(--line); padding: 1.5rem; display: flex; flex-direction: column; gap: .7rem; transition: border-color .3s, transform .3s var(--ease); }
 .cert-card:hover { transform: translateY(-4px); border-color: var(--line-strong); }
 .cert-card.pending { border-style: dashed; background: repeating-linear-gradient(-45deg, rgba(255, 59, 92, .02) 0 10px, transparent 10px 20px), var(--panel); }
@@ -614,9 +614,49 @@ html.arun-terminal-light .scanlines {
     opacity: 0.04;
 }
 
-html.arun-terminal-light .term-window {
+html.arun-terminal-light .term-window,
+html.arun-terminal-light .term-window .term-body,
+html.arun-terminal-light .term-window .about-body,
+html.arun-terminal-light .project-exec {
     background: #0a120e;
     color: #d6e4dd;
+}
+
+html.arun-terminal-light .term-window b,
+html.arun-terminal-light .term-window .about-body b {
+    color: #ffffff;
+}
+
+html.arun-terminal-light .term-window .g,
+html.arun-terminal-light .term-window .about-body .g {
+    color: #00ff88;
+}
+
+html.arun-terminal-light .status-panel {
+    background: rgba(255, 255, 255, 0.96);
+    border-color: var(--line-strong);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+
+html.arun-terminal-light .status-panel li b {
+    color: #0f172a;
+}
+
+html.arun-terminal-light .field input,
+html.arun-terminal-light .field textarea {
+    background: #f8fafc;
+    color: #0f172a;
+    border-color: var(--line-strong);
+}
+
+html.arun-terminal-light .field input::placeholder,
+html.arun-terminal-light .field textarea::placeholder {
+    color: #64748b;
+}
+
+html.arun-terminal-light .project-card:hover,
+html.arun-terminal-light .cert-card:hover {
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
 }
 
 @media (max-width: 960px) {
