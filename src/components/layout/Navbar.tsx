@@ -317,8 +317,15 @@ function ThemeMenuControl({
           </motion.div>
         )}
       </AnimatePresence>
-      {showMithleshSite && (
-        <div className="fixed inset-0 z-[200] bg-black">
+      <div
+        aria-hidden={!showMithleshSite}
+        className={
+          showMithleshSite
+            ? "fixed inset-0 z-[200] bg-black"
+            : "pointer-events-none invisible fixed inset-0 -z-10 opacity-0"
+        }
+      >
+        {showMithleshSite && (
           <div className="fixed bottom-5 left-5 z-[210] font-mono">
             {terminalThemeOpen && (
               <div className="mb-2 w-[210px] rounded-[var(--radius-md)] border border-[#00ff88]/30 bg-[#050807]/95 p-2 shadow-2xl backdrop-blur-md">
@@ -346,6 +353,41 @@ function ThemeMenuControl({
                       </span>
                     </button>
                   ))}
+                  <button
+                    type="button"
+                    onClick={() => setTerminalThemeOpen(false)}
+                    aria-pressed="true"
+                    className="flex items-center justify-between rounded-[var(--radius-sm)] border border-[#00ff88]/50 bg-[#00ff88]/15 px-3 py-2 text-xs text-[#00ff88]"
+                  >
+                    <span className="flex items-center gap-1.5 font-medium">
+                      <span aria-hidden="true">⌨️</span>
+                      Arun Terminal
+                    </span>
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#00ff88]">
+                      Active
+                    </span>
+                  </button>
+                </div>
+                <div className="mt-2 border-t border-[#00ff88]/20 pt-2">
+                  <button
+                    type="button"
+                    onClick={toggleWinterMode}
+                    aria-pressed={winterMode}
+                    className={cn(
+                      "flex w-full items-center justify-between rounded-[var(--radius-sm)] border px-3 py-2 text-xs transition",
+                      winterMode
+                        ? "border-[#00ff88] bg-[#00ff88] font-semibold text-[#050807]"
+                        : "border-white/15 bg-transparent text-white/80 hover:bg-[#00ff88]/10"
+                    )}
+                  >
+                    <span className="flex items-center gap-1.5 font-medium">
+                      <Snowflake className="h-3.5 w-3.5" aria-hidden="true" />
+                      Winter Mode
+                    </span>
+                    <span className="text-[10px] uppercase tracking-wider">
+                      {winterMode ? "On" : "Off"}
+                    </span>
+                  </button>
                 </div>
               </div>
             )}
@@ -363,13 +405,14 @@ function ThemeMenuControl({
               />
             </button>
           </div>
-          <iframe
-            src="/mithlesh-portfolio/index.html"
-            title="Arun Kumar Portfolio"
-            className="h-full w-full border-0"
-          />
-        </div>
-      )}
+        )}
+        <iframe
+          src="/mithlesh-portfolio/index.html"
+          title="Arun Kumar Portfolio"
+          tabIndex={showMithleshSite ? 0 : -1}
+          className="h-full w-full border-0"
+        />
+      </div>
     </div>
   );
 }

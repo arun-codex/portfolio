@@ -54,7 +54,17 @@ export function TerminalWindow({
       term.loadAddon(fitAddon);
       term.open(containerRef.current);
       fitAddon.fit();
-      term.focus();
+      let canAutoFocus = true;
+      try {
+        canAutoFocus =
+          !window.frameElement ||
+          window.getComputedStyle(window.frameElement).visibility !== "hidden";
+      } catch {
+        canAutoFocus = false;
+      }
+      if (canAutoFocus) {
+        term.focus();
+      }
 
       term.onData((data) => {
         onInput(data);
