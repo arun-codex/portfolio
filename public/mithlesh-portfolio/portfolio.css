@@ -563,3 +563,64 @@ body.has-cursor.cursor-hover .cursor-ring {
     .skill-list li { opacity: 1; transform: none; }
     #netCanvas { display: none; }
 }
+
+/* =========================================================
+   ARUN TERMINAL — LIGHT MODE
+   ========================================================= */
+html.arun-terminal-light {
+    --bg: #f3f7f4;
+    --bg-2: #e9f0ec;
+    --panel: #ffffff;
+    --panel-2: #f8fbf9;
+    --line: rgba(5, 122, 68, 0.16);
+    --line-strong: rgba(5, 122, 68, 0.42);
+    --g: #058a4b;
+    --g-2: #046e3c;
+    --g-glow: rgba(5, 138, 75, 0.2);
+    --r: #dc2626;
+    --r-glow: rgba(220, 38, 38, 0.2);
+    --text: #1e293b;
+    --muted: #475569;
+}
+
+html.arun-terminal-light .header.scrolled,
+html.arun-terminal-light .header.menu-open {
+    background: rgba(243, 247, 244, 0.9);
+}
+
+html.arun-terminal-light .hero-name,
+html.arun-terminal-light .section-head h2,
+html.arun-terminal-light .profile-top h3,
+html.arun-terminal-light .about-body b,
+html.arun-terminal-light .skill-head h3,
+html.arun-terminal-light .project-head h3,
+html.arun-terminal-light .tl-card h3,
+html.arun-terminal-light .cert-card h3,
+html.arun-terminal-light .footer-name {
+    color: #0f172a;
+    text-shadow: none;
+}
+
+html.arun-terminal-light .footer-nav a:hover,
+html.arun-terminal-light .skill-list li:hover {
+    color: #0f172a;
+}
+
+html.arun-terminal-light .btn-primary {
+    color: #ffffff;
+}
+
+html.arun-terminal-light .scanlines {
+    opacity: 0.04;
+}
+
+html.arun-terminal-light .term-window {
+    background: #0a120e;
+    color: #d6e4dd;
+}
+
+@media (max-width: 960px) {
+    html.arun-terminal-light .nav-links {
+        background: rgba(243, 247, 244, 0.97);
+    }
+}

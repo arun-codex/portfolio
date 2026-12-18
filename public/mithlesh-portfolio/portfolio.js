@@ -15,11 +15,26 @@
         set(k, v) { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } }
     };
 
+    const applyTerminalMode = (mode) => {
+        document.documentElement.classList.toggle('arun-terminal-light', mode === 'light');
+    };
+    applyTerminalMode(store.get('arun-terminal-mode') || 'dark');
+    window.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'arun-terminal-mode') {
+            applyTerminalMode(e.data.mode);
+        }
+    });
+    window.addEventListener('storage', (e) => {
+        if (e.key === 'arun-terminal-mode') {
+            applyTerminalMode(e.newValue || 'dark');
+        }
+    });
+
     /* ---------------- BOOT LOADER ---------------- */
     const BOOT = [
         ['[ boot ] initializing secure kernel', 'ok'],
         ['[ net  ] establishing encrypted tunnel', 'ok'],
-        ['[ auth ] verifying operator: m.rana', 'ok'],
+        ['[ auth ] verifying operator: arun.x', 'ok'],
         ['[ mod  ] loading arsenal modules (5)', 'ok'],
         ['[ ui   ] rendering command center', 'ok']
     ];

@@ -70,6 +70,22 @@ html[data-arun-terminal="true"] .ask-arun-fab {
   color: #050807;
 }
 
+html[data-arun-terminal="true"][data-arun-terminal-mode="light"] {
+  --bg-primary: #f3f7f4;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #e9f0ec;
+  --bg-glass: rgba(255, 255, 255, 0.92);
+  --accent-primary: #058a4b;
+  --accent-primary-hover: #046e3c;
+  --accent-primary-glow: rgba(5, 138, 75, 0.18);
+  --accent-secondary: #058a4b;
+  --border-accent: rgba(5, 138, 75, 0.45);
+}
+
+html[data-arun-terminal="true"][data-arun-terminal-mode="light"] .ask-arun-fab {
+  color: #ffffff;
+}
+
 /* ========================================
    HAND-DRAWN SKETCHBOOK THEME
    An organic, tactile design: paper background, handwritten fonts

@@ -53,17 +53,41 @@ function ThemeMenuControl({
   const [winterMode, setWinterMode] = useState(true);
   const [showMithleshSite, setShowMithleshSite] = useState(false);
   const [terminalThemeOpen, setTerminalThemeOpen] = useState(false);
+  const [terminalMode, setTerminalMode] = useState<"dark" | "light">("dark");
+  const terminalIframeRef = useRef<HTMLIFrameElement | null>(null);
+
+  useEffect(() => {
+    const savedMode = window.localStorage.getItem("arun-terminal-mode");
+    if (savedMode === "light" || savedMode === "dark") {
+      setTerminalMode(savedMode);
+    }
+  }, []);
 
   useEffect(() => {
     if (showMithleshSite) {
       document.documentElement.dataset.arunTerminal = "true";
+      document.documentElement.dataset.arunTerminalMode = terminalMode;
     } else {
       delete document.documentElement.dataset.arunTerminal;
+      delete document.documentElement.dataset.arunTerminalMode;
     }
     return () => {
       delete document.documentElement.dataset.arunTerminal;
+      delete document.documentElement.dataset.arunTerminalMode;
     };
-  }, [showMithleshSite]);
+  }, [showMithleshSite, terminalMode]);
+
+  const toggleTerminalMode = () => {
+    setTerminalMode((prev) => {
+      const next = prev === "dark" ? "light" : "dark";
+      window.localStorage.setItem("arun-terminal-mode", next);
+      terminalIframeRef.current?.contentWindow?.postMessage(
+        { type: "arun-terminal-mode", mode: next },
+        "*"
+      );
+      return next;
+    });
+  };
 
   useEffect(() => {
     const saved = window.localStorage.getItem(WINTER_MODE_STORAGE_KEY);
@@ -371,6 +395,20 @@ function ThemeMenuControl({
                 <div className="mt-2 border-t border-[#00ff88]/20 pt-2">
                   <button
                     type="button"
+                    onClick={toggleTerminalMode}
+                    aria-pressed={terminalMode === "light"}
+                    className="mb-1.5 flex w-full items-center justify-between rounded-[var(--radius-sm)] border border-[#00ff88]/30 bg-transparent px-3 py-2 text-xs text-white/90 transition hover:bg-[#00ff88]/15"
+                  >
+                    <span className="flex items-center gap-1.5 font-medium">
+                      <span aria-hidden="true">{terminalMode === "light" ? "☀️" : "🌑"}</span>
+                      Terminal Mode
+                    </span>
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#00ff88]">
+                      {terminalMode === "light" ? "Light" : "Dark"}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
                     onClick={toggleWinterMode}
                     aria-pressed={winterMode}
                     className={cn(
@@ -407,9 +445,16 @@ function ThemeMenuControl({
           </div>
         )}
         <iframe
+          ref={terminalIframeRef}
           src="/mithlesh-portfolio/index.html"
           title="Arun Kumar Portfolio"
           tabIndex={showMithleshSite ? 0 : -1}
+          onLoad={() => {
+            terminalIframeRef.current?.contentWindow?.postMessage(
+              { type: "arun-terminal-mode", mode: terminalMode },
+              "*"
+            );
+          }}
           className="h-full w-full border-0"
         />
       </div>

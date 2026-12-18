@@ -180,6 +180,26 @@ export const ARUN_TERMINAL_ASK_VARS: AskArunThemeVars = {
   "--ask-glow-shadow": "0 0 30px rgba(0, 255, 136, 0.18)",
 };
 
+export const ARUN_TERMINAL_LIGHT_ASK_VARS: AskArunThemeVars = {
+  "--ask-panel-bg": "#ffffff",
+  "--ask-panel-surface": "rgba(255, 255, 255, 0.96)",
+  "--ask-panel-border": "rgba(5, 138, 75, 0.28)",
+  "--ask-panel-text": "#0f172a",
+  "--ask-panel-muted": "#475569",
+  "--ask-accent": "#058a4b",
+  "--ask-accent-hover": "#046e3c",
+  "--ask-accent-glow": "rgba(5, 138, 75, 0.16)",
+  "--ask-user-bg": "linear-gradient(135deg, #058a4b, #046e3c)",
+  "--ask-user-text": "#ffffff",
+  "--ask-assistant-bg": "#f3f7f4",
+  "--ask-assistant-border": "rgba(5, 138, 75, 0.2)",
+  "--ask-assistant-text": "#1e293b",
+  "--ask-input-bg": "#ffffff",
+  "--ask-input-border": "rgba(5, 138, 75, 0.28)",
+  "--ask-code-bg": "#e9f0ec",
+  "--ask-glow-shadow": "0 20px 40px -15px rgba(5, 138, 75, 0.16)",
+};
+
 export function getAskArunThemeVars(theme: Theme): AskArunThemeVars {
   return themes[theme] ?? themes.dark;
 }
