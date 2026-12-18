@@ -410,7 +410,7 @@ body.has-cursor.cursor-hover .cursor-ring {
 .tl-card > p:not(.tl-org) { color: var(--muted); font-size: .93rem; margin-bottom: .9rem; }
 
 /* ---------- certs ---------- */
-.certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.3rem; max-width: 820px; margin-inline: auto; }
+.certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.3rem; max-width: 1100px; margin-inline: auto; }
 .cert-card { background: var(--panel); border: 1px solid var(--line); padding: 1.5rem; display: flex; flex-direction: column; gap: .7rem; transition: border-color .3s, transform .3s var(--ease); }
 .cert-card:hover { transform: translateY(-4px); border-color: var(--line-strong); }
 .cert-card.pending { border-style: dashed; background: repeating-linear-gradient(-45deg, rgba(255, 59, 92, .02) 0 10px, transparent 10px 20px), var(--panel); }

@@ -158,6 +158,7 @@ export default function RootLayout({
           "https://github.com/arun-codex",
           "https://www.linkedin.com/in/arun-codex/",
           "https://www.instagram.com/arunx.xyz/",
+          "https://tryhackme.com/p/arun.cyber",
         ],
         "knowsAbout": [
           "Cybersecurity",
