@@ -51,7 +51,7 @@ function ThemeMenuControl({
   const isLiquidGlass = theme === "liquid-glass";
   const popoverLens = useLiquidRefraction<HTMLDivElement>(isLiquidGlass && open);
   const [winterMode, setWinterMode] = useState(true);
-  const [showMithleshSite, setShowMithleshSite] = useState(true);
+  const [showMithleshSite, setShowMithleshSite] = useState(false);
   const [terminalThemeOpen, setTerminalThemeOpen] = useState(false);
 
   useEffect(() => {

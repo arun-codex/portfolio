@@ -29,11 +29,7 @@ export function useTheme() {
       setTheme(stored);
       applyTheme(stored);
     } else {
-      const prefersDark =
-        typeof window !== "undefined" && typeof window.matchMedia === "function"
-          ? window.matchMedia("(prefers-color-scheme: dark)")?.matches ?? true
-          : true;
-      const initial: Theme = prefersDark ? "dark" : "light";
+      const initial: Theme = "dark";
       setTheme(initial);
       applyTheme(initial);
     }
