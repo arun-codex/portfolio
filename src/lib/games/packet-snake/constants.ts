@@ -55,7 +55,7 @@ export const MODE_CONFIG: Record<
 > = {
   classic: {
     label: "Classic",
-    description: "Traditional Snake: collect packets, avoid walls & self.",
+    description: "Wrap through walls, collect packets & avoid self-collision.",
   },
   firewall: {
     label: "Firewall",

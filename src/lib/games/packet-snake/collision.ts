@@ -1,9 +1,8 @@
 import { GRID_SIZE } from "./constants";
 import type { GameMode, Point } from "./types";
 
-export function isOutOfBounds(point: Point, mode: GameMode): boolean {
-  if (mode === "endless") return false;
-  return point.x < 0 || point.x >= GRID_SIZE || point.y < 0 || point.y >= GRID_SIZE;
+export function isOutOfBounds(_point: Point, _mode: GameMode): boolean {
+  return false;
 }
 
 export function hitsSelf(head: Point, body: Point[]): boolean {

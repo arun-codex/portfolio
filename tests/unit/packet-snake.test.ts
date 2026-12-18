@@ -57,17 +57,34 @@ describe("Packet Snake 2.0 engine", () => {
     expect(pulled!.x).toBeLessThan(head.x + 4);
   });
 
-  it("wraps around edges in endless mode and ends on wall hit in classic mode", () => {
+  it("wraps around opposite edges in classic and endless modes, and ends on self-collision", () => {
     const classic = createInitialGameState("classic", "easy", () => 0.5);
     classic.snake = [{ x: 19, y: 10 }, { x: 18, y: 10 }, { x: 17, y: 10 }];
-    const { state: classicEnd } = stepGame(classic, 1000, () => 0.5);
-    expect(classicEnd.status).toBe("gameover");
+    const { state: classicNext } = stepGame(classic, 1000, () => 0.5);
+    expect(classicNext.status).toBe("playing");
+    expect(classicNext.snake[0].x).toBe(0);
 
     const endless = createInitialGameState("endless", "easy", () => 0.5);
-    endless.snake = [{ x: 19, y: 10 }, { x: 18, y: 10 }, { x: 17, y: 10 }];
+    endless.snake = [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 2, y: 0 }];
+    endless.direction = "LEFT";
+    endless.nextDirection = "LEFT";
     const { state: endlessNext } = stepGame(endless, 1000, () => 0.5);
     expect(endlessNext.status).toBe("playing");
-    expect(endlessNext.snake[0].x).toBe(0);
+    expect(endlessNext.snake[0].x).toBe(19);
+
+    const selfHit = createInitialGameState("classic", "easy", () => 0.5);
+    selfHit.snake = [
+      { x: 10, y: 10 },
+      { x: 11, y: 10 },
+      { x: 11, y: 11 },
+      { x: 10, y: 11 },
+      { x: 9, y: 11 },
+      { x: 9, y: 10 },
+    ];
+    selfHit.direction = "DOWN";
+    selfHit.nextDirection = "DOWN";
+    const { state: selfEnd } = stepGame(selfHit, 1000, () => 0.5);
+    expect(selfEnd.status).toBe("gameover");
   });
 
   it("calculates level progression and recovers from corrupted localStorage", () => {

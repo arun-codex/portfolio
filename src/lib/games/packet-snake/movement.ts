@@ -12,17 +12,16 @@ export function isValidDirectionChange(current: Direction, next: Direction): boo
   return OPPOSITE_DIRECTION[current] !== next;
 }
 
-export function getNextHead(head: Point, direction: Direction, mode: GameMode): Point {
+export function getNextHead(head: Point, direction: Direction, _mode: GameMode): Point {
   let { x, y } = head;
   if (direction === "UP") y -= 1;
   else if (direction === "DOWN") y += 1;
   else if (direction === "LEFT") x -= 1;
   else if (direction === "RIGHT") x += 1;
 
-  if (mode === "endless") {
-    x = (x + GRID_SIZE) % GRID_SIZE;
-    y = (y + GRID_SIZE) % GRID_SIZE;
-  }
+  // Wrap around board boundaries (infinite loop across walls)
+  x = (x + GRID_SIZE) % GRID_SIZE;
+  y = (y + GRID_SIZE) % GRID_SIZE;
 
   return { x, y };
 }
