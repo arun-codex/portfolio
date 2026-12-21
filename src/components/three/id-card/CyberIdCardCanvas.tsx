@@ -143,31 +143,6 @@ export const CyberIdCardCanvas = forwardRef<CyberIdCardCanvasHandle, CyberIdCard
       const lanyard = createLanyardRibbon(preset.strapSegments);
       scene.add(lanyard.mesh);
 
-      // Soft feathered radial drop shadow behind card (no hard oval, zero shadow-map cost)
-      const shadowCanvas = document.createElement("canvas");
-      shadowCanvas.width = 128;
-      shadowCanvas.height = 128;
-      const sCtx = shadowCanvas.getContext("2d");
-      if (sCtx) {
-        const rg = sCtx.createRadialGradient(64, 64, 6, 64, 64, 64);
-        rg.addColorStop(0, "rgba(0, 0, 0, 0.48)");
-        rg.addColorStop(0.55, "rgba(0, 0, 0, 0.2)");
-        rg.addColorStop(1, "rgba(0, 0, 0, 0)");
-        sCtx.fillStyle = rg;
-        sCtx.fillRect(0, 0, 128, 128);
-      }
-      const shadowTex = new THREE.CanvasTexture(shadowCanvas);
-      const shadowGeo = new THREE.PlaneGeometry(3.2, 4.4);
-      const shadowMat = new THREE.MeshBasicMaterial({
-        map: shadowTex,
-        transparent: true,
-        opacity: 0.9,
-        depthWrite: false,
-      });
-      const softShadow = new THREE.Mesh(shadowGeo, shadowMat);
-      softShadow.position.set(0, -0.45, -0.8);
-      scene.add(softShadow);
-
       let materials: ReturnType<typeof createCardMaterials> | null = null;
       let textures: Awaited<ReturnType<typeof generateCardTextures>> | null = null;
       let disposed = false;
@@ -248,10 +223,6 @@ export const CyberIdCardCanvas = forwardRef<CyberIdCardCanvasHandle, CyberIdCard
         clip.group.rotation.set(snap.tiltX * 0.6, snap.flipAngle * 0.55, snap.tiltZ * 0.85);
 
         lanyard.update(snap.strapPoints, snap.flipAngle);
-
-        softShadow.position.set(snap.cardPos.x * 0.9, snap.cardPos.y - 0.12, -0.85);
-        softShadow.rotation.z = snap.tiltZ * 0.5;
-        softShadow.scale.set(0.75 + Math.abs(Math.cos(snap.flipAngle)) * 0.18, 1.32, 1);
 
         renderer.render(scene, camera);
       };
@@ -487,9 +458,6 @@ export const CyberIdCardCanvas = forwardRef<CyberIdCardCanvasHandle, CyberIdCard
         geometries.dispose();
         materials?.dispose();
         textures?.dispose();
-        shadowGeo.dispose();
-        shadowMat.dispose();
-        shadowTex.dispose();
         renderer.dispose();
         if (canvas.parentNode === host) {
           host.removeChild(canvas);
