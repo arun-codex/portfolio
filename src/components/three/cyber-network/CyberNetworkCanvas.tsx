@@ -1,13 +1,17 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { subscribeCyberRingEvents, subscribeIdCardEvents } from "../shared/interactionEvents";
+import {
+  subscribeCyberRingEvents,
+  subscribeIdCardEvents,
+  subscribeProjectShowcaseEvents,
+} from "../shared/interactionEvents";
 import type { AdaptiveQualityLevel } from "../shared/performance";
 import { NetworkEngine } from "./NetworkEngine";
 import type { NetworkPerformanceState, NetworkStats, NetworkVisualState } from "./types";
 
 const INTERACTIVE_SELECTOR =
-  "a, button, input, textarea, select, label, [role='button'], [role='dialog'], [role='menu'], [data-cyber-rings], [data-cyber-id-card], header, nav, footer, .glass";
+  "a, button, input, textarea, select, label, [role='button'], [role='dialog'], [role='menu'], [data-cyber-rings], [data-cyber-id-card], [data-project-showcase], header, nav, footer, .glass";
 
 interface CyberNetworkCanvasProps {
   perf: NetworkPerformanceState;
@@ -32,6 +36,7 @@ export function CyberNetworkCanvas({
 }: CyberNetworkCanvasProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const engineRef = useRef<NetworkEngine | null>(null);
+  const pageVisibleRef = useRef(perf.isPageVisible);
 
   // Store latest callbacks in refs so listener setup doesn't recreate the WebGL context
   const callbacksRef = useRef({
@@ -54,6 +59,7 @@ export function CyberNetworkCanvas({
   }, [onContextLost, onReady, onRippleTriggered, onStats, onSyncEvent, onVisualState]);
 
   useEffect(() => {
+    pageVisibleRef.current = perf.isPageVisible;
     engineRef.current?.setPaused(!perf.isPageVisible);
   }, [perf.isPageVisible]);
 
@@ -176,6 +182,20 @@ export function CyberNetworkCanvas({
       }
     });
 
+    // Optional decoupled synchronization with Phase 4 3D project showcase
+    const unsubscribeShowcase = subscribeProjectShowcaseEvents((detail) => {
+      if (detail.type === "project-change" || detail.type === "laptop-open") {
+        const cx = detail.screenX ?? window.innerWidth * 0.36;
+        const cy = detail.screenY ?? window.innerHeight * 0.5;
+        engine.triggerRippleAtScreen(cx, cy, true);
+        callbacksRef.current.onSyncEvent();
+      } else if (detail.type === "preview-open") {
+        engine.setPaused(true);
+      } else if (detail.type === "preview-close") {
+        engine.setPaused(!pageVisibleRef.current);
+      }
+    });
+
     window.addEventListener("resize", onResize, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -188,6 +208,7 @@ export function CyberNetworkCanvas({
       if (stateResetTimer) clearTimeout(stateResetTimer);
       unsubscribeRings();
       unsubscribeIdCard();
+      unsubscribeShowcase();
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onPointerMove);

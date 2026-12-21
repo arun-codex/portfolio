@@ -78,3 +78,48 @@ export function subscribeIdCardEvents(
   window.addEventListener(ID_CARD_EVENT_NAME, listener);
   return () => window.removeEventListener(ID_CARD_EVENT_NAME, listener);
 }
+
+export type ProjectShowcaseEventType =
+  | "project-change"
+  | "laptop-open"
+  | "preview-open"
+  | "preview-close";
+
+export interface ProjectShowcaseEventDetail {
+  type: ProjectShowcaseEventType;
+  screenX?: number;
+  screenY?: number;
+  timestamp: number;
+}
+
+export const PROJECT_SHOWCASE_EVENT_NAME = "arunx:project-showcase";
+
+export function emitProjectShowcaseEvent(
+  type: ProjectShowcaseEventType,
+  coords?: { screenX: number; screenY: number }
+): void {
+  if (typeof window === "undefined") return;
+  const detail: ProjectShowcaseEventDetail = {
+    type,
+    screenX: coords?.screenX,
+    screenY: coords?.screenY,
+    timestamp: performance.now(),
+  };
+  window.dispatchEvent(
+    new CustomEvent<ProjectShowcaseEventDetail>(PROJECT_SHOWCASE_EVENT_NAME, { detail })
+  );
+}
+
+export function subscribeProjectShowcaseEvents(
+  handler: (detail: ProjectShowcaseEventDetail) => void
+): () => void {
+  if (typeof window === "undefined") return () => {};
+  const listener = (event: Event) => {
+    const custom = event as CustomEvent<ProjectShowcaseEventDetail>;
+    if (custom.detail && typeof custom.detail.type === "string") {
+      handler(custom.detail);
+    }
+  };
+  window.addEventListener(PROJECT_SHOWCASE_EVENT_NAME, listener);
+  return () => window.removeEventListener(PROJECT_SHOWCASE_EVENT_NAME, listener);
+}
