@@ -39,3 +39,42 @@ export function subscribeCyberRingEvents(
   window.addEventListener(CYBER_RING_EVENT_NAME, listener);
   return () => window.removeEventListener(CYBER_RING_EVENT_NAME, listener);
 }
+
+export type IdCardEventType = "drag-start" | "drag-move" | "release" | "flip";
+
+export interface IdCardEventDetail {
+  type: IdCardEventType;
+  screenX?: number;
+  screenY?: number;
+  timestamp: number;
+}
+
+export const ID_CARD_EVENT_NAME = "arunx:id-card";
+
+export function emitIdCardEvent(
+  type: IdCardEventType,
+  coords?: { screenX: number; screenY: number }
+): void {
+  if (typeof window === "undefined") return;
+  const detail: IdCardEventDetail = {
+    type,
+    screenX: coords?.screenX,
+    screenY: coords?.screenY,
+    timestamp: performance.now(),
+  };
+  window.dispatchEvent(new CustomEvent<IdCardEventDetail>(ID_CARD_EVENT_NAME, { detail }));
+}
+
+export function subscribeIdCardEvents(
+  handler: (detail: IdCardEventDetail) => void
+): () => void {
+  if (typeof window === "undefined") return () => {};
+  const listener = (event: Event) => {
+    const custom = event as CustomEvent<IdCardEventDetail>;
+    if (custom.detail && typeof custom.detail.type === "string") {
+      handler(custom.detail);
+    }
+  };
+  window.addEventListener(ID_CARD_EVENT_NAME, listener);
+  return () => window.removeEventListener(ID_CARD_EVENT_NAME, listener);
+}

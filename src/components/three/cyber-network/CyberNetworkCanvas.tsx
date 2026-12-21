@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { subscribeCyberRingEvents } from "../shared/interactionEvents";
+import { subscribeCyberRingEvents, subscribeIdCardEvents } from "../shared/interactionEvents";
 import type { AdaptiveQualityLevel } from "../shared/performance";
 import { NetworkEngine } from "./NetworkEngine";
 import type { NetworkPerformanceState, NetworkStats, NetworkVisualState } from "./types";
 
 const INTERACTIVE_SELECTOR =
-  "a, button, input, textarea, select, label, [role='button'], [role='dialog'], [role='menu'], [data-cyber-rings], header, nav, footer, .glass";
+  "a, button, input, textarea, select, label, [role='button'], [role='dialog'], [role='menu'], [data-cyber-rings], [data-cyber-id-card], header, nav, footer, .glass";
 
 interface CyberNetworkCanvasProps {
   perf: NetworkPerformanceState;
@@ -155,6 +155,27 @@ export function CyberNetworkCanvas({
       }
     });
 
+    // Optional decoupled synchronization with Phase 3 draggable ID card
+    const unsubscribeIdCard = subscribeIdCardEvents((detail) => {
+      if (detail.type === "drag-start") {
+        engine.setPortraitHover(true);
+        callbacksRef.current.onSyncEvent();
+      } else if (detail.type === "drag-move" && detail.screenX !== undefined && detail.screenY !== undefined) {
+        engine.setPointer(detail.screenX, detail.screenY);
+      } else if (detail.type === "release") {
+        engine.setPortraitHover(false);
+        const cx = detail.screenX ?? window.innerWidth * 0.72;
+        const cy = detail.screenY ?? window.innerHeight * 0.5;
+        engine.triggerRippleAtScreen(cx, cy, true);
+        callbacksRef.current.onSyncEvent();
+      } else if (detail.type === "flip") {
+        const cx = detail.screenX ?? window.innerWidth * 0.72;
+        const cy = detail.screenY ?? window.innerHeight * 0.5;
+        engine.triggerRippleAtScreen(cx, cy, true);
+        callbacksRef.current.onSyncEvent();
+      }
+    });
+
     window.addEventListener("resize", onResize, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -166,6 +187,7 @@ export function CyberNetworkCanvas({
       if (scrollTimer) clearTimeout(scrollTimer);
       if (stateResetTimer) clearTimeout(stateResetTimer);
       unsubscribeRings();
+      unsubscribeIdCard();
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onPointerMove);
