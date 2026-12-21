@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/Button";
 import { CurioHeadingText } from "@/components/ui/CurioHeadingText";
 import { TypeWriter } from "@/components/ui/TypeWriter";
 import { AnimatedGrid } from "@/components/ui/AnimatedGrid";
+import { useThemeContext } from "@/components/providers/ThemeProvider";
+import { CyberRings } from "@/components/three/cyber-rings/CyberRings";
 import { Download, ArrowDown, Mail } from "lucide-react";
 import Image from "next/image";
 import * as LucideIcons from "lucide-react";
@@ -20,10 +22,13 @@ const socialIconMap: Record<string, React.ElementType> = {
 };
 
 export function Hero() {
+  const { theme } = useThemeContext();
+  const showCyberRings = theme === "dark";
+
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center px-6 pt-16"
+      className="relative min-h-screen flex items-center justify-center px-6 pt-16 overflow-x-clip"
     >
       {/* Background */}
       <AnimatedGrid />
@@ -144,37 +149,44 @@ export function Hero() {
             animate="visible"
             className="portfolio-hero-portrait relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 shrink-0"
           >
-            <div
-              data-hero-portrait-shell
-              className="absolute inset-0 rounded-full"
-              style={{
-                background: "linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))",
-                padding: "3px",
-              }}
+            <CyberRings
+              enabled={showCyberRings}
+              label={`Activate orbital pulse around ${personal.name}'s profile photo`}
             >
               <div
-                className="w-full h-full rounded-full overflow-hidden"
-                style={{ background: "var(--bg-primary)" }}
+                data-hero-portrait-shell
+                className="absolute inset-0 rounded-full"
+                style={{
+                  background: "linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))",
+                  padding: "3px",
+                }}
               >
-                <Image
-                  src="/images/profile.png"
-                  alt={`Profile photo of ${personal.name}`}
-                  width={320}
-                  height={320}
-                  className="w-full h-full object-cover rounded-full"
-                  priority
-                />
+                <div
+                  className="w-full h-full rounded-full overflow-hidden"
+                  style={{ background: "var(--bg-primary)" }}
+                >
+                  <Image
+                    src="/images/profile.png"
+                    alt={`Profile photo of ${personal.name}`}
+                    width={320}
+                    height={320}
+                    className="w-full h-full object-cover rounded-full"
+                    priority
+                  />
+                </div>
               </div>
-            </div>
-            {/* Decorative ring */}
-            <div
-              data-hero-portrait-ring
-              className="absolute -inset-3 rounded-full opacity-20 animate-pulse"
-              style={{
-                border: "1px solid var(--accent-primary)",
-              }}
-              aria-hidden="true"
-            />
+              {!showCyberRings && (
+                /* Decorative ring preserved unchanged for non-default themes */
+                <div
+                  data-hero-portrait-ring
+                  className="absolute -inset-3 rounded-full opacity-20 animate-pulse"
+                  style={{
+                    border: "1px solid var(--accent-primary)",
+                  }}
+                  aria-hidden="true"
+                />
+              )}
+            </CyberRings>
           </motion.div>
         </motion.div>
 
