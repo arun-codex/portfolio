@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useRef, useState, type ReactNode } from "react";
+import { emitCyberRingEvent } from "../shared/interactionEvents";
 import { INTERACTION_LIMITS } from "./constants";
 import { CyberRingsFallback } from "./CyberRingsFallback";
 import { SecurityScan } from "./SecurityScan";
@@ -34,13 +35,22 @@ export function CyberRings({ children, enabled, label }: CyberRingsProps) {
   const perf = usePerformanceMode(containerRef);
   const shouldUseWebGL = enabled && perf.webglSupported && !perf.reducedMotion && !contextLost;
 
+  const handleVisualStateChange = useCallback((next: CyberRingVisualState) => {
+    setVisualState((prev) => {
+      if (prev === "hover-scan" && next === "idle") {
+        emitCyberRingEvent("scan-end");
+      }
+      return next;
+    });
+  }, []);
+
   const {
     interactionRef,
     handlePointerMove,
     handlePointerEnter,
     handlePointerLeave,
     triggerClickPulse,
-  } = useCyberInteraction(perf.reducedMotion, setVisualState);
+  } = useCyberInteraction(perf.reducedMotion, handleVisualStateChange);
 
   const handleReady = useCallback(() => {
     setCanvasReady(true);
@@ -73,14 +83,25 @@ export function CyberRings({ children, enabled, label }: CyberRingsProps) {
     }
   }, []);
 
+  const getPortraitCoords = useCallback(() => {
+    const r = portraitRef.current?.getBoundingClientRect();
+    if (!r) return undefined;
+    return {
+      centerX: r.left + r.width / 2,
+      centerY: r.top + r.height / 2,
+      radius: r.width / 2,
+    };
+  }, []);
+
   const onPointerEnter = useCallback(() => {
     if (!enabled) return;
     const wasScanning = interactionRef.current.scanActive;
     handlePointerEnter();
     if (!perf.reducedMotion && !wasScanning && interactionRef.current.scanActive) {
       setScanKey((k) => k + 1);
+      emitCyberRingEvent("hover-scan", getPortraitCoords());
     }
-  }, [enabled, handlePointerEnter, interactionRef, perf.reducedMotion]);
+  }, [enabled, getPortraitCoords, handlePointerEnter, interactionRef, perf.reducedMotion]);
 
   const onPointerMove = useCallback(
     (e: React.PointerEvent<HTMLButtonElement>) => {
@@ -103,8 +124,9 @@ export function CyberRings({ children, enabled, label }: CyberRingsProps) {
     const triggered = triggerClickPulse();
     if (triggered) {
       setPulseKey((k) => k + 1);
+      emitCyberRingEvent("click-pulse", getPortraitCoords());
     }
-  }, [enabled, triggerClickPulse]);
+  }, [enabled, getPortraitCoords, triggerClickPulse]);
 
   if (!enabled) {
     return <>{children}</>;
@@ -204,7 +226,7 @@ export function CyberRings({ children, enabled, label }: CyberRingsProps) {
               perf={perf}
               onReady={handleReady}
               onContextLost={handleContextLost}
-              onVisualStateChange={setVisualState}
+              onVisualStateChange={handleVisualStateChange}
             />
           </div>
         )}

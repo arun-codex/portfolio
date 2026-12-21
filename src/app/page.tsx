@@ -20,16 +20,19 @@ import { Contact } from "@/components/sections/Contact";
 import { CyberpunkDataBar } from "@/components/sections/CyberpunkDataBar";
 import { CyberpunkServicesGrid } from "@/components/sections/CyberpunkServicesGrid";
 import { CyberpunkCTA } from "@/components/sections/CyberpunkCTA";
+import { CyberNetwork } from "@/components/three/cyber-network/CyberNetwork";
 import { useThemeContext } from "@/components/providers/ThemeProvider";
 
 function PageContent() {
   const { theme } = useThemeContext();
   const isCyberpunk = theme === "cyberpunk";
+  const isDark = theme === "dark";
 
   return (
     <>
       <LoadingScreen />
       <ScrollProgress />
+      <CyberNetwork enabled={isDark} />
       <LiquidGlassCursor enabled={theme === "liquid-glass"} />
       <CurioCursor enabled={theme === "colobus"} />
       <ScanlineOverlay />
@@ -37,7 +40,7 @@ function PageContent() {
         Skip to main content
       </a>
       <Navbar />
-      <main id="main-content">
+      <main id="main-content" className="relative z-[1]">
         <Hero />
         {isCyberpunk && <CyberpunkDataBar />}
         <About />
@@ -49,7 +52,9 @@ function PageContent() {
         {isCyberpunk && <CyberpunkCTA />}
         <Contact />
       </main>
-      <Footer />
+      <div className="relative z-[1]">
+        <Footer />
+      </div>
       <Terminal />
       <AskArunButton />
     </>
