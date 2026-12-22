@@ -76,7 +76,10 @@ describe("Ask Arun panel", () => {
     fireEvent.change(screen.getByLabelText(/type your message/i), { target: { value: "   " } });
 
     expect(screen.getByRole("button", { name: /send message/i })).toBeDisabled();
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const chatCalls = fetchMock.mock.calls.filter(([input]) =>
+      String(input).includes("/api/chat")
+    );
+    expect(chatCalls).toHaveLength(0);
   });
 
   it("shows a friendly error when the API fails", async () => {

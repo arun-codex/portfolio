@@ -72,7 +72,7 @@ export class CardPhysicsEngine {
   /**
    * Gives the card a restrained natural initial swing on first reveal.
    */
-  applyInitialSwing(degrees = INTERACTION_CONFIG.initialSwingDeg): void {
+  applyInitialSwing(degrees: number = INTERACTION_CONFIG.initialSwingDeg): void {
     const rad = (degrees * Math.PI) / 180;
     const totalLen =
       this.config.strapSegments * this.config.segmentLength + this.config.pivotToCenter;
