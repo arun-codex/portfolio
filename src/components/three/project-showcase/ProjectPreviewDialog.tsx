@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { createPortal } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink, X, ZoomIn, ZoomOut } from "lucide-react";
 import { Github } from "@/components/ui/SocialIcons";
@@ -54,9 +55,9 @@ export function ProjectPreviewDialog({
     };
   }, [canNavigate, onClose, onNext, onPrev, open]);
 
-  if (!open || !project) return null;
+  if (!open || !project || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -172,6 +173,7 @@ export function ProjectPreviewDialog({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
