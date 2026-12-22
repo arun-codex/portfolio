@@ -133,15 +133,16 @@ export async function getLiveProfileSnapshot(): Promise<LiveProfileSnapshot> {
   const promises = SOURCE_ORDER.map((source) => getSourceData(source));
   const results = await Promise.all(promises);
   
-  const sources: Record<LiveSourceName, LiveSourceSnapshot> = {} as any;
-  let allActivities: LiveActivity[] = [];
-  
+  const sourcesPartial: Partial<Record<LiveSourceName, LiveSourceSnapshot>> = {};
+  const allActivities: LiveActivity[] = [];
+
   for (let i = 0; i < SOURCE_ORDER.length; i++) {
     const sourceName = SOURCE_ORDER[i];
     const snapshot = results[i];
-    sources[sourceName] = snapshot;
+    sourcesPartial[sourceName] = snapshot;
     allActivities.push(...snapshot.activities);
   }
+  const sources = sourcesPartial as Record<LiveSourceName, LiveSourceSnapshot>;
 
   // Sort activities by timestamp descending
   allActivities.sort((a, b) => {
@@ -179,14 +180,26 @@ function createEmptySnapshot(
 }
 
 function createEmptyProfileSnapshot(): LiveProfileSnapshot {
+  const emptySources: Record<LiveSourceName, LiveSourceSnapshot> = {
+    github: createEmptySnapshot("github", "disabled"),
+    website: createEmptySnapshot("website", "disabled"),
+    instagram: createEmptySnapshot("instagram", "disabled"),
+    linkedin: createEmptySnapshot("linkedin", "disabled"),
+  };
+  const emptyFreshness: LiveProfileFreshness["sources"] = {
+    github: { status: "disabled", lastSyncedAt: null, ageSeconds: null },
+    website: { status: "disabled", lastSyncedAt: null, ageSeconds: null },
+    instagram: { status: "disabled", lastSyncedAt: null, ageSeconds: null },
+    linkedin: { status: "disabled", lastSyncedAt: null, ageSeconds: null },
+  };
   return {
     generatedAt: new Date().toISOString(),
-    sources: {} as any,
+    sources: emptySources,
     recentActivity: [],
     summary: "Live profile data is disabled.",
     freshness: {
       overallStatus: "disabled",
-      sources: {} as any,
+      sources: emptyFreshness,
     },
   };
 }
@@ -197,10 +210,8 @@ function buildSummary(activities: LiveActivity[]): string {
 }
 
 function buildFreshness(sources: Record<LiveSourceName, LiveSourceSnapshot>): LiveProfileFreshness {
-  const freshness: LiveProfileFreshness = {
-    overallStatus: "healthy",
-    sources: {} as any,
-  };
+  const freshnessSources: Partial<LiveProfileFreshness["sources"]> = {};
+  let overallStatus: LiveSourceStatus = "healthy";
 
   let hasError = false;
   let hasStale = false;
@@ -213,7 +224,7 @@ function buildFreshness(sources: Record<LiveSourceName, LiveSourceSnapshot>): Li
       ageSeconds = Math.floor((Date.now() - new Date(snapshot.lastSyncedAt).getTime()) / 1000);
     }
     
-    freshness.sources[sName] = {
+    freshnessSources[sName] = {
       status: snapshot.status,
       lastSyncedAt: snapshot.lastSyncedAt,
       ageSeconds,
@@ -223,8 +234,11 @@ function buildFreshness(sources: Record<LiveSourceName, LiveSourceSnapshot>): Li
     if (snapshot.status === "stale") hasStale = true;
   }
   
-  if (hasError) freshness.overallStatus = "error";
-  else if (hasStale) freshness.overallStatus = "stale";
+  if (hasError) overallStatus = "error";
+  else if (hasStale) overallStatus = "stale";
   
-  return freshness;
+  return {
+    overallStatus,
+    sources: freshnessSources as LiveProfileFreshness["sources"],
+  };
 }
