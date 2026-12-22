@@ -165,17 +165,17 @@ export function About() {
                   className="text-sm font-mono leading-relaxed"
                   style={{ color: "var(--text-secondary)" }}
                 >
-                  <span style={{ color: "var(--accent-primary)" }}>const</span>{" "}
+                  <span style={{ color: "var(--accent-text, var(--accent-primary))" }}>const</span>{" "}
                   <span style={{ color: "var(--accent-secondary)" }}>arun</span> = {`{`}
                   <br />
                   &nbsp;&nbsp;status:{" "}
-                  <span style={{ color: "var(--accent-primary)" }}>&quot;actively learning&quot;</span>,
+                  <span style={{ color: "var(--accent-text, var(--accent-primary))" }}>&quot;actively learning&quot;</span>,
                   <br />
                   &nbsp;&nbsp;seeking:{" "}
-                  <span style={{ color: "var(--accent-primary)" }}>&quot;cybersecurity internship&quot;</span>,
+                  <span style={{ color: "var(--accent-text, var(--accent-primary))" }}>&quot;cybersecurity internship&quot;</span>,
                   <br />
                   &nbsp;&nbsp;approach:{" "}
-                  <span style={{ color: "var(--accent-primary)" }}>&quot;execution over theory&quot;</span>
+                  <span style={{ color: "var(--accent-text, var(--accent-primary))" }}>&quot;execution over theory&quot;</span>
                   <br />
                   {`}`};
                 </p>
@@ -298,17 +298,17 @@ export function About() {
                   className="text-sm font-mono leading-relaxed"
                   style={{ color: "var(--text-secondary)" }}
                 >
-                  <span style={{ color: "var(--accent-primary)" }}>const</span>{" "}
+                  <span style={{ color: "var(--accent-text, var(--accent-primary))" }}>const</span>{" "}
                   <span style={{ color: "var(--accent-secondary)" }}>arun</span> = {`{`}
                   <br />
                   &nbsp;&nbsp;status:{" "}
-                  <span style={{ color: "var(--accent-primary)" }}>&quot;actively learning&quot;</span>,
+                  <span style={{ color: "var(--accent-text, var(--accent-primary))" }}>&quot;actively learning&quot;</span>,
                   <br />
                   &nbsp;&nbsp;seeking:{" "}
-                  <span style={{ color: "var(--accent-primary)" }}>&quot;cybersecurity internship&quot;</span>,
+                  <span style={{ color: "var(--accent-text, var(--accent-primary))" }}>&quot;cybersecurity internship&quot;</span>,
                   <br />
                   &nbsp;&nbsp;approach:{" "}
-                  <span style={{ color: "var(--accent-primary)" }}>&quot;execution over theory&quot;</span>
+                  <span style={{ color: "var(--accent-text, var(--accent-primary))" }}>&quot;execution over theory&quot;</span>
                   <br />
                   {`}`};
                 </p>

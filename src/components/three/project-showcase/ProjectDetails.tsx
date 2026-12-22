@@ -102,7 +102,7 @@ export function ProjectDetails({
               className="text-xs font-mono px-2.5 py-1 rounded-full"
               style={{
                 background: "var(--accent-primary-glow)",
-                color: "var(--accent-primary)",
+                color: "var(--accent-text, var(--accent-primary))",
                 border: "1px solid var(--border-accent)",
               }}
             >
