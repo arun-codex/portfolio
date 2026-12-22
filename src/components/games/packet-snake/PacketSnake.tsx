@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Play,
   Pause,
@@ -55,12 +55,12 @@ export function PacketSnake() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
-  const handleStartAndFocus = () => {
+  const handleStartAndFocus = useCallback(() => {
     startGame();
     requestAnimationFrame(() => {
       containerRef.current?.focus({ preventScroll: true });
     });
-  };
+  }, [startGame]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -111,7 +111,7 @@ export function PacketSnake() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [changeDirection, gameState.status, isFullscreen, pauseIfPlaying, setSettings, tab, togglePause]);
+  }, [changeDirection, gameState.status, handleStartAndFocus, isFullscreen, pauseIfPlaying, setSettings, tab, togglePause]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     const t = e.touches[0];

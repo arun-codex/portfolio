@@ -2,7 +2,6 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { 
   sanitizeUntrustedContent, 
   normalizeUrl,
-  normalizeActivity,
   normalizeSnapshot
 } from "../../src/lib/live-profile/normalize";
 import { isStale, computeExpiresAt } from "../../src/lib/live-profile/freshness";
