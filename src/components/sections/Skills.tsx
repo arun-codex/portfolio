@@ -1,22 +1,32 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Box, LayoutGrid } from "lucide-react";
 import { staggerContainerFast, fadeInUp } from "@/lib/animations";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SkillCard } from "@/components/ui/SkillCard";
-import { useThemeContext } from "@/components/providers/ThemeProvider";
-import { SkillsExplorer } from "@/components/three/skills-explorer/SkillsExplorer";
-import { ALL_SKILLS_FILTER } from "@/components/three/skills-explorer/constants";
-import type { SkillsFilter, SkillsViewMode } from "@/components/three/skills-explorer/types";
+import { useExperienceMode } from "@/hooks/useExperienceMode";
 import { emitSkillsExplorerEvent } from "@/components/three/shared/interactionEvents";
 import { skills, skillCategories, type SkillCategory } from "@/data/skills";
 import { cn } from "@/lib/utils";
 
+type SkillsFilter = "All Skills" | SkillCategory;
+type SkillsViewMode = "3d" | "grid";
+const ALL_SKILLS_FILTER: SkillsFilter = "All Skills";
+
+const SkillsExplorer = dynamic(
+  () =>
+    import("@/components/three/skills-explorer/SkillsExplorer").then(
+      (m) => m.SkillsExplorer
+    ),
+  { ssr: false }
+);
+
 export function Skills() {
-  const { theme } = useThemeContext();
-  const isDark = theme === "dark";
+  const { is3DActive } = useExperienceMode();
+  const isEnhanced = is3DActive;
 
   // Non-dark themes keep the exact original default category ("Programming").
   const [activeCategory, setActiveCategory] = useState<SkillCategory>("Programming");
@@ -30,22 +40,22 @@ export function Skills() {
   );
 
   const filteredSkills = useMemo(() => {
-    if (!isDark) {
+    if (!isEnhanced) {
       return skills.filter((s) => s.category === activeCategory);
     }
     return darkFilter === ALL_SKILLS_FILTER
       ? skills
       : skills.filter((s) => s.category === darkFilter);
-  }, [activeCategory, darkFilter, isDark]);
+  }, [activeCategory, darkFilter, isEnhanced]);
 
-  const show3DExplorer = isDark && viewMode === "3d";
+  const show3DExplorer = isEnhanced && viewMode === "3d";
 
   return (
     <section id="skills" className="relative py-24 px-6 overflow-x-clip">
       <div className="max-w-6xl mx-auto">
         <SectionHeading title="// Skills" subtitle="Technical Skills & Toolkit" />
 
-        {isDark && (
+        {isEnhanced && (
           <p
             className="mb-6 -mt-6 text-center font-mono text-xs uppercase tracking-widest"
             style={{ color: "var(--text-muted)" }}
@@ -63,13 +73,13 @@ export function Skills() {
           className="flex flex-wrap items-center justify-center gap-3 mb-12"
         >
           <div data-liquid-segmented className="flex flex-wrap justify-center gap-2">
-            {(isDark ? darkCategories : skillCategories).map((cat) => {
-              const isActive = isDark ? darkFilter === cat : activeCategory === cat;
+            {(isEnhanced ? darkCategories : skillCategories).map((cat) => {
+              const isActive = isEnhanced ? darkFilter === cat : activeCategory === cat;
               return (
                 <button
                   key={cat}
                   onClick={() => {
-                    if (isDark) {
+                    if (isEnhanced) {
                       setDarkFilter(cat);
                       emitSkillsExplorerEvent("category-change", { category: cat });
                     } else {
@@ -97,7 +107,7 @@ export function Skills() {
             })}
           </div>
 
-          {isDark && (
+          {isEnhanced && (
             <div
               role="group"
               aria-label="Skills view mode"
@@ -147,7 +157,7 @@ export function Skills() {
           /* Skills Grid (unchanged for all non-dark themes + dark Grid View) */
           <AnimatePresence mode="wait">
             <motion.div
-              key={isDark ? `dark-${darkFilter}` : activeCategory}
+              key={isEnhanced ? `3d-${darkFilter}` : activeCategory}
               variants={staggerContainerFast}
               initial="hidden"
               animate="visible"

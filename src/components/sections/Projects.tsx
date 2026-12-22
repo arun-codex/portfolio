@@ -1,21 +1,30 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Box, LayoutGrid } from "lucide-react";
 import { staggerContainer, fadeInUp } from "@/lib/animations";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectCard } from "@/components/ui/ProjectCard";
-import { useThemeContext } from "@/components/providers/ThemeProvider";
-import { ProjectShowcase } from "@/components/three/project-showcase/ProjectShowcase";
-import type { ShowcaseViewMode } from "@/components/three/project-showcase/types";
+import { useExperienceMode } from "@/hooks/useExperienceMode";
 import { subscribeSkillsExplorerEvents } from "@/components/three/shared/interactionEvents";
 import { projects, projectCategories, type ProjectCategory } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
+type ShowcaseViewMode = "3d" | "grid";
+
+const ProjectShowcase = dynamic(
+  () =>
+    import("@/components/three/project-showcase/ProjectShowcase").then(
+      (m) => m.ProjectShowcase
+    ),
+  { ssr: false }
+);
+
 export function Projects() {
-  const { theme } = useThemeContext();
-  const isDark = theme === "dark";
+  const { is3DActive } = useExperienceMode();
+  const isEnhanced = is3DActive;
   const [activeFilter, setActiveFilter] = useState<ProjectCategory>("All");
   const [viewMode, setViewMode] = useState<ShowcaseViewMode>("3d");
   const [selectedProjectId, setSelectedProjectId] = useState<string>(
@@ -37,11 +46,11 @@ export function Projects() {
     return filteredProjects[0]?.id ?? "";
   }, [filteredProjects, selectedProjectId]);
 
-  const show3DShowcase = isDark && viewMode === "3d";
+  const show3DShowcase = isEnhanced && viewMode === "3d";
 
   // Allow Phase 5 Skills Explorer to jump straight to a verified project.
   useEffect(() => {
-    if (!isDark) return;
+    if (!isEnhanced) return;
     return subscribeSkillsExplorerEvents((detail) => {
       if (detail.type !== "navigate-project" || !detail.projectId) return;
       const target = projects.find((p) => p.id === detail.projectId);
@@ -51,7 +60,7 @@ export function Projects() {
       );
       setSelectedProjectId(target.id);
     });
-  }, [isDark]);
+  }, [isEnhanced]);
 
   return (
     <section id="projects" className="relative py-24 px-6 overflow-x-clip">
@@ -96,7 +105,7 @@ export function Projects() {
             ))}
           </div>
 
-          {isDark && (
+          {isEnhanced && (
             <div
               role="group"
               aria-label="Projects view mode"

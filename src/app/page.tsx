@@ -1,6 +1,11 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import {
+  ExperienceModeProvider,
+  useExperienceModeContext,
+} from "@/components/providers/ExperienceModeProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
@@ -20,19 +25,24 @@ import { Contact } from "@/components/sections/Contact";
 import { CyberpunkDataBar } from "@/components/sections/CyberpunkDataBar";
 import { CyberpunkServicesGrid } from "@/components/sections/CyberpunkServicesGrid";
 import { CyberpunkCTA } from "@/components/sections/CyberpunkCTA";
-import { CyberNetwork } from "@/components/three/cyber-network/CyberNetwork";
 import { useThemeContext } from "@/components/providers/ThemeProvider";
+
+// Truly optional: heavy Three.js cyber network chunk only loads when 3D Mode is enabled.
+const CyberNetwork = dynamic(
+  () => import("@/components/three/cyber-network/CyberNetwork").then((m) => m.CyberNetwork),
+  { ssr: false }
+);
 
 function PageContent() {
   const { theme } = useThemeContext();
+  const { is3DActive, transitionState } = useExperienceModeContext();
   const isCyberpunk = theme === "cyberpunk";
-  const isDark = theme === "dark";
 
   return (
     <>
       <LoadingScreen />
       <ScrollProgress />
-      <CyberNetwork enabled={isDark} />
+      {is3DActive && <CyberNetwork enabled={is3DActive} />}
       <LiquidGlassCursor enabled={theme === "liquid-glass"} />
       <CurioCursor enabled={theme === "colobus"} />
       <ScanlineOverlay />
@@ -40,7 +50,12 @@ function PageContent() {
         Skip to main content
       </a>
       <Navbar />
-      <main id="main-content" className="relative z-[1]">
+      <main
+        id="main-content"
+        className="relative z-[1]"
+        data-experience-mode={is3DActive ? "3d" : "classic"}
+        data-experience-transition={transitionState}
+      >
         <Hero />
         {isCyberpunk && <CyberpunkDataBar />}
         <About />
@@ -64,7 +79,9 @@ function PageContent() {
 export default function Home() {
   return (
     <ThemeProvider>
-      <PageContent />
+      <ExperienceModeProvider>
+        <PageContent />
+      </ExperienceModeProvider>
     </ThemeProvider>
   );
 }

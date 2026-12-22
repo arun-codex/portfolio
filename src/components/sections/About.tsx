@@ -1,14 +1,19 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { fadeInLeft, fadeInRight, staggerContainer } from "@/lib/animations";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { personal, brandTagline, stats } from "@/data/personal";
-import { useThemeContext } from "@/components/providers/ThemeProvider";
-import { CyberIdCard } from "@/components/three/id-card/CyberIdCard";
+import { useExperienceMode } from "@/hooks/useExperienceMode";
 import { Target, BookOpen, Shield } from "lucide-react";
+
+const CyberIdCard = dynamic(
+  () => import("@/components/three/id-card/CyberIdCard").then((m) => m.CyberIdCard),
+  { ssr: false }
+);
 
 function AnimatedCounter({ value, label }: { value: number; label: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -51,8 +56,8 @@ function AnimatedCounter({ value, label }: { value: number; label: string }) {
 }
 
 export function About() {
-  const { theme } = useThemeContext();
-  const showIdCard = theme === "dark";
+  const { is3DActive } = useExperienceMode();
+  const showIdCard = is3DActive;
 
   return (
     <section id="about" className="relative py-24 px-6 overflow-x-clip">
