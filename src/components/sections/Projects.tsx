@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Box, LayoutGrid } from "lucide-react";
 import { staggerContainer, fadeInUp } from "@/lib/animations";
@@ -9,6 +9,7 @@ import { ProjectCard } from "@/components/ui/ProjectCard";
 import { useThemeContext } from "@/components/providers/ThemeProvider";
 import { ProjectShowcase } from "@/components/three/project-showcase/ProjectShowcase";
 import type { ShowcaseViewMode } from "@/components/three/project-showcase/types";
+import { subscribeSkillsExplorerEvents } from "@/components/three/shared/interactionEvents";
 import { projects, projectCategories, type ProjectCategory } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
@@ -37,6 +38,20 @@ export function Projects() {
   }, [filteredProjects, selectedProjectId]);
 
   const show3DShowcase = isDark && viewMode === "3d";
+
+  // Allow Phase 5 Skills Explorer to jump straight to a verified project.
+  useEffect(() => {
+    if (!isDark) return;
+    return subscribeSkillsExplorerEvents((detail) => {
+      if (detail.type !== "navigate-project" || !detail.projectId) return;
+      const target = projects.find((p) => p.id === detail.projectId);
+      if (!target) return;
+      setActiveFilter((prev) =>
+        prev === "All" || prev === target.category ? prev : "All"
+      );
+      setSelectedProjectId(target.id);
+    });
+  }, [isDark]);
 
   return (
     <section id="projects" className="relative py-24 px-6 overflow-x-clip">

@@ -5,13 +5,14 @@ import {
   subscribeCyberRingEvents,
   subscribeIdCardEvents,
   subscribeProjectShowcaseEvents,
+  subscribeSkillsExplorerEvents,
 } from "../shared/interactionEvents";
 import type { AdaptiveQualityLevel } from "../shared/performance";
 import { NetworkEngine } from "./NetworkEngine";
 import type { NetworkPerformanceState, NetworkStats, NetworkVisualState } from "./types";
 
 const INTERACTIVE_SELECTOR =
-  "a, button, input, textarea, select, label, [role='button'], [role='dialog'], [role='menu'], [data-cyber-rings], [data-cyber-id-card], [data-project-showcase], header, nav, footer, .glass";
+  "a, button, input, textarea, select, label, [role='button'], [role='dialog'], [role='menu'], [data-cyber-rings], [data-cyber-id-card], [data-project-showcase], [data-skills-explorer], header, nav, footer, .glass";
 
 interface CyberNetworkCanvasProps {
   perf: NetworkPerformanceState;
@@ -196,6 +197,16 @@ export function CyberNetworkCanvas({
       }
     });
 
+    // Optional decoupled synchronization with Phase 5 3D skills explorer
+    const unsubscribeSkills = subscribeSkillsExplorerEvents((detail) => {
+      if (detail.type === "skill-select") {
+        const cx = detail.screenX ?? window.innerWidth * 0.42;
+        const cy = detail.screenY ?? window.innerHeight * 0.5;
+        engine.triggerRippleAtScreen(cx, cy, true);
+        callbacksRef.current.onSyncEvent();
+      }
+    });
+
     window.addEventListener("resize", onResize, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -209,6 +220,7 @@ export function CyberNetworkCanvas({
       unsubscribeRings();
       unsubscribeIdCard();
       unsubscribeShowcase();
+      unsubscribeSkills();
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onPointerMove);
