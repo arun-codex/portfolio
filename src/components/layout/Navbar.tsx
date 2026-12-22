@@ -6,6 +6,7 @@ import { navbarVariants, mobileMenuVariants } from "@/lib/animations";
 import { useLiquidRefraction } from "@/hooks/useLiquidRefraction";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { useThemeContext } from "@/components/providers/ThemeProvider";
+import { ThreeDModeButton } from "@/components/ui/ThreeDModeButton";
 import { navLinks, personal } from "@/data/personal";
 import { cn } from "@/lib/utils";
 import { ScrambleText } from "@/components/ui/ScrambleText";
@@ -817,10 +818,13 @@ export function Navbar() {
               onClose={() => setIsThemeMenuOpen(false)}
             />
           )}
+
+          {/* Optional 3D Mode button — Arun Dark only */}
+          {mounted && theme === "dark" && <ThreeDModeButton />}
         </div>
 
         {/* Mobile Controls */}
-        <div className="portfolio-mobile-controls flex md:hidden items-center gap-2">
+        <div className="portfolio-mobile-controls flex md:hidden items-center gap-1.5">
           {mounted && (
             <ThemeMenuControl
               theme={theme}
@@ -831,6 +835,7 @@ export function Navbar() {
               onClose={() => setIsThemeMenuOpen(false)}
             />
           )}
+          {mounted && theme === "dark" && <ThreeDModeButton compact />}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="p-2 rounded-[var(--radius-sm)]"
