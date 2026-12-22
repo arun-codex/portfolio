@@ -33,7 +33,7 @@ export function SectionHeading({
       <span
         data-section-kicker={subtitle ? "redundant" : "primary"}
         className="inline-block font-mono text-sm font-medium tracking-wider uppercase mb-3"
-        style={{ color: "var(--accent-primary)" }}
+        style={{ color: "var(--accent-text, var(--accent-primary))" }}
       >
         {title}
       </span>

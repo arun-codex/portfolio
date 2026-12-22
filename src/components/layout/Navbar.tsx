@@ -6,6 +6,7 @@ import { navbarVariants, mobileMenuVariants } from "@/lib/animations";
 import { useLiquidRefraction } from "@/hooks/useLiquidRefraction";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { useThemeContext } from "@/components/providers/ThemeProvider";
+import { ThreeDModeButton } from "@/components/ui/ThreeDModeButton";
 import { navLinks, personal } from "@/data/personal";
 import { cn } from "@/lib/utils";
 import { ScrambleText } from "@/components/ui/ScrambleText";
@@ -57,19 +58,26 @@ function ThemeMenuControl({
   const terminalIframeRef = useRef<HTMLIFrameElement | null>(null);
 
   useEffect(() => {
-    const savedMode = window.localStorage.getItem("arun-terminal-mode");
-    if (savedMode === "light" || savedMode === "dark") {
-      setTerminalMode(savedMode);
-    }
-    const savedTerminalActive = window.localStorage.getItem("arun-terminal-active");
-    if (savedTerminalActive === "true") {
-      setShowMithleshSite(true);
-    } else {
-      const savedScroll = Number(window.sessionStorage.getItem("arun-main-scroll-y") || "0");
-      if (savedScroll > 0) {
-        requestAnimationFrame(() => window.scrollTo(0, savedScroll));
+    const raf = requestAnimationFrame(() => {
+      try {
+        const savedMode = window.localStorage.getItem("arun-terminal-mode");
+        if (savedMode === "light" || savedMode === "dark") {
+          setTerminalMode(savedMode);
+        }
+        const savedTerminalActive = window.localStorage.getItem("arun-terminal-active");
+        if (savedTerminalActive === "true") {
+          setShowMithleshSite(true);
+        } else {
+          const savedScroll = Number(window.sessionStorage.getItem("arun-main-scroll-y") || "0");
+          if (savedScroll > 0) {
+            window.scrollTo(0, savedScroll);
+          }
+        }
+      } catch {
+        // Storage may be blocked by privacy settings. Keep safe in-memory defaults.
       }
-    }
+    });
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   useEffect(() => {
@@ -131,10 +139,13 @@ function ThemeMenuControl({
   };
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(WINTER_MODE_STORAGE_KEY);
-    if (saved !== null) {
-      setWinterMode(saved === "true");
-    }
+    const raf = requestAnimationFrame(() => {
+      const saved = window.localStorage.getItem(WINTER_MODE_STORAGE_KEY);
+      if (saved !== null) {
+        setWinterMode(saved === "true");
+      }
+    });
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   const toggleWinterMode = () => {
@@ -792,7 +803,7 @@ export function Navbar() {
               style={{
                 color:
                   activeId === link.href.replace("#", "")
-                    ? "var(--accent-primary)"
+                    ? "var(--accent-text)"
                     : "var(--text-secondary)",
               }}
             >
@@ -811,10 +822,13 @@ export function Navbar() {
               onClose={() => setIsThemeMenuOpen(false)}
             />
           )}
+
+          {/* Optional 3D Mode button — Arun Dark only */}
+          {mounted && theme === "dark" && <ThreeDModeButton />}
         </div>
 
         {/* Mobile Controls */}
-        <div className="portfolio-mobile-controls flex md:hidden items-center gap-2">
+        <div className="portfolio-mobile-controls flex md:hidden items-center gap-1.5">
           {mounted && (
             <ThemeMenuControl
               theme={theme}
@@ -825,6 +839,7 @@ export function Navbar() {
               onClose={() => setIsThemeMenuOpen(false)}
             />
           )}
+          {mounted && theme === "dark" && <ThreeDModeButton compact />}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="p-2 rounded-[var(--radius-sm)]"
@@ -881,7 +896,7 @@ export function Navbar() {
                   style={{
                     color:
                       activeId === link.href.replace("#", "")
-                        ? "var(--accent-primary)"
+                        ? "var(--accent-text)"
                         : "var(--text-secondary)",
                   }}
                 >

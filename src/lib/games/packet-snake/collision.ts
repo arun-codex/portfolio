@@ -1,7 +1,8 @@
-import { GRID_SIZE } from "./constants";
 import type { GameMode, Point } from "./types";
 
 export function isOutOfBounds(_point: Point, _mode: GameMode): boolean {
+  void _point;
+  void _mode;
   return false;
 }
 

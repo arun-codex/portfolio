@@ -76,7 +76,7 @@ export function CertCard({ cert, index }: CertCardProps) {
           />
           <span
             className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium"
-            style={{ color: "var(--accent-secondary)" }}
+            style={{ color: "#0E7490" }}
           >
             <ExternalLink size={12} />
             View full certificate

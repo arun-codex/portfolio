@@ -25,7 +25,6 @@ import type {
   LiveSourceAdapter,
   LiveSourceFetchResult,
   LinkedInSourceSnapshot,
-  LinkedInProfile,
 } from "../types";
 
 /* ── Config ──────────────────────────────────────────────────────────────── */

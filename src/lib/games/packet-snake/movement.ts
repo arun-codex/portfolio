@@ -13,6 +13,7 @@ export function isValidDirectionChange(current: Direction, next: Direction): boo
 }
 
 export function getNextHead(head: Point, direction: Direction, _mode: GameMode): Point {
+  void _mode;
   let { x, y } = head;
   if (direction === "UP") y -= 1;
   else if (direction === "DOWN") y += 1;

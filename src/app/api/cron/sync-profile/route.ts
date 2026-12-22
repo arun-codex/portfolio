@@ -27,12 +27,18 @@ export async function GET(request: Request) {
     return NextResponse.json({ status: "skipped", reason: "live_profile_disabled" });
   }
 
-  const results: Record<string, any> = {};
+  type SyncSourceResult = {
+    status: string;
+    activitiesCount?: number;
+    durationMs?: number;
+    error?: string;
+  };
+  const results: Partial<Record<LiveSourceName, SyncSourceResult>> = {};
   let hasErrors = false;
 
   // 2. Revalidate all configured sources
   const sourcesToSync = Object.entries(config.sources)
-    .filter(([_, s]) => s.enabled)
+    .filter(([, s]) => s.enabled)
     .map(([name]) => name as LiveSourceName);
 
   if (sourcesToSync.length === 0) {

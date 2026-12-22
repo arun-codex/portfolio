@@ -20,12 +20,21 @@ const COLUMN_WIDTH = 4;
 export function SnowEffect() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [enabled, setEnabled] = useState(true);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(WINTER_MODE_STORAGE_KEY);
-    if (saved !== null) {
-      setEnabled(saved === "true");
-    }
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const raf = requestAnimationFrame(() => {
+      try {
+        const saved = window.localStorage.getItem(WINTER_MODE_STORAGE_KEY);
+        if (saved !== null) {
+          setEnabled(saved === "true");
+        }
+      } catch {
+        // Storage may be blocked by privacy settings. Keep snow enabled by default.
+      }
+      setReducedMotion(mq.matches);
+    });
 
     const handleWinterModeChange = (event: Event) => {
       const customEvent = event as CustomEvent<boolean>;
@@ -40,20 +49,24 @@ export function SnowEffect() {
       }
     };
 
+    const handleMotionChange = (event: MediaQueryListEvent) => {
+      setReducedMotion(event.matches);
+    };
+
     window.addEventListener(WINTER_MODE_EVENT, handleWinterModeChange);
     window.addEventListener("storage", handleStorage);
+    mq.addEventListener?.("change", handleMotionChange);
 
     return () => {
+      cancelAnimationFrame(raf);
       window.removeEventListener(WINTER_MODE_EVENT, handleWinterModeChange);
       window.removeEventListener("storage", handleStorage);
+      mq.removeEventListener?.("change", handleMotionChange);
     };
   }, []);
 
   useEffect(() => {
-    if (!enabled) return;
-
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mediaQuery.matches) return;
+    if (!enabled || reducedMotion) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -61,12 +74,23 @@ export function SnowEffect() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
+    let isPageVisible = !document.hidden;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
     let cols = Math.ceil(width / COLUMN_WIDTH) + 1;
     let accumulation = new Float32Array(cols);
     const maxAccumulation = () => Math.min(72, height * 0.1);
+
+    let snowGradient: CanvasGradient | null = null;
+    const rebuildGradient = () => {
+      const maxSnow = maxAccumulation();
+      const grad = ctx.createLinearGradient(0, height - maxSnow, 0, height);
+      grad.addColorStop(0, "rgba(255, 255, 255, 0.85)");
+      grad.addColorStop(1, "rgba(226, 232, 240, 0.95)");
+      snowGradient = grad;
+    };
+    rebuildGradient();
 
     const flakeCount = Math.min(100, Math.floor((width * height) / 14000));
     const flakes: SnowflakeParticle[] = Array.from({ length: flakeCount }, () => ({
@@ -88,12 +112,16 @@ export function SnowEffect() {
       nextAccumulation.set(accumulation.subarray(0, Math.min(cols, newCols)));
       cols = newCols;
       accumulation = nextAccumulation;
+      rebuildGradient();
     };
-
-    window.addEventListener("resize", handleResize);
 
     let tick = 0;
     const render = () => {
+      if (!isPageVisible) {
+        animationFrameId = 0;
+        return;
+      }
+
       tick += 0.015;
       ctx.clearRect(0, 0, width, height);
 
@@ -114,13 +142,12 @@ export function SnowEffect() {
 
         if (flake.y + flake.radius >= groundY) {
           const deposit = flake.radius * 0.45;
-          const cap = maxSnow;
-          accumulation[col] = Math.min(cap, accumulation[col] + deposit);
+          accumulation[col] = Math.min(maxSnow, accumulation[col] + deposit);
           if (col > 0) {
-            accumulation[col - 1] = Math.min(cap, accumulation[col - 1] + deposit * 0.6);
+            accumulation[col - 1] = Math.min(maxSnow, accumulation[col - 1] + deposit * 0.6);
           }
           if (col < cols - 1) {
-            accumulation[col + 1] = Math.min(cap, accumulation[col + 1] + deposit * 0.6);
+            accumulation[col + 1] = Math.min(maxSnow, accumulation[col + 1] + deposit * 0.6);
           }
 
           flake.y = -flake.radius;
@@ -133,7 +160,7 @@ export function SnowEffect() {
         ctx.fill();
       }
 
-      // Draw accumulated snowbank along the bottom
+      // Draw accumulated snowbank along the bottom using cached gradient
       ctx.beginPath();
       ctx.moveTo(0, height);
       for (let i = 0; i < cols; i++) {
@@ -144,24 +171,39 @@ export function SnowEffect() {
       ctx.lineTo(width, height);
       ctx.closePath();
 
-      const gradient = ctx.createLinearGradient(0, height - maxSnow, 0, height);
-      gradient.addColorStop(0, "rgba(255, 255, 255, 0.85)");
-      gradient.addColorStop(1, "rgba(226, 232, 240, 0.95)");
-      ctx.fillStyle = gradient;
+      ctx.fillStyle = snowGradient ?? "rgba(241, 245, 249, 0.9)";
       ctx.fill();
 
       animationFrameId = requestAnimationFrame(render);
     };
 
-    animationFrameId = requestAnimationFrame(render);
+    const handleVisibilityChange = () => {
+      isPageVisible = !document.hidden;
+      if (isPageVisible && animationFrameId === 0) {
+        animationFrameId = requestAnimationFrame(render);
+      } else if (!isPageVisible && animationFrameId !== 0) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = 0;
+      }
+    };
+
+    window.addEventListener("resize", handleResize, { passive: true });
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    if (isPageVisible) {
+      animationFrameId = requestAnimationFrame(render);
+    }
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId !== 0) {
+        cancelAnimationFrame(animationFrameId);
+      }
       window.removeEventListener("resize", handleResize);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
-  }, [enabled]);
+  }, [enabled, reducedMotion]);
 
-  if (!enabled) return null;
+  if (!enabled || reducedMotion) return null;
 
   return (
     <canvas

@@ -26,6 +26,15 @@ export function TerminalWindow({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const termRef = useRef<XTermType | null>(null);
   const fitRef = useRef<FitAddonType | null>(null);
+  const onInputRef = useRef(onInput);
+  const onReadyRef = useRef(onTerminalReady);
+  const initialFontSizeRef = useRef(fontSize);
+  const initialThemeKeyRef = useRef(themeKey);
+
+  useEffect(() => {
+    onInputRef.current = onInput;
+    onReadyRef.current = onTerminalReady;
+  }, [onInput, onTerminalReady]);
 
   useEffect(() => {
     let disposed = false;
@@ -43,10 +52,10 @@ export function TerminalWindow({
 
       const term = new Terminal({
         cursorBlink: true,
-        fontSize,
+        fontSize: initialFontSizeRef.current,
         fontFamily: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
         scrollback: 2000,
-        theme: TERMINAL_THEMES[themeKey] ?? TERMINAL_THEMES.dark,
+        theme: TERMINAL_THEMES[initialThemeKeyRef.current] ?? TERMINAL_THEMES.dark,
         allowProposedApi: true,
       });
 
@@ -67,13 +76,13 @@ export function TerminalWindow({
       }
 
       term.onData((data) => {
-        onInput(data);
+        onInputRef.current(data);
       });
 
       termRef.current = term;
       fitRef.current = fitAddon;
 
-      onTerminalReady({
+      onReadyRef.current({
         write: (data: string) => term.write(data),
         clear: () => term.clear(),
         focus: () => term.focus(),

@@ -22,7 +22,15 @@ export async function GET() {
   try {
     const snapshot = await getLiveProfileSnapshot();
 
-    const sourcesHealth: Record<string, any> = {};
+    interface SourceHealthEntry {
+      enabled: boolean;
+      status: string;
+      lastSyncedAt: string | null;
+      itemCount: number;
+      error: string | null;
+      metadata: Record<string, unknown>;
+    }
+    const sourcesHealth: Partial<Record<LiveSourceName, SourceHealthEntry>> = {};
 
     for (const [name, sourceData] of Object.entries(snapshot.sources)) {
       const sourceName = name as LiveSourceName;
