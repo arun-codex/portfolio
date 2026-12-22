@@ -123,3 +123,50 @@ export function subscribeProjectShowcaseEvents(
   window.addEventListener(PROJECT_SHOWCASE_EVENT_NAME, listener);
   return () => window.removeEventListener(PROJECT_SHOWCASE_EVENT_NAME, listener);
 }
+
+export type SkillsExplorerEventType =
+  | "skill-hover"
+  | "skill-select"
+  | "category-change"
+  | "navigate-project";
+
+export interface SkillsExplorerEventDetail {
+  type: SkillsExplorerEventType;
+  skillName?: string;
+  category?: string;
+  projectId?: string;
+  screenX?: number;
+  screenY?: number;
+  timestamp: number;
+}
+
+export const SKILLS_EXPLORER_EVENT_NAME = "arunx:skills-explorer";
+
+export function emitSkillsExplorerEvent(
+  type: SkillsExplorerEventType,
+  payload?: Omit<SkillsExplorerEventDetail, "type" | "timestamp">
+): void {
+  if (typeof window === "undefined") return;
+  const detail: SkillsExplorerEventDetail = {
+    type,
+    ...payload,
+    timestamp: performance.now(),
+  };
+  window.dispatchEvent(
+    new CustomEvent<SkillsExplorerEventDetail>(SKILLS_EXPLORER_EVENT_NAME, { detail })
+  );
+}
+
+export function subscribeSkillsExplorerEvents(
+  handler: (detail: SkillsExplorerEventDetail) => void
+): () => void {
+  if (typeof window === "undefined") return () => {};
+  const listener = (event: Event) => {
+    const custom = event as CustomEvent<SkillsExplorerEventDetail>;
+    if (custom.detail && typeof custom.detail.type === "string") {
+      handler(custom.detail);
+    }
+  };
+  window.addEventListener(SKILLS_EXPLORER_EVENT_NAME, listener);
+  return () => window.removeEventListener(SKILLS_EXPLORER_EVENT_NAME, listener);
+}
