@@ -170,6 +170,7 @@ export function Hero() {
                     alt={`Profile photo of ${personal.name}`}
                     width={320}
                     height={320}
+                    sizes="(max-width: 640px) 256px, (max-width: 1024px) 288px, 320px"
                     className="w-full h-full object-cover rounded-full"
                     priority
                   />
