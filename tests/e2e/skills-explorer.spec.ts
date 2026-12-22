@@ -23,6 +23,12 @@ test.beforeAll(() => {
   fs.mkdirSync(SHOT_DIR, { recursive: true });
 });
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    window.localStorage.setItem("arunx-experience-mode-v1", "3d");
+  });
+});
+
 test.describe("Phase 5: Interactive 3D Skills Explorer", () => {
   test("renders 3D sphere, drags, selects skills, syncs to Projects laptop, filters, searches, and toggles Grid View", async ({
     page,

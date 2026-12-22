@@ -23,6 +23,12 @@ test.beforeAll(() => {
   fs.mkdirSync(SHOT_DIR, { recursive: true });
 });
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    window.localStorage.setItem("arunx-experience-mode-v1", "3d");
+  });
+});
+
 test.describe("Phase 2: Interactive 3D Cyber Network Background", () => {
   test("initializes network, syncs with Phase 1 rings, handles click ripples & button safety, and captures screenshots", async ({
     page,

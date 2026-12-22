@@ -23,6 +23,12 @@ test.beforeAll(() => {
   fs.mkdirSync(SHOT_DIR, { recursive: true });
 });
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    window.localStorage.setItem("arunx-experience-mode-v1", "3d");
+  });
+});
+
 test.describe("Phase 4: Interactive 3D Project Showcase", () => {
   test("renders 3D laptop showcase, rotates, switches categories/projects, opens preview, and toggles Grid View", async ({
     page,

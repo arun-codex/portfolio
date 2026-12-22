@@ -23,6 +23,12 @@ test.beforeAll(() => {
   fs.mkdirSync(SHOT_DIR, { recursive: true });
 });
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    window.localStorage.setItem("arunx-experience-mode-v1", "3d");
+  });
+});
+
 test.describe("Phase 3: Physics-Based Draggable 3D ID Card", () => {
   test("renders 3D ID card in About section, supports drag/release, flip, reset, and captures screenshots", async ({
     page,

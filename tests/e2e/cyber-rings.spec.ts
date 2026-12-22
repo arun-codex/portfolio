@@ -23,6 +23,12 @@ test.beforeAll(() => {
   fs.mkdirSync(SHOT_DIR, { recursive: true });
 });
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    window.localStorage.setItem("arunx-experience-mode-v1", "3d");
+  });
+});
+
 test.describe("Phase 1: Interactive 3D Cyber Rings", () => {
   test("renders real WebGL rings, handles hover scan & click expansion, and captures screenshots", async ({
     page,
