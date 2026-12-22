@@ -37,8 +37,16 @@ export function ProjectShowcase({
 
   const [canvasReady, setCanvasReady] = useState(false);
   const [contextLost, setContextLost] = useState(false);
+  const [hasActivated, setHasActivated] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [stats, setStats] = useState<ShowcaseStats | null>(null);
+
+  // Mount once scrolled near Projects; stay suspended offscreen instead of recreating WebGL on every scroll.
+  useEffect(() => {
+    if (!perf.isInViewport || hasActivated) return;
+    const raf = requestAnimationFrame(() => setHasActivated(true));
+    return () => cancelAnimationFrame(raf);
+  }, [hasActivated, perf.isInViewport]);
 
   const selectedIndex = useMemo(() => {
     const idx = projects.findIndex((p) => p.id === selectedId);
@@ -131,7 +139,7 @@ export function ProjectShowcase({
 
   const shouldUseWebGL =
     perf.ready &&
-    perf.isInViewport &&
+    (hasActivated || perf.isInViewport) &&
     perf.webglSupported &&
     !perf.reducedMotion &&
     perf.quality !== "static" &&

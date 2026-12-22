@@ -1,32 +1,14 @@
 "use client";
 
 import { useEffect, useState, type RefObject } from "react";
+import { prefersReducedMotion } from "../shared/motionPreferences";
+import {
+  detectWebGLSupport,
+  getViewportTier,
+  isLowPowerDevice,
+} from "../shared/performance";
 import { TIER_SETTINGS } from "./constants";
 import type { PerformanceSettings, PerformanceTier } from "./types";
-
-function getTierForWidth(width: number): PerformanceTier {
-  if (width >= 1280) return "desktop";
-  if (width >= 1024) return "laptop";
-  if (width >= 768) return "tablet";
-  return "mobile";
-}
-
-function detectWebGLSupport(): boolean {
-  if (typeof window === "undefined") return false;
-  try {
-    const canvas = document.createElement("canvas");
-    const gl =
-      canvas.getContext("webgl2", { failIfMajorPerformanceCaveat: false }) ||
-      canvas.getContext("webgl", { failIfMajorPerformanceCaveat: false }) ||
-      canvas.getContext("experimental-webgl");
-    if (!gl) return false;
-    const ext = (gl as WebGLRenderingContext).getExtension("WEBGL_lose_context");
-    if (ext) ext.loseContext();
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 export function usePerformanceMode(
   containerRef: RefObject<HTMLElement | null>
@@ -47,36 +29,36 @@ export function usePerformanceMode(
   const [isInViewport, setIsInViewport] = useState(true);
 
   useEffect(() => {
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const nav = navigator as Navigator & { deviceMemory?: number };
+    const motionQuery =
+      typeof window.matchMedia === "function"
+        ? window.matchMedia("(prefers-reduced-motion: reduce)")
+        : null;
 
     const rafId = requestAnimationFrame(() => {
-      const cores = typeof nav.hardwareConcurrency === "number" ? nav.hardwareConcurrency : 4;
-      const mem = typeof nav.deviceMemory === "number" ? nav.deviceMemory : 8;
       setEnv({
-        tier: getTierForWidth(window.innerWidth),
-        reducedMotion: motionQuery.matches,
+        tier: getViewportTier(window.innerWidth),
+        reducedMotion: prefersReducedMotion(),
         webglSupported: detectWebGLSupport(),
         isPageVisible: !document.hidden,
-        lowPower: cores <= 2 || mem <= 2,
+        lowPower: isLowPowerDevice(),
       });
     });
 
     const updateTier = () =>
-      setEnv((prev) => ({ ...prev, tier: getTierForWidth(window.innerWidth) }));
+      setEnv((prev) => ({ ...prev, tier: getViewportTier(window.innerWidth) }));
     const updateMotion = () =>
-      setEnv((prev) => ({ ...prev, reducedMotion: motionQuery.matches }));
+      setEnv((prev) => ({ ...prev, reducedMotion: Boolean(motionQuery?.matches) }));
     const onVisibility = () =>
       setEnv((prev) => ({ ...prev, isPageVisible: !document.hidden }));
 
     window.addEventListener("resize", updateTier, { passive: true });
-    motionQuery.addEventListener?.("change", updateMotion);
+    motionQuery?.addEventListener?.("change", updateMotion);
     document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", updateTier);
-      motionQuery.removeEventListener?.("change", updateMotion);
+      motionQuery?.removeEventListener?.("change", updateMotion);
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);

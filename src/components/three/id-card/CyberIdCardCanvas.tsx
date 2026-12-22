@@ -429,12 +429,11 @@ export const CyberIdCardCanvas = forwardRef<CyberIdCardCanvasHandle, CyberIdCard
         if (!wasSleeping || needsRender) {
           renderSnapshot(snap);
           needsRender = false;
-        }
-
-        statsTimer += dt;
-        if (statsTimer >= 0.75) {
-          statsTimer = 0;
-          callbacksRef.current.onStats(collectStats());
+          statsTimer += dt;
+          if (statsTimer >= 0.75) {
+            statsTimer = 0;
+            callbacksRef.current.onStats(collectStats());
+          }
         }
       };
       rafId = requestAnimationFrame(loop);

@@ -17,21 +17,33 @@ export function isLowPowerDevice(): boolean {
   return cores <= 2 || mem <= 2;
 }
 
+let cachedWebGLSupport: boolean | null = null;
+
 export function detectWebGLSupport(): boolean {
   if (typeof window === "undefined") return false;
+  if (cachedWebGLSupport !== null) return cachedWebGLSupport;
   try {
     const canvas = document.createElement("canvas");
     const gl =
       canvas.getContext("webgl2", { failIfMajorPerformanceCaveat: false }) ||
       canvas.getContext("webgl", { failIfMajorPerformanceCaveat: false }) ||
       canvas.getContext("experimental-webgl");
-    if (!gl) return false;
+    if (!gl) {
+      cachedWebGLSupport = false;
+      return false;
+    }
     const ext = (gl as WebGLRenderingContext).getExtension("WEBGL_lose_context");
     if (ext) ext.loseContext();
+    cachedWebGLSupport = true;
     return true;
   } catch {
+    cachedWebGLSupport = false;
     return false;
   }
+}
+
+export function resetWebGLSupportCache(): void {
+  cachedWebGLSupport = null;
 }
 
 const QUALITY_ORDER: readonly AdaptiveQualityLevel[] = ["high", "medium", "low"];

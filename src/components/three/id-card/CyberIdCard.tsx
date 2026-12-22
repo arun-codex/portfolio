@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CardControls } from "./CardControls";
 import type { CyberIdCardCanvasHandle } from "./CyberIdCardCanvas";
 import { CyberIdCardFallback } from "./CyberIdCardFallback";
@@ -24,9 +24,17 @@ export function CyberIdCard({ enabled }: CyberIdCardProps) {
   const perf = useCardPerformance(containerRef);
   const [canvasReady, setCanvasReady] = useState(false);
   const [contextLost, setContextLost] = useState(false);
+  const [hasActivated, setHasActivated] = useState(false);
   const [isFlipped, setIsFlipped] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [stats, setStats] = useState<CardStats | null>(null);
+
+  // Mount once scrolled near About; stay suspended offscreen rather than recreating WebGL on every scroll.
+  useEffect(() => {
+    if (!perf.isInViewport || hasActivated) return;
+    const raf = requestAnimationFrame(() => setHasActivated(true));
+    return () => cancelAnimationFrame(raf);
+  }, [hasActivated, perf.isInViewport]);
 
   const handleReady = useCallback((initialStats: CardStats) => {
     setStats(initialStats);
@@ -79,7 +87,7 @@ export function CyberIdCard({ enabled }: CyberIdCardProps) {
 
   const shouldUseWebGL =
     perf.ready &&
-    perf.isInViewport &&
+    (hasActivated || perf.isInViewport) &&
     perf.webglSupported &&
     !perf.reducedMotion &&
     perf.quality !== "static" &&
