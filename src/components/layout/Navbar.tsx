@@ -59,18 +59,22 @@ function ThemeMenuControl({
 
   useEffect(() => {
     const raf = requestAnimationFrame(() => {
-      const savedMode = window.localStorage.getItem("arun-terminal-mode");
-      if (savedMode === "light" || savedMode === "dark") {
-        setTerminalMode(savedMode);
-      }
-      const savedTerminalActive = window.localStorage.getItem("arun-terminal-active");
-      if (savedTerminalActive === "true") {
-        setShowMithleshSite(true);
-      } else {
-        const savedScroll = Number(window.sessionStorage.getItem("arun-main-scroll-y") || "0");
-        if (savedScroll > 0) {
-          window.scrollTo(0, savedScroll);
+      try {
+        const savedMode = window.localStorage.getItem("arun-terminal-mode");
+        if (savedMode === "light" || savedMode === "dark") {
+          setTerminalMode(savedMode);
         }
+        const savedTerminalActive = window.localStorage.getItem("arun-terminal-active");
+        if (savedTerminalActive === "true") {
+          setShowMithleshSite(true);
+        } else {
+          const savedScroll = Number(window.sessionStorage.getItem("arun-main-scroll-y") || "0");
+          if (savedScroll > 0) {
+            window.scrollTo(0, savedScroll);
+          }
+        }
+      } catch {
+        // Storage may be blocked by privacy settings. Keep safe in-memory defaults.
       }
     });
     return () => cancelAnimationFrame(raf);
@@ -799,7 +803,7 @@ export function Navbar() {
               style={{
                 color:
                   activeId === link.href.replace("#", "")
-                    ? "var(--accent-primary)"
+                    ? "var(--accent-text)"
                     : "var(--text-secondary)",
               }}
             >
@@ -892,7 +896,7 @@ export function Navbar() {
                   style={{
                     color:
                       activeId === link.href.replace("#", "")
-                        ? "var(--accent-primary)"
+                        ? "var(--accent-text)"
                         : "var(--text-secondary)",
                   }}
                 >

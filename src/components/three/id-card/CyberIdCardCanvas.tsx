@@ -23,6 +23,7 @@ export interface CyberIdCardCanvasHandle {
 interface CyberIdCardCanvasProps {
   perf: CardPerformanceState;
   initialQuality: Exclude<AdaptiveQualityLevel, "static">;
+  initialFlipped: boolean;
   onReady: (stats: CardStats) => void;
   onStats: (stats: CardStats) => void;
   onFlipChange: (isFlipped: boolean) => void;
@@ -32,12 +33,13 @@ interface CyberIdCardCanvasProps {
 
 export const CyberIdCardCanvas = forwardRef<CyberIdCardCanvasHandle, CyberIdCardCanvasProps>(
   function CyberIdCardCanvas(
-    { perf, initialQuality, onReady, onStats, onFlipChange, onDragChange, onContextLost },
+    { perf, initialQuality, initialFlipped, onReady, onStats, onFlipChange, onDragChange, onContextLost },
     ref
   ) {
     const hostRef = useRef<HTMLDivElement | null>(null);
     const physicsRef = useRef<CardPhysicsEngine | null>(null);
     const renderOneFrameRef = useRef<(() => void) | null>(null);
+    const initialFlippedRef = useRef(initialFlipped);
 
     const callbacksRef = useRef({
       onReady,
@@ -130,6 +132,7 @@ export const CyberIdCardCanvas = forwardRef<CyberIdCardCanvasHandle, CyberIdCard
 
       const physics = new CardPhysicsEngine({ strapSegments: preset.strapSegments });
       physics.applyInitialSwing(INTERACTION_CONFIG.initialSwingDeg);
+      if (initialFlippedRef.current) physics.toggleFlip();
       physicsRef.current = physics;
 
       const cardGroup = new THREE.Group();
@@ -201,12 +204,12 @@ export const CyberIdCardCanvas = forwardRef<CyberIdCardCanvasHandle, CyberIdCard
         camera.aspect = w / h;
 
         // Frame full hanging rig heroically with comfortable swing margin
-        const desiredHeight = 5.45;
-        const desiredWidth = 3.9;
+        const desiredHeight = 4.75;
+        const desiredWidth = 3.45;
         const fovRad = (camera.fov * Math.PI) / 180;
         const distH = desiredHeight / (2 * Math.tan(fovRad / 2));
         const distW = desiredWidth / (2 * Math.tan(fovRad / 2) * camera.aspect);
-        camera.position.set(0, -0.32, Math.max(7.2, distH, distW));
+        camera.position.set(0, -0.32, Math.max(6.8, distH, distW));
         camera.updateProjectionMatrix();
       };
       syncSize();

@@ -118,7 +118,7 @@ export function CyberIdCard({ enabled }: CyberIdCardProps) {
       data-cyber-id-card-draw-calls={stats?.drawCalls ?? 0}
     >
       {/* Reserved height avoids CLS while lazy-loading Three.js scene near About section */}
-      <div className="relative w-full max-w-[440px] h-[440px] sm:h-[500px] lg:h-[560px]">
+      <div className="relative w-full max-w-[520px] h-[460px] sm:h-[540px] lg:h-[600px]">
         {/* Static accessible fallback (instant paint, reduced motion, no-WebGL, or context loss) */}
         <div
           className="absolute inset-0 transition-opacity duration-400"
@@ -140,6 +140,7 @@ export function CyberIdCard({ enabled }: CyberIdCardProps) {
               ref={canvasRef}
               perf={perf}
               initialQuality={perf.quality}
+              initialFlipped={isFlipped}
               onReady={handleReady}
               onStats={handleStats}
               onFlipChange={setIsFlipped}

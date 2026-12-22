@@ -93,17 +93,17 @@ export const QUALITY_PRESETS: Record<
   }
 > = {
   high: {
-    dprCap: 1.75,
-    textureWidth: 1024,
-    textureHeight: 1620,
+    dprCap: 2,
+    textureWidth: 1536,
+    textureHeight: 2430,
     strapSegments: 12,
     bevelSegments: 4,
     curveSegments: 14,
   },
   medium: {
-    dprCap: 1.4,
-    textureWidth: 768,
-    textureHeight: 1215,
+    dprCap: 1.5,
+    textureWidth: 1024,
+    textureHeight: 1620,
     strapSegments: 10,
     bevelSegments: 3,
     curveSegments: 10,

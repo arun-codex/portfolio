@@ -25,9 +25,13 @@ export function SnowEffect() {
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const raf = requestAnimationFrame(() => {
-      const saved = window.localStorage.getItem(WINTER_MODE_STORAGE_KEY);
-      if (saved !== null) {
-        setEnabled(saved === "true");
+      try {
+        const saved = window.localStorage.getItem(WINTER_MODE_STORAGE_KEY);
+        if (saved !== null) {
+          setEnabled(saved === "true");
+        }
+      } catch {
+        // Storage may be blocked by privacy settings. Keep snow enabled by default.
       }
       setReducedMotion(mq.matches);
     });
