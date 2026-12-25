@@ -25,6 +25,8 @@ export function SkillCard({ name, icon, index, url }: SkillCardProps) {
       variants={fadeInUp}
       custom={index}
       whileHover={cardHover}
+      data-snow-surface="card"
+      data-snow-id={`skill-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
       className={`glass glass-hover rounded-[var(--radius-md)] p-5 flex items-center gap-4 ${url ? "cursor-pointer" : "cursor-default"}`}
       onClick={!url ? (e) => e.preventDefault() : undefined}
     >

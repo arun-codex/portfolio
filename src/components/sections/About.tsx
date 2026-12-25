@@ -148,7 +148,7 @@ export function About() {
                 </div>
               </div>
 
-              <GlassCard hover={false} glow>
+              <GlassCard hover={false} glow snowId="about-stats-3d">
                 <div className="grid grid-cols-3 gap-6">
                   {stats.map((stat) => (
                     <AnimatedCounter
@@ -160,7 +160,7 @@ export function About() {
                 </div>
               </GlassCard>
 
-              <GlassCard hover={false}>
+              <GlassCard hover={false} snowId="about-code-3d">
                 <p
                   className="text-sm font-mono leading-relaxed"
                   style={{ color: "var(--text-secondary)" }}
@@ -281,7 +281,7 @@ export function About() {
 
             {/* Stats & Code Card */}
             <motion.div variants={fadeInRight} className="space-y-6">
-              <GlassCard hover={false} glow>
+              <GlassCard hover={false} glow snowId="about-stats-3d">
                 <div className="grid grid-cols-3 gap-6">
                   {stats.map((stat) => (
                     <AnimatedCounter
@@ -293,7 +293,7 @@ export function About() {
                 </div>
               </GlassCard>
 
-              <GlassCard hover={false}>
+              <GlassCard hover={false} snowId="about-code-3d">
                 <p
                   className="text-sm font-mono leading-relaxed"
                   style={{ color: "var(--text-secondary)" }}

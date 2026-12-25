@@ -23,6 +23,8 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       whileHover={animateCard ? cardHover : undefined}
       whileTap={animateCard ? cardTap : undefined}
       layout
+      data-snow-surface="card"
+      data-snow-id={`project-${project.id}`}
       className="glass rounded-[var(--radius-lg)] overflow-hidden group"
     >
       {/* Project Image */}

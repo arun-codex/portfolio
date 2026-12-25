@@ -17,6 +17,8 @@ export function CertCard({ cert, index }: CertCardProps) {
       variants={fadeInUp}
       custom={index}
       whileHover={cardHover}
+      data-snow-surface="card"
+      data-snow-id={`cert-${cert.id}`}
       className="glass glass-hover rounded-[var(--radius-lg)] p-6"
     >
       <div className="flex items-start gap-4">

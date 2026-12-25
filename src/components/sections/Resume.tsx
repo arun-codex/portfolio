@@ -45,7 +45,7 @@ export function Resume() {
         >
           {highlights.map((item, i) => (
             <motion.div key={item.title} variants={i % 2 === 0 ? fadeInLeft : fadeInRight}>
-              <GlassCard>
+              <GlassCard snowId={`resume-${item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
                 <div className="flex items-start gap-4">
                   <div
                     className="flex items-center justify-center w-10 h-10 rounded-[var(--radius-sm)] shrink-0"
