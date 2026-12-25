@@ -2250,5 +2250,31 @@ html[data-experience-transition="enabling"] [data-cyber-network] {
   }
 }
 
+/* ── Winter Mode 2.0 — Minimal Frost & Snow ── */
+@keyframes winter-icon-turn {
+  0% { transform: rotate(0deg) scale(1); }
+  45% { transform: rotate(28deg) scale(1.1); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+.winter-icon-activate {
+  animation: winter-icon-turn 520ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+/* Restrained icy top-edge frost highlight on eligible snow surfaces only */
+html[data-winter-mode="active"] [data-snow-surface] {
+  border-top-color: rgba(203, 228, 250, 0.38) !important;
+}
+
+html.light[data-winter-mode="active"] [data-snow-surface] {
+  border-top-color: rgba(125, 162, 200, 0.45) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winter-icon-activate {
+    animation: none !important;
+  }
+}
+
 
 

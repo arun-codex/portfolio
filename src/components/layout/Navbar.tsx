@@ -7,11 +7,29 @@ import { useLiquidRefraction } from "@/hooks/useLiquidRefraction";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { useThemeContext } from "@/components/providers/ThemeProvider";
 import { ThreeDModeButton } from "@/components/ui/ThreeDModeButton";
+import { WinterModeToggle } from "@/components/winter/WinterModeToggle";
 import { navLinks, personal } from "@/data/personal";
 import { cn } from "@/lib/utils";
 import { ScrambleText } from "@/components/ui/ScrambleText";
-import { Menu, X, ChevronDown, Snowflake } from "lucide-react";
-import { WINTER_MODE_EVENT, WINTER_MODE_STORAGE_KEY } from "@/components/SnowEffect";
+import { Menu, X, ChevronDown } from "lucide-react";
+
+function safeStorageGet(storage: "local" | "session", key: string): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return (storage === "local" ? window.localStorage : window.sessionStorage).getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function safeStorageSet(storage: "local" | "session", key: string, value: string): void {
+  if (typeof window === "undefined") return;
+  try {
+    (storage === "local" ? window.localStorage : window.sessionStorage).setItem(key, value);
+  } catch {
+    // Storage may be unavailable or denied by browser privacy settings
+  }
+}
 
 const sectionIds = navLinks.map((l) => l.href.replace("#", ""));
 
@@ -51,7 +69,6 @@ function ThemeMenuControl({
 }) {
   const isLiquidGlass = theme === "liquid-glass";
   const popoverLens = useLiquidRefraction<HTMLDivElement>(isLiquidGlass && open);
-  const [winterMode, setWinterMode] = useState(true);
   const [showMithleshSite, setShowMithleshSite] = useState(false);
   const [terminalThemeOpen, setTerminalThemeOpen] = useState(false);
   const [terminalMode, setTerminalMode] = useState<"dark" | "light">("dark");
@@ -59,22 +76,18 @@ function ThemeMenuControl({
 
   useEffect(() => {
     const raf = requestAnimationFrame(() => {
-      try {
-        const savedMode = window.localStorage.getItem("arun-terminal-mode");
-        if (savedMode === "light" || savedMode === "dark") {
-          setTerminalMode(savedMode);
+      const savedMode = safeStorageGet("local", "arun-terminal-mode");
+      if (savedMode === "light" || savedMode === "dark") {
+        setTerminalMode(savedMode);
+      }
+      const savedTerminalActive = safeStorageGet("local", "arun-terminal-active");
+      if (savedTerminalActive === "true") {
+        setShowMithleshSite(true);
+      } else {
+        const savedScroll = Number(safeStorageGet("session", "arun-main-scroll-y") || "0");
+        if (savedScroll > 0) {
+          window.scrollTo(0, savedScroll);
         }
-        const savedTerminalActive = window.localStorage.getItem("arun-terminal-active");
-        if (savedTerminalActive === "true") {
-          setShowMithleshSite(true);
-        } else {
-          const savedScroll = Number(window.sessionStorage.getItem("arun-main-scroll-y") || "0");
-          if (savedScroll > 0) {
-            window.scrollTo(0, savedScroll);
-          }
-        }
-      } catch {
-        // Storage may be blocked by privacy settings. Keep safe in-memory defaults.
       }
     });
     return () => cancelAnimationFrame(raf);
@@ -86,7 +99,7 @@ function ThemeMenuControl({
     const onScroll = () => {
       if (timer) clearTimeout(timer);
       timer = setTimeout(() => {
-        window.sessionStorage.setItem("arun-main-scroll-y", String(Math.round(window.scrollY)));
+        safeStorageSet("session", "arun-main-scroll-y", String(Math.round(window.scrollY)));
       }, 100);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -121,7 +134,7 @@ function ThemeMenuControl({
   const toggleTerminalMode = () => {
     setTerminalMode((prev) => {
       const next = prev === "dark" ? "light" : "dark";
-      window.localStorage.setItem("arun-terminal-mode", next);
+      safeStorageSet("local", "arun-terminal-mode", next);
       try {
         terminalIframeRef.current?.contentDocument?.documentElement.classList.toggle(
           "arun-terminal-light",
@@ -138,24 +151,6 @@ function ThemeMenuControl({
     });
   };
 
-  useEffect(() => {
-    const raf = requestAnimationFrame(() => {
-      const saved = window.localStorage.getItem(WINTER_MODE_STORAGE_KEY);
-      if (saved !== null) {
-        setWinterMode(saved === "true");
-      }
-    });
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
-  const toggleWinterMode = () => {
-    setWinterMode((prev) => {
-      const next = !prev;
-      window.localStorage.setItem(WINTER_MODE_STORAGE_KEY, String(next));
-      window.dispatchEvent(new CustomEvent(WINTER_MODE_EVENT, { detail: next }));
-      return next;
-    });
-  };
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -234,7 +229,7 @@ function ThemeMenuControl({
                     key={option.key}
                     onClick={() => {
                       setTheme(option.key);
-                      window.localStorage.setItem("arun-terminal-active", "false");
+                      safeStorageSet("local", "arun-terminal-active", "false");
                       onClose();
                     }}
                     className={cn(
@@ -298,7 +293,7 @@ function ThemeMenuControl({
               <button
                 type="button"
                 onClick={() => {
-                  window.localStorage.setItem("arun-terminal-active", "true");
+                  safeStorageSet("local", "arun-terminal-active", "true");
                   setShowMithleshSite(true);
                   onClose();
                 }}
@@ -323,72 +318,6 @@ function ThemeMenuControl({
                   }}
                 >
                   Select
-                </span>
-              </button>
-            </div>
-            <div
-              className="mt-2 border-t pt-2"
-              style={{
-                borderColor: isCyberpunk ? "#333333" : "var(--border-subtle)",
-              }}
-            >
-              <button
-                type="button"
-                onClick={toggleWinterMode}
-                aria-pressed={winterMode}
-                className={cn(
-                  "flex w-full items-center justify-between rounded-[var(--radius-sm)] px-3 py-2 text-sm transition-all duration-200",
-                  isCyberpunk && "text-[11px] uppercase tracking-[0.08em]"
-                )}
-                style={{
-                  background: winterMode
-                    ? isCyberpunk
-                      ? "#00FF00"
-                      : isLiquidGlass
-                      ? "var(--accent-primary-glow)"
-                      : "var(--accent-primary)"
-                    : "transparent",
-                  color: winterMode
-                    ? isCyberpunk
-                      ? "#000000"
-                      : isLiquidGlass
-                      ? "var(--accent-primary)"
-                      : "#ffffff"
-                    : isCyberpunk
-                    ? "#FFFFFF"
-                    : "var(--text-secondary)",
-                  border: `1px solid ${
-                    winterMode
-                      ? isCyberpunk
-                        ? "#00FF00"
-                        : isLiquidGlass
-                        ? "var(--border-accent)"
-                        : "var(--accent-primary)"
-                      : isCyberpunk
-                      ? "#333333"
-                      : "transparent"
-                  }`,
-                }}
-              >
-                <span className="flex items-center gap-1.5 font-medium">
-                  <Snowflake className="h-3.5 w-3.5" aria-hidden="true" />
-                  Winter Mode
-                </span>
-                <span
-                  className="text-[11px] uppercase tracking-[0.16em]"
-                  style={{
-                    color: winterMode
-                      ? isCyberpunk
-                        ? "#000000"
-                        : isLiquidGlass
-                        ? "var(--accent-primary)"
-                        : "#ffffff"
-                      : isCyberpunk
-                      ? "#888888"
-                      : "var(--text-muted)",
-                  }}
-                >
-                  {winterMode ? "On" : "Off"}
                 </span>
               </button>
             </div>
@@ -429,7 +358,7 @@ function ThemeMenuControl({
                       type="button"
                       onClick={() => {
                         setTheme(option.key);
-                        window.localStorage.setItem("arun-terminal-active", "false");
+                        safeStorageSet("local", "arun-terminal-active", "false");
                         setTerminalThemeOpen(false);
                         setShowMithleshSite(false);
                       }}
@@ -504,50 +433,30 @@ function ThemeMenuControl({
                       {terminalMode === "light" ? "Light" : "Dark"}
                     </span>
                   </button>
-                  <button
-                    type="button"
-                    onClick={toggleWinterMode}
-                    aria-pressed={winterMode}
-                    className={cn(
-                      "flex w-full items-center justify-between rounded-[var(--radius-sm)] border px-3 py-2 text-xs transition",
-                      winterMode
-                        ? terminalMode === "light"
-                          ? "border-[#058a4b] bg-[#058a4b] font-semibold text-white"
-                          : "border-[#00ff88] bg-[#00ff88] font-semibold text-[#050807]"
-                        : terminalMode === "light"
-                        ? "border-slate-300 text-slate-700 hover:bg-slate-100"
-                        : "border-white/15 bg-transparent text-white/80 hover:bg-[#00ff88]/10"
-                    )}
-                  >
-                    <span className="flex items-center gap-1.5 font-medium">
-                      <Snowflake className="h-3.5 w-3.5" aria-hidden="true" />
-                      Winter Mode
-                    </span>
-                    <span className="text-[10px] uppercase tracking-wider">
-                      {winterMode ? "On" : "Off"}
-                    </span>
-                  </button>
                 </div>
               </div>
             )}
 
-            <button
-              type="button"
-              onClick={() => setTerminalThemeOpen((prev) => !prev)}
-              aria-expanded={terminalThemeOpen}
-              className={cn(
-                "flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium shadow-lg backdrop-blur-md transition",
-                terminalMode === "light"
-                  ? "border-[#058a4b]/40 bg-white/95 text-[#058a4b] hover:bg-[#058a4b]/10"
-                  : "border-[#00ff88]/40 bg-[#050807]/90 text-[#00ff88] hover:bg-[#00ff88]/15"
-              )}
-            >
-              <span>Theme: Arun Terminal</span>
-              <ChevronDown
-                size={14}
-                className={cn("transition-transform", !terminalThemeOpen && "rotate-180")}
-              />
-            </button>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setTerminalThemeOpen((prev) => !prev)}
+                aria-expanded={terminalThemeOpen}
+                className={cn(
+                  "flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium shadow-lg backdrop-blur-md transition",
+                  terminalMode === "light"
+                    ? "border-[#058a4b]/40 bg-white/95 text-[#058a4b] hover:bg-[#058a4b]/10"
+                    : "border-[#00ff88]/40 bg-[#050807]/90 text-[#00ff88] hover:bg-[#00ff88]/15"
+                )}
+              >
+                <span>Theme: Arun Terminal</span>
+                <ChevronDown
+                  size={14}
+                  className={cn("transition-transform", !terminalThemeOpen && "rotate-180")}
+                />
+              </button>
+              <WinterModeToggle variant={terminalMode === "light" ? "light" : "terminal"} />
+            </div>
           </div>
         )}
         <iframe
@@ -676,8 +585,8 @@ export function Navbar() {
             })}
           </div>
 
-          {/* Right: Theme list + Mobile */}
-          <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+          {/* Right: Theme list + Minimal Winter Toggle + Mobile */}
+          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
             {mounted && (
               <ThemeMenuControl
                 theme={theme}
@@ -688,6 +597,7 @@ export function Navbar() {
                 onClose={() => setIsThemeMenuOpen(false)}
               />
             )}
+            {mounted && <WinterModeToggle variant="cyberpunk" />}
             <button
               className="flex md:hidden"
               onClick={() => setMobileOpen(!mobileOpen)}
@@ -771,7 +681,7 @@ export function Navbar() {
       <nav
         ref={navLens}
         data-liquid-chrome
-        className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between"
+        className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2"
         role="navigation"
         aria-label="Main navigation"
       >
@@ -823,12 +733,25 @@ export function Navbar() {
             />
           )}
 
+          {/* Minimal Frost & Snow icon toggle */}
+          {mounted && (
+            <WinterModeToggle
+              variant={
+                theme === "light"
+                  ? "light"
+                  : theme === "liquid-glass"
+                  ? "liquid-glass"
+                  : "default"
+              }
+            />
+          )}
+
           {/* Optional 3D Mode button — Arun Dark only */}
           {mounted && theme === "dark" && <ThreeDModeButton />}
         </div>
 
         {/* Mobile Controls */}
-        <div className="portfolio-mobile-controls flex md:hidden items-center gap-1.5">
+        <div className="portfolio-mobile-controls flex md:hidden items-center gap-1">
           {mounted && (
             <ThemeMenuControl
               theme={theme}
@@ -837,6 +760,17 @@ export function Navbar() {
               open={isThemeMenuOpen}
               onToggle={() => setIsThemeMenuOpen((prev) => !prev)}
               onClose={() => setIsThemeMenuOpen(false)}
+            />
+          )}
+          {mounted && (
+            <WinterModeToggle
+              variant={
+                theme === "light"
+                  ? "light"
+                  : theme === "liquid-glass"
+                  ? "liquid-glass"
+                  : "default"
+              }
             />
           )}
           {mounted && theme === "dark" && <ThreeDModeButton compact />}

@@ -11,6 +11,7 @@ interface GlassCardProps extends Omit<HTMLMotionProps<"div">, "children"> {
   className?: string;
   hover?: boolean;
   glow?: boolean;
+  snowId?: string;
 }
 
 export function GlassCard({
@@ -18,6 +19,7 @@ export function GlassCard({
   className,
   hover = true,
   glow = false,
+  snowId,
   ...props
 }: GlassCardProps) {
   const { theme } = useThemeContext();
@@ -26,6 +28,8 @@ export function GlassCard({
     <motion.div
       whileHover={animateCard ? cardHover : undefined}
       whileTap={animateCard ? cardTap : undefined}
+      data-snow-surface={snowId ? "card" : undefined}
+      data-snow-id={snowId}
       className={cn(
         "glass rounded-[var(--radius-lg)] p-6",
         hover && "glass-hover cursor-default",
