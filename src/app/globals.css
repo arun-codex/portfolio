@@ -2316,5 +2316,93 @@ html.light[data-winter-mode="active"] [data-snow-surface] {
   }
 }
 
+/* ── ARUNX 4.0 — Native Arun Terminal Theme (Dark & Light appearances) ── */
+.terminal {
+  --bg-primary: #060a08;
+  --bg-surface: #0b110e;
+  --bg-surface-hover: #121c16;
+  --bg-glass: rgba(11, 17, 14, 0.88);
+  --bg-glass-hover: rgba(18, 28, 22, 0.94);
+
+  --accent-primary: #45f99a;
+  --accent-primary-hover: #2fe083;
+  --accent-primary-glow: rgba(69, 249, 154, 0.14);
+  --accent-secondary: #ffbc57;
+  --accent-secondary-glow: rgba(255, 188, 87, 0.16);
+  --accent-text: #45f99a;
+
+  --text-primary: #e7f4ec;
+  --text-secondary: #a7d7bc;
+  --text-muted: #6c8e7a;
+
+  --border-subtle: rgba(69, 249, 154, 0.18);
+  --border-hover: rgba(69, 249, 154, 0.42);
+  --border-accent: rgba(69, 249, 154, 0.5);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+}
+
+.terminal[data-terminal-appearance="light"] {
+  --bg-primary: #f4f7f2;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #e7eee5;
+  --bg-glass: rgba(255, 255, 255, 0.92);
+  --bg-glass-hover: rgba(244, 247, 242, 0.98);
+
+  --accent-primary: #086342;
+  --accent-primary-hover: #064d33;
+  --accent-primary-glow: rgba(8, 99, 66, 0.12);
+  --accent-secondary: #b45309;
+  --accent-secondary-glow: rgba(180, 83, 9, 0.14);
+  --accent-text: #086342;
+
+  --text-primary: #17251d;
+  --text-secondary: #35634e;
+  --text-muted: #5b7869;
+
+  --border-subtle: rgba(8, 99, 66, 0.2);
+  --border-hover: rgba(8, 99, 66, 0.42);
+  --border-accent: rgba(8, 99, 66, 0.55);
+}
+
+.terminal body,
+.terminal h1,
+.terminal h2,
+.terminal h3,
+.terminal p,
+.terminal a,
+.terminal button {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ── ARUNX 4.0 — Distinct Theme-Specific 3D Background Helpers ── */
+@keyframes arunx-grid-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 64px;
+  }
+}
+
+.arunx-cyber-matrix-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 255, 0, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 255, 0, 0.12) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(680px) rotateX(68deg);
+  transform-origin: center bottom;
+  animation: arunx-grid-drift 4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arunx-cyber-matrix-grid {
+    animation: none !important;
+  }
+}
+
 
 

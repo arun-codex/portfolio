@@ -17,6 +17,21 @@ function applyTheme(theme: Theme) {
   if (theme === "liquid-glass") root.classList.add("liquid-glass");
 }
 
+function migrateLegacyTerminalFlag(): Theme | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const legacy = window.localStorage.getItem("arun-terminal-active");
+    if (legacy === "true") {
+      window.localStorage.setItem("arun-terminal-active", "false");
+      setStoredTheme("terminal");
+      return "terminal";
+    }
+  } catch {
+    // Ignore storage failures
+  }
+  return null;
+}
+
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>("dark");
   const [mounted, setMounted] = useState(false);
@@ -24,7 +39,8 @@ export function useTheme() {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
-    const stored = getStoredTheme();
+    const migrated = migrateLegacyTerminalFlag();
+    const stored = migrated ?? getStoredTheme();
     if (stored) {
       setTheme(stored);
       applyTheme(stored);

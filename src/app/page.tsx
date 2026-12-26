@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import {
   ExperienceModeProvider,
@@ -29,11 +28,7 @@ import { CyberpunkServicesGrid } from "@/components/sections/CyberpunkServicesGr
 import { CyberpunkCTA } from "@/components/sections/CyberpunkCTA";
 import { useThemeContext } from "@/components/providers/ThemeProvider";
 
-// Truly optional: heavy Three.js cyber network chunk only loads when 3D Mode is enabled.
-const CyberNetwork = dynamic(
-  () => import("@/components/three/cyber-network/CyberNetwork").then((m) => m.CyberNetwork),
-  { ssr: false }
-);
+import { ThemeSceneLayer } from "@/components/three/themes/ThemeSceneLayer";
 
 function PageContent() {
   const { theme } = useThemeContext();
@@ -44,10 +39,10 @@ function PageContent() {
     <>
       <LoadingScreen />
       <ScrollProgress />
-      {is3DActive && <CyberNetwork enabled={is3DActive} />}
+      <ThemeSceneLayer theme={theme} enabled={is3DActive} />
       <LiquidGlassCursor enabled={theme === "liquid-glass"} />
       <CurioCursor enabled={theme === "colobus"} />
-      <CyberCursor enabled={is3DActive} />
+      <CyberCursor enabled={is3DActive && theme === "dark"} />
       <ScanlineOverlay />
       <a href="#main-content" className="skip-link">
         Skip to main content

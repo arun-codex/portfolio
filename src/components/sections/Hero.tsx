@@ -11,6 +11,8 @@ import { AnimatedGrid } from "@/components/ui/AnimatedGrid";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { INTERACTION_LIMITS_V3 } from "@/lib/motion/config";
 import { useExperienceMode } from "@/hooks/useExperienceMode";
+import { useThemeContext } from "@/components/providers/ThemeProvider";
+import { TerminalWorkstationConsole } from "@/components/three/themes/terminal/WorkstationScene";
 import { Download, ArrowDown, Mail } from "lucide-react";
 import Image from "next/image";
 import * as LucideIcons from "lucide-react";
@@ -30,6 +32,7 @@ const socialIconMap: Record<string, React.ElementType> = {
 
 export function Hero() {
   const { is3DActive } = useExperienceMode();
+  const { theme } = useThemeContext();
   const showCyberRings = is3DActive;
 
   return (
@@ -162,6 +165,8 @@ export function Hero() {
                 );
               })}
             </motion.div>
+            {/* Native Arun Terminal interactive workstation console */}
+            {theme === "terminal" && <TerminalWorkstationConsole />}
           </motion.div>
 
           {/* Profile Image */}

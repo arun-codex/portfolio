@@ -78,15 +78,17 @@ describe("Phase 6.9 — ThreeDModeButton & ExperienceModeProvider", () => {
     expect(btn).toHaveAttribute("data-mode", "3d");
   });
 
-  it("hides the button on non-dark themes while preserving stored 3D preference", async () => {
+  it("keeps the 3D button available on non-dark themes and preserves stored 3D preference", async () => {
     window.localStorage.setItem("portfolio-theme", "light");
     window.localStorage.setItem(EXPERIENCE_MODE_STORAGE_KEY, "3d");
     renderControl();
 
     await waitFor(() => {
-      expect(screen.getByTestId("probe").textContent).toContain("3d|false|false");
+      expect(screen.getByTestId("probe").textContent).toContain("3d|true|true");
     });
-    expect(screen.queryByRole("button", { name: "3D Mode" })).toBeNull();
+    const btn = await screen.findByRole("button", { name: "3D Mode" });
+    expect(btn).toHaveAttribute("aria-pressed", "true");
+    expect(btn).toHaveAttribute("data-theme-variant", "light");
     expect(window.localStorage.getItem(EXPERIENCE_MODE_STORAGE_KEY)).toBe("3d");
   });
 

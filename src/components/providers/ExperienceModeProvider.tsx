@@ -114,7 +114,7 @@ export function ExperienceModeProvider({ children }: { children: ReactNode }) {
     };
   }, [clearTransitionTimer]);
 
-  const is3DAvailable = mounted && themeMounted && theme === "dark";
+  const is3DAvailable = mounted && themeMounted;
   const is3DRequested = preferredMode === "3d";
   const is3DActive = is3DAvailable && is3DRequested;
 
@@ -123,22 +123,12 @@ export function ExperienceModeProvider({ children }: { children: ReactNode }) {
     if (typeof document === "undefined") return;
     const root = document.documentElement;
     root.dataset.experienceMode = is3DActive ? "3d" : "classic";
+    root.dataset.experienceTheme = theme;
     root.dataset.experienceTransition = transitionState;
     return () => {
       delete root.dataset.experienceTransition;
     };
-  }, [is3DActive, transitionState]);
-
-  // Reset transient transition state if user switches away from Arun Dark mid-transition.
-  useEffect(() => {
-    if (theme === "dark" || transitionState === "idle") return;
-    generationRef.current += 1;
-    clearTransitionTimer();
-    const raf = requestAnimationFrame(() => {
-      setTransitionState("idle");
-    });
-    return () => cancelAnimationFrame(raf);
-  }, [clearTransitionTimer, theme, transitionState]);
+  }, [is3DActive, theme, transitionState]);
 
   // Restore scroll anchor gently after layout mode commits.
   useEffect(() => {
@@ -163,11 +153,6 @@ export function ExperienceModeProvider({ children }: { children: ReactNode }) {
       writeStoredExperienceMode(next);
       setPreferredMode(next);
 
-      if (theme !== "dark") {
-        setTransitionState("idle");
-        return;
-      }
-
       const reduced = prefersReducedMotionNow();
       setAnnouncement(next === "3d" ? "3D mode enabled." : "3D mode disabled.");
 
@@ -191,7 +176,7 @@ export function ExperienceModeProvider({ children }: { children: ReactNode }) {
         }
       }, duration);
     },
-    [clearTransitionTimer, theme]
+    [clearTransitionTimer]
   );
 
   const enable3D = useCallback(() => applyMode("3d"), [applyMode]);

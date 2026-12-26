@@ -10,10 +10,23 @@ import { useExperienceMode } from "@/hooks/useExperienceMode";
 import { AnimatedBackgroundIndicator } from "@/components/motion/AnimatedBackground";
 import { ThreeDModeButton } from "@/components/ui/ThreeDModeButton";
 import { WinterModeToggle } from "@/components/winter/WinterModeToggle";
+import {
+  ALL_THEME_IDS,
+  THEME_EXPERIENCE_REGISTRY,
+} from "@/lib/experience/theme-registry";
+import type { Theme } from "@/hooks/useTheme";
 import { navLinks, personal } from "@/data/personal";
 import { cn } from "@/lib/utils";
 import { ScrambleText } from "@/components/ui/ScrambleText";
-import { Menu, X, ChevronDown, Terminal as TerminalIcon } from "lucide-react";
+import {
+  Menu,
+  X,
+  ChevronDown,
+  Check,
+  Terminal as TerminalIcon,
+  Sun,
+  Moon,
+} from "lucide-react";
 
 function safeStorageGet(storage: "local" | "session", key: string): string | null {
   if (typeof window === "undefined") return null;
@@ -35,7 +48,6 @@ function safeStorageSet(storage: "local" | "session", key: string, value: string
 
 const sectionIds = navLinks.map((l) => l.href.replace("#", ""));
 
-/* Numeric prefix labels for cyberpunk mode */
 const cyberpunkNavLabels: Record<string, string> = {
   Home: "01_HOME",
   About: "02_ABOUT",
@@ -46,113 +58,38 @@ const cyberpunkNavLabels: Record<string, string> = {
   Contact: "07_CONTACT",
 };
 
-const themeOptions = [
-  { key: "dark", label: "Arun Dark", icon: "🌑" },
-  { key: "light", label: "Light", icon: "☀️" },
-  { key: "cyberpunk", label: "Cyberpunk", icon: "⚡" },
-  { key: "colobus", label: "Colobus Curio", icon: "🎨" },
-  { key: "liquid-glass", label: "Liquid Glass", icon: "💧" },
-] as const;
+const terminalNavLabels: Record<string, string> = {
+  Home: "~/home",
+  About: "~/about",
+  Skills: "~/skills",
+  Projects: "~/projects",
+  Certifications: "~/certs",
+  Resume: "~/resume",
+  Contact: "~/contact",
+};
 
 function ThemeMenuControl({
   theme,
   setTheme,
+  terminalAppearance,
+  onToggleTerminalAppearance,
   isCyberpunk,
   open,
   onToggle,
   onClose,
 }: {
-  theme: string;
-  setTheme: (theme: (typeof themeOptions)[number]["key"]) => void;
+  theme: Theme;
+  setTheme: (theme: Theme) => void;
+  terminalAppearance: "dark" | "light";
+  onToggleTerminalAppearance: () => void;
   isCyberpunk: boolean;
   open: boolean;
   onToggle: () => void;
   onClose: () => void;
 }) {
   const isLiquidGlass = theme === "liquid-glass";
+  const isTerminal = theme === "terminal";
   const popoverLens = useLiquidRefraction<HTMLDivElement>(isLiquidGlass && open);
-  const [showMithleshSite, setShowMithleshSite] = useState(false);
-  const [terminalThemeOpen, setTerminalThemeOpen] = useState(false);
-  const [terminalMode, setTerminalMode] = useState<"dark" | "light">("dark");
-  const terminalIframeRef = useRef<HTMLIFrameElement | null>(null);
-
-  useEffect(() => {
-    const raf = requestAnimationFrame(() => {
-      const savedMode = safeStorageGet("local", "arun-terminal-mode");
-      if (savedMode === "light" || savedMode === "dark") {
-        setTerminalMode(savedMode);
-      }
-      const savedTerminalActive = safeStorageGet("local", "arun-terminal-active");
-      if (savedTerminalActive === "true") {
-        setShowMithleshSite(true);
-      } else {
-        const savedScroll = Number(safeStorageGet("session", "arun-main-scroll-y") || "0");
-        if (savedScroll > 0) {
-          window.scrollTo(0, savedScroll);
-        }
-      }
-    });
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
-  useEffect(() => {
-    if (showMithleshSite) return;
-    let timer: ReturnType<typeof setTimeout> | null = null;
-    const onScroll = () => {
-      if (timer) clearTimeout(timer);
-      timer = setTimeout(() => {
-        safeStorageSet("session", "arun-main-scroll-y", String(Math.round(window.scrollY)));
-      }, 100);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      if (timer) clearTimeout(timer);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, [showMithleshSite]);
-
-  useEffect(() => {
-    try {
-      terminalIframeRef.current?.contentDocument?.documentElement.classList.toggle(
-        "arun-terminal-light",
-        terminalMode === "light"
-      );
-    } catch {
-      // Ignore
-    }
-    if (showMithleshSite) {
-      document.documentElement.dataset.arunTerminal = "true";
-      document.documentElement.dataset.arunTerminalMode = terminalMode;
-    } else {
-      delete document.documentElement.dataset.arunTerminal;
-      delete document.documentElement.dataset.arunTerminalMode;
-    }
-    return () => {
-      delete document.documentElement.dataset.arunTerminal;
-      delete document.documentElement.dataset.arunTerminalMode;
-    };
-  }, [showMithleshSite, terminalMode]);
-
-  const toggleTerminalMode = () => {
-    setTerminalMode((prev) => {
-      const next = prev === "dark" ? "light" : "dark";
-      safeStorageSet("local", "arun-terminal-mode", next);
-      try {
-        terminalIframeRef.current?.contentDocument?.documentElement.classList.toggle(
-          "arun-terminal-light",
-          next === "light"
-        );
-      } catch {
-        // Ignore cross-origin frame access if unavailable
-      }
-      terminalIframeRef.current?.contentWindow?.postMessage(
-        { type: "arun-terminal-mode", mode: next },
-        "*"
-      );
-      return next;
-    });
-  };
-
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -174,31 +111,49 @@ function ThemeMenuControl({
   }, [open, onClose]);
 
   const panelClass = isCyberpunk
-    ? "border border-[#FFFFFF] bg-black"
+    ? "border border-[#00FF00] bg-black"
     : isLiquidGlass
     ? "liquid-theme-menu border border-[var(--border-subtle)] bg-[var(--bg-glass)] text-[var(--text-primary)]"
+    : isTerminal
+    ? "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
     : "border border-[var(--border-subtle)] bg-[var(--bg-glass)]";
 
   return (
     <div className="relative" ref={menuRef}>
       <button
+        type="button"
         onClick={onToggle}
         className={cn(
-          "flex items-center gap-2 rounded-[var(--radius-sm)] px-3 py-2 text-sm transition-all duration-200",
+          "flex h-9 items-center gap-1.5 rounded-[var(--radius-sm)] px-3 text-sm transition-all duration-200 cursor-pointer",
           isCyberpunk
             ? "border border-[#333333] bg-black text-white hover:border-[#00FF00]"
             : isLiquidGlass
             ? "liquid-theme-toggle border border-[var(--border-subtle)] bg-[var(--bg-glass)] hover:bg-[var(--bg-surface-hover)]"
             : "border border-[var(--border-subtle)] bg-[var(--bg-glass)] hover:bg-[var(--bg-surface-hover)]"
         )}
-        style={{ color: isCyberpunk ? "#FFFFFF" : isLiquidGlass ? "var(--accent-primary)" : "var(--text-secondary)" }}
+        style={{
+          color: isCyberpunk
+            ? "#FFFFFF"
+            : isLiquidGlass || isTerminal
+            ? "var(--accent-primary)"
+            : "var(--text-secondary)",
+        }}
         aria-haspopup="menu"
         aria-expanded={open}
+        data-theme-menu-button
       >
-        <span className={isCyberpunk ? "font-mono text-[11px] uppercase tracking-[0.08em]" : ""}>
+        <span
+          className={cn(
+            "text-xs font-medium",
+            (isCyberpunk || isTerminal) && "font-mono uppercase tracking-[0.06em]"
+          )}
+        >
           Theme
         </span>
-        <ChevronDown size={14} />
+        <ChevronDown
+          size={13}
+          className={cn("transition-transform duration-200", open && "rotate-180")}
+        />
       </button>
 
       <AnimatePresence>
@@ -206,275 +161,129 @@ function ThemeMenuControl({
           <motion.div
             ref={popoverLens}
             data-liquid-chrome
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
+            data-theme-menu-popover
+            role="menu"
+            aria-label="Theme selector"
+            initial={{ opacity: 0, y: -6, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.98 }}
+            transition={{ duration: 0.16 }}
             className={cn(
-              "absolute right-0 top-full z-[100] mt-2 w-[220px] max-w-[calc(100vw-24px)] rounded-[var(--radius-md)] p-2 shadow-2xl backdrop-blur-md",
+              "absolute right-0 top-full z-[100] mt-2 w-[264px] max-w-[calc(100vw-24px)] rounded-[var(--radius-md)] p-2 shadow-2xl backdrop-blur-xl",
               panelClass,
-              isCyberpunk && "font-mono"
+              (isCyberpunk || isTerminal) && "font-mono"
             )}
           >
             <div
-              className={cn(
-                "px-2 pb-2 text-[11px] font-semibold uppercase tracking-[0.18em]",
-                isCyberpunk ? "text-[#FFFFFF]" : isLiquidGlass ? "text-[var(--accent-primary)]" : "text-[var(--text-muted)]"
-              )}
+              className="px-2 pb-2 text-[10px] font-semibold uppercase tracking-[0.18em]"
+              style={{
+                color: isCyberpunk ? "#00FF00" : "var(--text-muted)",
+              }}
             >
-              Theme List
+              Select Theme Experience
             </div>
+
             <div className="flex flex-col gap-1">
-              {themeOptions.map((option) => {
-                const isActive = theme === option.key;
+              {ALL_THEME_IDS.map((id) => {
+                const cfg = THEME_EXPERIENCE_REGISTRY[id];
+                const isActive = theme === id;
                 return (
                   <button
-                    key={option.key}
+                    key={id}
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={isActive}
                     onClick={() => {
-                      setTheme(option.key);
+                      setTheme(id);
                       safeStorageSet("local", "arun-terminal-active", "false");
                       onClose();
                     }}
                     className={cn(
-                      "flex items-center justify-between rounded-[var(--radius-sm)] px-3 py-2 text-sm transition-all duration-200",
-                      isCyberpunk && "text-[11px] uppercase tracking-[0.08em]"
+                      "flex items-center justify-between gap-2 rounded-[var(--radius-sm)] px-2.5 py-2 text-left transition-colors duration-150 cursor-pointer",
+                      isActive ? "bg-[var(--accent-primary-glow)]" : "hover:bg-[var(--bg-surface-hover)]"
                     )}
                     style={{
-                      background: isActive
-                        ? isCyberpunk
-                          ? "#00FF00"
-                          : isLiquidGlass
-                          ? "var(--accent-primary-glow)"
-                          : "var(--accent-primary)"
-                        : "transparent",
-                      color: isActive
-                        ? isCyberpunk
-                          ? "#000000"
-                          : isLiquidGlass
-                          ? "var(--accent-primary)"
-                          : "#ffffff"
-                        : isCyberpunk
-                        ? "#FFFFFF"
-                        : "var(--text-secondary)",
                       border: `1px solid ${
-                        isActive
-                          ? isCyberpunk
-                            ? "#00FF00"
-                            : isLiquidGlass
-                            ? "var(--border-accent)"
-                            : "var(--accent-primary)"
-                          : isCyberpunk
-                          ? "#333333"
-                          : "transparent"
+                        isActive ? "var(--border-accent, var(--accent-primary))" : "transparent"
                       }`,
                     }}
-                    aria-pressed={isActive}
                   >
-                    <span className="font-medium flex items-center gap-1.5">
-                      <span className="text-xs" aria-hidden="true">{option.icon}</span>
-                      {option.label}
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      {/* Lightweight CSS mini theme preview (zero WebGL contexts) */}
+                      <span
+                        aria-hidden="true"
+                        className="relative flex h-6 w-8 shrink-0 items-center justify-center overflow-hidden rounded-[4px]"
+                        style={{
+                          background: cfg.bgPreview,
+                          border: `1px solid ${cfg.borderPreview}`,
+                        }}
+                      >
+                        <span
+                          className="h-2.5 w-2.5 rounded-full"
+                          style={{
+                            background: cfg.accentPrimary,
+                            boxShadow: `0 0 6px ${cfg.accentSecondary}`,
+                          }}
+                        />
+                      </span>
+                      <span className="min-w-0">
+                        <span
+                          className="block truncate text-xs font-semibold"
+                          style={{ color: isActive ? "var(--accent-text, var(--accent-primary))" : "var(--text-primary)" }}
+                        >
+                          {cfg.name}
+                        </span>
+                        <span
+                          className="block truncate text-[10px]"
+                          style={{ color: "var(--text-muted)" }}
+                        >
+                          {cfg.description}
+                        </span>
+                      </span>
                     </span>
-                    <span
-                      className="text-[11px] uppercase tracking-[0.16em]"
-                      style={{
-                        color: isActive
-                          ? isCyberpunk
-                            ? "#00FF00"
-                            : isLiquidGlass
-                            ? "var(--accent-primary)"
-                            : "#ffffff"
-                          : isCyberpunk
-                          ? "#888888"
-                          : "var(--text-muted)",
-                      }}
-                    >
-                      {isActive ? "Active" : "Select"}
-                    </span>
+
+                    {isActive && (
+                      <Check
+                        size={14}
+                        className="shrink-0"
+                        style={{ color: "var(--accent-primary)" }}
+                        aria-hidden="true"
+                      />
+                    )}
                   </button>
                 );
               })}
-              <button
-                type="button"
-                onClick={() => {
-                  safeStorageSet("local", "arun-terminal-active", "true");
-                  setShowMithleshSite(true);
-                  onClose();
-                }}
-                className={cn(
-                  "flex items-center justify-between rounded-[var(--radius-sm)] px-3 py-2 text-sm transition-all duration-200",
-                  isCyberpunk && "text-[11px] uppercase tracking-[0.08em]"
-                )}
-                style={{
-                  background: "transparent",
-                  color: isCyberpunk ? "#FFFFFF" : "var(--text-secondary)",
-                  border: `1px solid ${isCyberpunk ? "#333333" : "transparent"}`,
-                }}
-              >
-                <span className="font-medium flex items-center gap-1.5">
-                  <span className="text-xs" aria-hidden="true">⌨️</span>
-                  Arun Terminal
-                </span>
-                <span
-                  className="text-[11px] uppercase tracking-[0.16em]"
-                  style={{
-                    color: isCyberpunk ? "#888888" : "var(--text-muted)",
-                  }}
-                >
-                  Select
-                </span>
-              </button>
             </div>
+
+            {/* Independent Terminal Dark / Light Appearance toggle */}
+            {isTerminal && (
+              <div
+                className="mt-2 border-t pt-2"
+                style={{ borderColor: "var(--border-subtle)" }}
+              >
+                <button
+                  type="button"
+                  onClick={onToggleTerminalAppearance}
+                  className="flex w-full items-center justify-between rounded-[var(--radius-sm)] px-2.5 py-2 text-xs transition-colors hover:bg-[var(--bg-surface-hover)] cursor-pointer"
+                  style={{ color: "var(--text-secondary)" }}
+                  aria-pressed={terminalAppearance === "light"}
+                >
+                  <span className="flex items-center gap-2 font-medium">
+                    {terminalAppearance === "light" ? <Sun size={13} /> : <Moon size={13} />}
+                    Terminal Surface
+                  </span>
+                  <span
+                    className="text-[10px] font-semibold uppercase tracking-wider"
+                    style={{ color: "var(--accent-primary)" }}
+                  >
+                    {terminalAppearance === "light" ? "Light" : "Dark"}
+                  </span>
+                </button>
+              </div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
-      <div
-        aria-hidden={!showMithleshSite}
-        className={
-          showMithleshSite
-            ? "fixed inset-0 z-[200] bg-black"
-            : "pointer-events-none invisible fixed inset-0 -z-10 opacity-0"
-        }
-      >
-        {showMithleshSite && (
-          <div className="fixed bottom-5 left-5 z-[210] font-mono">
-            {terminalThemeOpen && (
-              <div
-                className={cn(
-                  "mb-2 w-[210px] rounded-[var(--radius-md)] border p-2 shadow-2xl backdrop-blur-md",
-                  terminalMode === "light"
-                    ? "border-[#058a4b]/35 bg-white/95 text-[#0f172a]"
-                    : "border-[#00ff88]/30 bg-[#050807]/95 text-white"
-                )}
-              >
-                <div
-                  className={cn(
-                    "px-2 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em]",
-                    terminalMode === "light" ? "text-[#058a4b]" : "text-[#00ff88]/70"
-                  )}
-                >
-                  Switch Theme
-                </div>
-                <div className="flex flex-col gap-1">
-                  {themeOptions.map((option) => (
-                    <button
-                      key={option.key}
-                      type="button"
-                      onClick={() => {
-                        setTheme(option.key);
-                        safeStorageSet("local", "arun-terminal-active", "false");
-                        setTerminalThemeOpen(false);
-                        setShowMithleshSite(false);
-                      }}
-                      className={cn(
-                        "flex items-center justify-between rounded-[var(--radius-sm)] px-3 py-2 text-xs transition",
-                        terminalMode === "light"
-                          ? "text-[#1e293b] hover:bg-[#058a4b]/10 hover:text-[#058a4b]"
-                          : "text-white/85 hover:bg-[#00ff88]/15 hover:text-[#00ff88]"
-                      )}
-                    >
-                      <span className="flex items-center gap-1.5 font-medium">
-                        <span aria-hidden="true">{option.icon}</span>
-                        {option.label}
-                      </span>
-                      <span
-                        className={cn(
-                          "text-[10px] uppercase tracking-wider",
-                          terminalMode === "light" ? "text-slate-400" : "text-white/40"
-                        )}
-                      >
-                        Select
-                      </span>
-                    </button>
-                  ))}
-                  <button
-                    type="button"
-                    onClick={() => setTerminalThemeOpen(false)}
-                    aria-pressed="true"
-                    className={cn(
-                      "flex items-center justify-between rounded-[var(--radius-sm)] border px-3 py-2 text-xs",
-                      terminalMode === "light"
-                        ? "border-[#058a4b]/50 bg-[#058a4b]/15 text-[#058a4b]"
-                        : "border-[#00ff88]/50 bg-[#00ff88]/15 text-[#00ff88]"
-                    )}
-                  >
-                    <span className="flex items-center gap-1.5 font-medium">
-                      <span aria-hidden="true">⌨️</span>
-                      Arun Terminal
-                    </span>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider">
-                      Active
-                    </span>
-                  </button>
-                </div>
-                <div
-                  className={cn(
-                    "mt-2 border-t pt-2",
-                    terminalMode === "light" ? "border-[#058a4b]/20" : "border-[#00ff88]/20"
-                  )}
-                >
-                  <button
-                    type="button"
-                    onClick={toggleTerminalMode}
-                    aria-pressed={terminalMode === "light"}
-                    className={cn(
-                      "mb-1.5 flex w-full items-center justify-between rounded-[var(--radius-sm)] border px-3 py-2 text-xs transition",
-                      terminalMode === "light"
-                        ? "border-[#058a4b]/35 text-[#0f172a] hover:bg-[#058a4b]/10"
-                        : "border-[#00ff88]/30 bg-transparent text-white/90 hover:bg-[#00ff88]/15"
-                    )}
-                  >
-                    <span className="flex items-center gap-1.5 font-medium">
-                      <span aria-hidden="true">{terminalMode === "light" ? "☀️" : "🌑"}</span>
-                      Terminal Mode
-                    </span>
-                    <span
-                      className={cn(
-                        "text-[10px] font-semibold uppercase tracking-wider",
-                        terminalMode === "light" ? "text-[#058a4b]" : "text-[#00ff88]"
-                      )}
-                    >
-                      {terminalMode === "light" ? "Light" : "Dark"}
-                    </span>
-                  </button>
-                </div>
-              </div>
-            )}
-
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setTerminalThemeOpen((prev) => !prev)}
-                aria-expanded={terminalThemeOpen}
-                className={cn(
-                  "flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium shadow-lg backdrop-blur-md transition",
-                  terminalMode === "light"
-                    ? "border-[#058a4b]/40 bg-white/95 text-[#058a4b] hover:bg-[#058a4b]/10"
-                    : "border-[#00ff88]/40 bg-[#050807]/90 text-[#00ff88] hover:bg-[#00ff88]/15"
-                )}
-              >
-                <span>Theme: Arun Terminal</span>
-                <ChevronDown
-                  size={14}
-                  className={cn("transition-transform", !terminalThemeOpen && "rotate-180")}
-                />
-              </button>
-              <WinterModeToggle variant={terminalMode === "light" ? "light" : "terminal"} />
-            </div>
-          </div>
-        )}
-        <iframe
-          ref={terminalIframeRef}
-          src="/mithlesh-portfolio/index.html"
-          title="Arun Kumar Portfolio"
-          tabIndex={showMithleshSite ? 0 : -1}
-          onLoad={() => {
-            terminalIframeRef.current?.contentWindow?.postMessage(
-              { type: "arun-terminal-mode", mode: terminalMode },
-              "*"
-            );
-          }}
-          className="h-full w-full border-0"
-        />
-      </div>
     </div>
   );
 }
@@ -484,12 +293,44 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isThemeMenuOpen, setIsThemeMenuOpen] = useState(false);
+  const [terminalAppearance, setTerminalAppearance] = useState<"dark" | "light">("dark");
+
   const activeId = useScrollSpy(sectionIds);
   const { theme, setTheme, mounted } = useThemeContext();
   const { is3DActive } = useExperienceMode();
+
   const isCyberpunk = theme === "cyberpunk";
-  const isFloating3D = is3DActive && theme === "dark";
+  const isTerminal = theme === "terminal";
+  const isLight = theme === "light";
+  const isColobus = theme === "colobus";
+  const isFloating3D = is3DActive && !isCyberpunk;
   const navLens = useLiquidRefraction<HTMLElement>(theme === "liquid-glass");
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => {
+      const savedMode = safeStorageGet("local", "arun-terminal-mode");
+      if (savedMode === "light" || savedMode === "dark") {
+        setTerminalAppearance(savedMode);
+      }
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  useEffect(() => {
+    if (theme === "terminal") {
+      document.documentElement.setAttribute("data-terminal-appearance", terminalAppearance);
+    } else {
+      document.documentElement.removeAttribute("data-terminal-appearance");
+    }
+  }, [terminalAppearance, theme]);
+
+  const toggleTerminalAppearance = () => {
+    setTerminalAppearance((prev) => {
+      const next = prev === "dark" ? "light" : "dark";
+      safeStorageSet("local", "arun-terminal-mode", next);
+      return next;
+    });
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -499,22 +340,38 @@ export function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [mobileOpen]);
 
-  /* ── Cyberpunk Navbar ── */
+  const winterVariant = isCyberpunk
+    ? "cyberpunk"
+    : isLight
+    ? "light"
+    : theme === "liquid-glass"
+    ? "liquid-glass"
+    : isTerminal
+    ? terminalAppearance === "light"
+      ? "light"
+      : "terminal"
+    : "default";
+
+  /* ── Cyberpunk Angular Command Bar ── */
   if (isCyberpunk) {
     return (
       <header
+        data-portfolio-navbar
+        data-nav-theme="cyberpunk"
         style={{
           position: "fixed",
           top: 0,
           left: 0,
           right: 0,
           zIndex: 50,
-          height: "80px",
+          height: "68px",
           background: "#000000",
-          borderBottom: "1px solid #FFFFFF",
+          borderBottom: "1px solid #00FF00",
           display: "flex",
           alignItems: "center",
         }}
@@ -522,23 +379,22 @@ export function Navbar() {
         <nav
           style={{
             width: "100%",
-            maxWidth: "1400px",
+            maxWidth: "1280px",
             margin: "0 auto",
-            padding: "0 1.5rem",
+            padding: "0 1.25rem",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            gap: "2rem",
+            gap: "1rem",
           }}
           role="navigation"
           aria-label="Main navigation"
         >
-          {/* Logo */}
           <a
             href="#home"
             style={{
               fontFamily: "'JetBrains Mono', monospace",
-              fontSize: "14px",
+              fontSize: "13px",
               fontWeight: 700,
               color: "#FFFFFF",
               textDecoration: "none",
@@ -549,15 +405,16 @@ export function Navbar() {
             onClick={() => setBrandReplay((previous) => previous + 1)}
           >
             <span style={{ color: "#00FF00" }}>&gt; </span>
-            <ScrambleText text={personal.name.split(" ")[0].toLowerCase()} suffix="@portfolio" suffixColor="#555555" replayKey={brandReplay} />
+            <ScrambleText
+              text={personal.name.split(" ")[0].toLowerCase()}
+              suffix="@portfolio"
+              suffixColor="#555555"
+              replayKey={brandReplay}
+            />
             <span className="cursor-blink" />
           </a>
 
-          {/* Desktop Nav Links */}
-          <div
-            className="hidden md:flex"
-            style={{ alignItems: "center", gap: "0rem" }}
-          >
+          <div className="hidden lg:flex items-center gap-0.5">
             {navLinks.map((link) => {
               const isActive = activeId === link.href.replace("#", "");
               const label = cyberpunkNavLabels[link.label] || link.label;
@@ -565,22 +422,16 @@ export function Navbar() {
                 <a
                   key={link.href}
                   href={link.href}
+                  aria-current={isActive ? "location" : undefined}
                   style={{
                     fontFamily: "'JetBrains Mono', monospace",
                     fontSize: "11px",
                     fontWeight: isActive ? 700 : 400,
-                    color: isActive ? "#00FF00" : "#555555",
-                    padding: "0.5rem 0.75rem",
+                    color: isActive ? "#00FF00" : "#888888",
+                    padding: "0.45rem 0.65rem",
                     textDecoration: "none",
-                    letterSpacing: "0.05em",
+                    letterSpacing: "0.04em",
                     borderBottom: isActive ? "2px solid #00FF00" : "2px solid transparent",
-                    transition: "all 0.1s steps(2)",
-                  }}
-                  onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.color = "#FFFFFF";
-                  }}
-                  onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.color = isActive ? "#00FF00" : "#555555";
                   }}
                 >
                   {label}
@@ -589,12 +440,13 @@ export function Navbar() {
             })}
           </div>
 
-          {/* Right: Theme list + Minimal Winter Toggle + Mobile */}
-          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+          <div className="flex items-center gap-2 shrink-0">
             {mounted && (
               <ThemeMenuControl
                 theme={theme}
                 setTheme={setTheme}
+                terminalAppearance={terminalAppearance}
+                onToggleTerminalAppearance={toggleTerminalAppearance}
                 isCyberpunk={true}
                 open={isThemeMenuOpen}
                 onToggle={() => setIsThemeMenuOpen((prev) => !prev)}
@@ -602,18 +454,12 @@ export function Navbar() {
               />
             )}
             {mounted && <WinterModeToggle variant="cyberpunk" />}
+            {mounted && <ThreeDModeButton compact={false} className="hidden sm:inline-flex" />}
+            {mounted && <ThreeDModeButton compact className="sm:hidden" />}
             <button
-              className="flex md:hidden"
+              type="button"
+              className="flex lg:hidden p-2 border border-[#333333] text-white cursor-pointer"
               onClick={() => setMobileOpen(!mobileOpen)}
-              style={{
-                fontFamily: "'JetBrains Mono', monospace",
-                fontSize: "12px",
-                color: "#FFFFFF",
-                background: "none",
-                border: "1px solid #333333",
-                padding: "0.4rem 0.6rem",
-                cursor: "pointer",
-              }}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
             >
@@ -622,43 +468,19 @@ export function Navbar() {
           </div>
         </nav>
 
-        {/* Cyberpunk Mobile Menu */}
         {mobileOpen && (
-          <div
-            style={{
-              position: "fixed",
-              top: "80px",
-              right: 0,
-              bottom: 0,
-              width: "280px",
-              background: "#000000",
-              borderLeft: "1px solid #FFFFFF",
-              padding: "1.5rem",
-              display: "flex",
-              flexDirection: "column",
-              gap: "0.25rem",
-              zIndex: 50,
-            }}
-          >
+          <div className="fixed top-[68px] right-0 bottom-0 w-72 bg-black border-l border-[#00FF00] p-5 flex flex-col gap-1 z-50 lg:hidden">
             {navLinks.map((link) => {
               const isActive = activeId === link.href.replace("#", "");
-              const label = cyberpunkNavLabels[link.label] || link.label;
               return (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  style={{
-                    fontFamily: "'JetBrains Mono', monospace",
-                    fontSize: "12px",
-                    color: isActive ? "#00FF00" : "#666666",
-                    padding: "0.75rem 1rem",
-                    textDecoration: "none",
-                    borderBottom: "1px solid #111111",
-                    display: "block",
-                  }}
+                  className="font-mono text-xs px-3 py-3 border-b border-[#111111]"
+                  style={{ color: isActive ? "#00FF00" : "#AAAAAA" }}
                 >
-                  {label}
+                  {cyberpunkNavLabels[link.label] || link.label}
                 </a>
               );
             })}
@@ -668,10 +490,23 @@ export function Navbar() {
     );
   }
 
-  /* ── Default (dark / light / liquid-glass / colobus) Navbar ── */
+  /* ── Unified Multi-Theme Navbar (Dark, Light, Colobus, Liquid Glass, Terminal) ── */
+  const floatingNavClasses = isTerminal
+    ? "border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 shadow-lg rounded-[8px]"
+    : isLight
+    ? "border border-slate-200/80 bg-white/90 shadow-[0_10px_30px_rgba(15,23,42,0.08)] rounded-[18px]"
+    : isColobus
+    ? "border border-[#D4AF37]/50 bg-[#FEFDEF]/95 shadow-[0_8px_24px_rgba(0,96,74,0.1)] rounded-[6px]"
+    : theme === "liquid-glass"
+    ? "border border-[var(--border-subtle)] bg-[var(--bg-glass)] shadow-[0_10px_30px_rgba(139,94,60,0.1)] rounded-[20px]"
+    : scrolled
+    ? "border-white/15 bg-[#080B10]/85 shadow-[0_14px_38px_rgba(0,0,0,0.52)] rounded-[20px]"
+    : "border-white/10 bg-[#0B0F14]/70 shadow-[0_8px_28px_rgba(0,0,0,0.34)] rounded-[20px]";
+
   return (
     <motion.header
       data-portfolio-navbar
+      data-nav-theme={theme}
       data-floating-nav={isFloating3D ? "3d" : "classic"}
       variants={navbarVariants}
       initial={false}
@@ -682,7 +517,9 @@ export function Navbar() {
           ? "px-3 pt-3 sm:px-4 sm:pt-3.5 pointer-events-none"
           : scrolled
             ? "glass shadow-md"
-            : "bg-transparent"
+            : isTerminal
+              ? "border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95"
+              : "bg-transparent"
       )}
     >
       <nav
@@ -692,17 +529,15 @@ export function Navbar() {
           "mx-auto flex items-center justify-between gap-2 transition-all duration-300",
           isFloating3D
             ? cn(
-                "pointer-events-auto max-w-[1216px] h-[62px] px-4 sm:px-5 rounded-[20px] border backdrop-blur-md",
-                scrolled
-                  ? "border-white/15 bg-[#080B10]/85 shadow-[0_14px_38px_rgba(0,0,0,0.52)]"
-                  : "border-white/10 bg-[#0B0F14]/70 shadow-[0_8px_28px_rgba(0,0,0,0.34)]"
+                "pointer-events-auto max-w-[1216px] h-[62px] px-4 sm:px-5 border backdrop-blur-md",
+                floatingNavClasses
               )
-            : "max-w-6xl px-4 sm:px-6 h-16"
+            : "max-w-[1240px] px-4 sm:px-6 h-16"
         )}
         role="navigation"
         aria-label="Main navigation"
       >
-        {/* Logo */}
+        {/* Left: Brand Logo */}
         <a
           href="#home"
           className="inline-flex items-center gap-2 font-mono text-sm font-semibold tracking-tight transition-colors shrink-0"
@@ -710,101 +545,88 @@ export function Navbar() {
           aria-label="Go to top"
           onClick={() => setBrandReplay((previous) => previous + 1)}
         >
-          {isFloating3D && (
+          {(isFloating3D || isTerminal) && (
             <TerminalIcon size={15} className="opacity-85 shrink-0" aria-hidden="true" />
           )}
           <span className="whitespace-nowrap">
-            <ScrambleText text={personal.name.split(" ")[0].toLowerCase()} suffix="@portfolio" suffixColor="var(--text-muted)" replayKey={brandReplay} />
+            <ScrambleText
+              text={personal.name.split(" ")[0].toLowerCase()}
+              suffix={isTerminal ? "@workstation" : "@portfolio"}
+              suffixColor="var(--text-muted)"
+              replayKey={brandReplay}
+            />
             <span className="cursor-blink" />
           </span>
         </a>
 
-        {/* Desktop Nav */}
-        <div className="portfolio-desktop-nav hidden md:flex items-center gap-1 lg:gap-2">
+        {/* Center: Desktop Navigation Links */}
+        <div className="portfolio-desktop-nav hidden lg:flex items-center gap-1">
           {navLinks.map((link) => {
             const isActive = activeId === link.href.replace("#", "");
+            const label = isTerminal ? terminalNavLabels[link.label] || link.label : link.label;
             return (
               <a
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? "location" : undefined}
                 className={cn(
-                  "relative px-3 py-2 text-sm font-medium rounded-[var(--radius-sm)] transition-colors duration-200",
+                  "relative px-3 py-2 font-medium rounded-[var(--radius-sm)] transition-colors duration-200",
+                  isTerminal ? "font-mono text-xs" : "text-sm",
                   !isFloating3D && isActive
                     ? "bg-[var(--accent-primary-glow)]"
                     : "hover:bg-[var(--bg-surface-hover)]"
                 )}
                 style={{
-                  color: isActive ? "var(--accent-text)" : "var(--text-secondary)",
+                  color: isActive ? "var(--accent-text, var(--accent-primary))" : "var(--text-secondary)",
                 }}
               >
                 {isFloating3D && isActive && (
                   <AnimatedBackgroundIndicator
                     layoutId="navbar-active-pill"
-                    className="rounded-lg border border-[#8B5CF6]/35 bg-[#8B5CF6]/15"
+                    className={cn(
+                      isColobus
+                        ? "rounded-none border-b-2 border-[#00604A] bg-[#00604A]/10"
+                        : isTerminal
+                        ? "rounded-[4px] border border-[var(--border-accent)] bg-[var(--accent-primary-glow)]"
+                        : "rounded-lg border border-[var(--accent-primary)]/35 bg-[var(--accent-primary-glow)]"
+                    )}
                   />
                 )}
-                <span className="relative z-[1]">{link.label}</span>
+                <span className="relative z-[1] whitespace-nowrap">{label}</span>
               </a>
             );
           })}
-
-          {/* Theme menu */}
-          {mounted && (
-            <ThemeMenuControl
-              theme={theme}
-              setTheme={setTheme}
-              isCyberpunk={false}
-              open={isThemeMenuOpen}
-              onToggle={() => setIsThemeMenuOpen((prev) => !prev)}
-              onClose={() => setIsThemeMenuOpen(false)}
-            />
-          )}
-
-          {/* Minimal Frost & Snow icon toggle */}
-          {mounted && (
-            <WinterModeToggle
-              variant={
-                theme === "light"
-                  ? "light"
-                  : theme === "liquid-glass"
-                  ? "liquid-glass"
-                  : "default"
-              }
-            />
-          )}
-
-          {/* Optional 3D Mode button — Arun Dark only */}
-          {mounted && theme === "dark" && <ThreeDModeButton />}
         </div>
 
-        {/* Mobile Controls */}
-        <div className="portfolio-mobile-controls flex md:hidden items-center gap-1">
+        {/* Right: Theme selector + Winter toggle + Universal 3D Mini Pill */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {mounted && (
             <ThemeMenuControl
               theme={theme}
               setTheme={setTheme}
+              terminalAppearance={terminalAppearance}
+              onToggleTerminalAppearance={toggleTerminalAppearance}
               isCyberpunk={false}
               open={isThemeMenuOpen}
               onToggle={() => setIsThemeMenuOpen((prev) => !prev)}
               onClose={() => setIsThemeMenuOpen(false)}
             />
           )}
+
+          {mounted && <WinterModeToggle variant={winterVariant} />}
+
+          {/* Universal 3D Mode button — available on ALL 6 themes */}
           {mounted && (
-            <WinterModeToggle
-              variant={
-                theme === "light"
-                  ? "light"
-                  : theme === "liquid-glass"
-                  ? "liquid-glass"
-                  : "default"
-              }
-            />
+            <>
+              <ThreeDModeButton className="hidden sm:inline-flex" />
+              <ThreeDModeButton compact className="sm:hidden" />
+            </>
           )}
-          {mounted && theme === "dark" && <ThreeDModeButton compact />}
+
           <button
+            type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="p-2 rounded-[var(--radius-sm)]"
+            className="flex lg:hidden p-2 rounded-[var(--radius-sm)] cursor-pointer"
             style={{ color: "var(--text-primary)" }}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
@@ -814,7 +636,7 @@ export function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <>
@@ -822,7 +644,7 @@ export function Navbar() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="portfolio-mobile-backdrop fixed inset-0 top-16 bg-black/50 backdrop-blur-sm md:hidden"
+              className="portfolio-mobile-backdrop fixed inset-0 top-16 bg-black/50 backdrop-blur-sm lg:hidden"
               onClick={() => setMobileOpen(false)}
             />
             <motion.div
@@ -831,40 +653,33 @@ export function Navbar() {
               animate="open"
               exit="closed"
               data-liquid-chrome
-              className="portfolio-mobile-drawer fixed top-16 right-0 bottom-0 w-72 md:hidden p-6 flex flex-col gap-2"
-              style={{ background: "var(--bg-surface)", borderLeft: "1px solid var(--border-subtle)" }}
+              className="portfolio-mobile-drawer fixed top-16 right-0 bottom-0 w-72 lg:hidden p-6 flex flex-col gap-2 overflow-y-auto"
+              style={{
+                background: "var(--bg-surface)",
+                borderLeft: "1px solid var(--border-subtle)",
+              }}
             >
-              {mounted && (
-                <ThemeMenuControl
-                  theme={theme}
-                  setTheme={setTheme}
-                  isCyberpunk={false}
-                  open={isThemeMenuOpen}
-                  onToggle={() => setIsThemeMenuOpen((prev) => !prev)}
-                  onClose={() => setIsThemeMenuOpen(false)}
-                />
-              )}
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={cn(
-                    "px-4 py-3 text-sm font-medium rounded-[var(--radius-sm)] transition-all",
-                    activeId === link.href.replace("#", "")
-                      ? "bg-[var(--accent-primary-glow)]"
-                      : ""
-                  )}
-                  style={{
-                    color:
-                      activeId === link.href.replace("#", "")
-                        ? "var(--accent-text)"
-                        : "var(--text-secondary)",
-                  }}
-                >
-                  {link.label}
-                </a>
-              ))}
+              {navLinks.map((link) => {
+                const isActive = activeId === link.href.replace("#", "");
+                const label = isTerminal ? terminalNavLabels[link.label] || link.label : link.label;
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={cn(
+                      "px-4 py-3 text-sm font-medium rounded-[var(--radius-sm)] transition-all",
+                      isTerminal && "font-mono",
+                      isActive ? "bg-[var(--accent-primary-glow)]" : ""
+                    )}
+                    style={{
+                      color: isActive ? "var(--accent-text, var(--accent-primary))" : "var(--text-secondary)",
+                    }}
+                  >
+                    {label}
+                  </a>
+                );
+              })}
             </motion.div>
           </>
         )}
