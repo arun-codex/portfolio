@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown } from "lucide-react";
 import { useThemeContext } from "@/components/providers/ThemeProvider";
+import { useWinterMode } from "@/hooks/useWinterMode";
 import { WinterModeToggle } from "@/components/winter/WinterModeToggle";
 import {
   ALL_THEME_IDS,
@@ -38,6 +39,7 @@ function safeSet(key: string, value: string): void {
  */
 export function LegacyArunTerminalOverlay() {
   const { theme, setTheme, mounted } = useThemeContext();
+  const { enabled: winterEnabled, setEnabled: setWinterEnabled } = useWinterMode();
   const [menuOpen, setMenuOpen] = useState(false);
   const [terminalMode, setTerminalMode] = useState<"dark" | "light">("dark");
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
@@ -103,6 +105,32 @@ export function LegacyArunTerminalOverlay() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
+
+  // Validated same-origin bridge forwarding allowlisted Winter commands to the single WinterEngine
+  useEffect(() => {
+    if (!active) return;
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return;
+      if (event.source !== iframeRef.current?.contentWindow) return;
+      const payload = event.data as { type?: string; action?: string } | null;
+      if (!payload || payload.type !== "arunx-winter-command") return;
+      const action = payload.action;
+      if (action === "winter-on") {
+        setWinterEnabled(true);
+      } else if (action === "winter-off") {
+        setWinterEnabled(false);
+      } else if (action === "winter-status") {
+        iframeRef.current?.contentWindow?.postMessage(
+          { type: "arunx-winter-status", enabled: winterEnabled },
+          window.location.origin
+        );
+      } else if (action && ["clear", "gust", "light", "normal"].includes(action)) {
+        window.dispatchEvent(new CustomEvent("arunx:winter-command", { detail: { action } }));
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [active, setWinterEnabled, winterEnabled]);
 
   if (!active || typeof document === "undefined") return null;
 

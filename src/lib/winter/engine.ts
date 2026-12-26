@@ -30,6 +30,7 @@ import {
 } from "./snowman";
 import { renderLooseSnowball, renderSnowman } from "./snowmanRenderer";
 import { SnowSurfaceRegistry } from "./surfaceRegistry";
+import { subscribeIdCardEvents } from "@/components/three/shared/interactionEvents";
 import type {
   ActiveDragState,
   PowderParticle,
@@ -114,6 +115,7 @@ export class WinterEngine {
   private boundVisibility: () => void;
   private boundBlur: () => void;
   private boundWinterCmd: (e: Event) => void;
+  private unsubIdCard: (() => void) | null = null;
   private gustStrength = 0;
   private intensityScale = 1;
   private lastTerminalAppearance: "dark" | "light" = "dark";
@@ -189,6 +191,12 @@ export class WinterEngine {
     window.addEventListener("blur", this.boundBlur);
     window.addEventListener("arunx:winter-command", this.boundWinterCmd);
     document.addEventListener("visibilitychange", this.boundVisibility);
+    // Shed subtle powder particles when the 3D ID card is dragged vigorously
+    this.unsubIdCard = subscribeIdCardEvents((detail) => {
+      if (detail.type === "drag-move" && detail.screenX !== undefined && detail.screenY !== undefined) {
+        this.spawnPowder(detail.screenX, Math.max(0, detail.screenY - 56), 2, 48);
+      }
+    });
 
     this.lastFrameMs = performance.now();
     this.renderFrame();
@@ -282,6 +290,8 @@ export class WinterEngine {
     window.removeEventListener("blur", this.boundBlur);
     window.removeEventListener("arunx:winter-command", this.boundWinterCmd);
     document.removeEventListener("visibilitychange", this.boundVisibility);
+    this.unsubIdCard?.();
+    this.unsubIdCard = null;
 
     this.registry.stop();
     this.registry.clearAllState();

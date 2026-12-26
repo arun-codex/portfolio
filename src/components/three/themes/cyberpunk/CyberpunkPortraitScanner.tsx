@@ -94,10 +94,10 @@ export function CyberpunkPortraitScanner({
       className="relative h-full w-full select-none"
       style={{ perspective: "900px" }}
     >
-      {/* Technical labels positioned cleanly outside the portrait */}
+      {/* Technical labels positioned cleanly outside the targeting brackets */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-6 left-0 right-0 flex items-center justify-between font-mono text-[10px] tracking-[0.14em]"
+        className="pointer-events-none absolute -top-9 left-0 right-0 flex items-center justify-between font-mono text-[10px] tracking-[0.14em]"
         style={{ color: scanning ? "#00FF00" : "#00CC66" }}
       >
         <span>[ARUNX]</span>
@@ -190,10 +190,10 @@ export function CyberpunkPortraitScanner({
         />
       </div>
 
-      {/* Bottom technical status line */}
+      {/* Bottom technical status line positioned cleanly outside the targeting brackets */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-6 left-0 right-0 flex items-center justify-between font-mono text-[10px] tracking-[0.12em]"
+        className="pointer-events-none absolute -bottom-9 left-0 right-0 flex items-center justify-between font-mono text-[10px] tracking-[0.12em]"
       >
         <span style={{ color: "#A0A0A0" }}>
           <span className="mr-1.5 inline-block h-1.5 w-1.5 bg-[#00FF00]" />
