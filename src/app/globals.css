@@ -2398,6 +2398,23 @@ html.light[data-winter-mode="active"] [data-snow-surface] {
   animation: arunx-grid-drift 4s linear infinite;
 }
 
+@keyframes cyberpunk-portrait-scan {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(320px);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .arunx-cyber-matrix-grid {
     animation: none !important;

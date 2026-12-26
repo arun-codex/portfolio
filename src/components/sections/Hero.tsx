@@ -12,7 +12,6 @@ import { MagneticButton } from "@/components/motion/MagneticButton";
 import { INTERACTION_LIMITS_V3 } from "@/lib/motion/config";
 import { useExperienceMode } from "@/hooks/useExperienceMode";
 import { useThemeContext } from "@/components/providers/ThemeProvider";
-import { TerminalWorkstationConsole } from "@/components/three/themes/terminal/WorkstationScene";
 import { Download, ArrowDown, Mail } from "lucide-react";
 import Image from "next/image";
 import * as LucideIcons from "lucide-react";
@@ -20,6 +19,13 @@ import { Github, Linkedin, Instagram } from "@/components/ui/SocialIcons";
 
 const CyberRings = dynamic(
   () => import("@/components/three/cyber-rings/CyberRings").then((m) => m.CyberRings),
+  { ssr: false }
+);
+const CyberpunkPortraitScanner = dynamic(
+  () =>
+    import("@/components/three/themes/cyberpunk/CyberpunkPortraitScanner").then(
+      (m) => m.CyberpunkPortraitScanner
+    ),
   { ssr: false }
 );
 
@@ -33,7 +39,9 @@ const socialIconMap: Record<string, React.ElementType> = {
 export function Hero() {
   const { is3DActive } = useExperienceMode();
   const { theme } = useThemeContext();
-  const showCyberRings = is3DActive;
+  // Explicitly scope hero effects per theme — zero cross-theme leakage!
+  const showCyberRings = is3DActive && theme === "dark";
+  const showCyberpunkScanner = is3DActive && theme === "cyberpunk";
 
   return (
     <section
@@ -165,8 +173,6 @@ export function Hero() {
                 );
               })}
             </motion.div>
-            {/* Native Arun Terminal interactive workstation console */}
-            {theme === "terminal" && <TerminalWorkstationConsole />}
           </motion.div>
 
           {/* Profile Image */}
@@ -205,6 +211,21 @@ export function Hero() {
                   </div>
                 </div>
               </CyberRings>
+            ) : showCyberpunkScanner ? (
+              <CyberpunkPortraitScanner
+                enabled={showCyberpunkScanner}
+                label={`Run decorative scanner on ${personal.name}'s profile photo`}
+              >
+                <Image
+                  src="/images/profile.png"
+                  alt={`Profile photo of ${personal.name}`}
+                  width={320}
+                  height={320}
+                  sizes="(max-width: 640px) 256px, (max-width: 1024px) 288px, 320px"
+                  className="w-full h-full object-cover"
+                  priority
+                />
+              </CyberpunkPortraitScanner>
             ) : (
               <>
                 <div
