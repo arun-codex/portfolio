@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { fadeInUp, cardHover, cardTap } from "@/lib/animations";
 import { ExternalLink } from "lucide-react";
 import { Github } from "@/components/ui/SocialIcons";

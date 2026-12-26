@@ -1,17 +1,19 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { navbarVariants, mobileMenuVariants } from "@/lib/animations";
 import { useLiquidRefraction } from "@/hooks/useLiquidRefraction";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { useThemeContext } from "@/components/providers/ThemeProvider";
+import { useExperienceMode } from "@/hooks/useExperienceMode";
+import { AnimatedBackgroundIndicator } from "@/components/motion/AnimatedBackground";
 import { ThreeDModeButton } from "@/components/ui/ThreeDModeButton";
 import { WinterModeToggle } from "@/components/winter/WinterModeToggle";
 import { navLinks, personal } from "@/data/personal";
 import { cn } from "@/lib/utils";
 import { ScrambleText } from "@/components/ui/ScrambleText";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, Terminal as TerminalIcon } from "lucide-react";
 
 function safeStorageGet(storage: "local" | "session", key: string): string | null {
   if (typeof window === "undefined") return null;
@@ -484,7 +486,9 @@ export function Navbar() {
   const [isThemeMenuOpen, setIsThemeMenuOpen] = useState(false);
   const activeId = useScrollSpy(sectionIds);
   const { theme, setTheme, mounted } = useThemeContext();
+  const { is3DActive } = useExperienceMode();
   const isCyberpunk = theme === "cyberpunk";
+  const isFloating3D = is3DActive && theme === "dark";
   const navLens = useLiquidRefraction<HTMLElement>(theme === "liquid-glass");
 
   useEffect(() => {
@@ -664,62 +668,86 @@ export function Navbar() {
     );
   }
 
-  /* ── Default (dark / light) Navbar ── */
+  /* ── Default (dark / light / liquid-glass / colobus) Navbar ── */
   return (
     <motion.header
       data-portfolio-navbar
+      data-floating-nav={isFloating3D ? "3d" : "classic"}
       variants={navbarVariants}
       initial={false}
       animate="visible"
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        scrolled
-          ? "glass shadow-md"
-          : "bg-transparent"
+        isFloating3D
+          ? "px-3 pt-3 sm:px-4 sm:pt-3.5 pointer-events-none"
+          : scrolled
+            ? "glass shadow-md"
+            : "bg-transparent"
       )}
     >
       <nav
         ref={navLens}
         data-liquid-chrome
-        className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2"
+        className={cn(
+          "mx-auto flex items-center justify-between gap-2 transition-all duration-300",
+          isFloating3D
+            ? cn(
+                "pointer-events-auto max-w-[1216px] h-[62px] px-4 sm:px-5 rounded-[20px] border backdrop-blur-md",
+                scrolled
+                  ? "border-white/15 bg-[#080B10]/85 shadow-[0_14px_38px_rgba(0,0,0,0.52)]"
+                  : "border-white/10 bg-[#0B0F14]/70 shadow-[0_8px_28px_rgba(0,0,0,0.34)]"
+              )
+            : "max-w-6xl px-4 sm:px-6 h-16"
+        )}
         role="navigation"
         aria-label="Main navigation"
       >
         {/* Logo */}
         <a
           href="#home"
-          className="font-mono text-sm font-semibold tracking-tight transition-colors"
+          className="inline-flex items-center gap-2 font-mono text-sm font-semibold tracking-tight transition-colors shrink-0"
           style={{ color: "var(--accent-primary)" }}
           aria-label="Go to top"
           onClick={() => setBrandReplay((previous) => previous + 1)}
         >
-          <ScrambleText text={personal.name.split(" ")[0].toLowerCase()} suffix="@portfolio" suffixColor="var(--text-muted)" replayKey={brandReplay} />
-          <span className="cursor-blink" />
+          {isFloating3D && (
+            <TerminalIcon size={15} className="opacity-85 shrink-0" aria-hidden="true" />
+          )}
+          <span className="whitespace-nowrap">
+            <ScrambleText text={personal.name.split(" ")[0].toLowerCase()} suffix="@portfolio" suffixColor="var(--text-muted)" replayKey={brandReplay} />
+            <span className="cursor-blink" />
+          </span>
         </a>
 
         {/* Desktop Nav */}
-        <div className="portfolio-desktop-nav hidden md:flex items-center gap-3">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              aria-current={activeId === link.href.replace("#", "") ? "location" : undefined}
-              className={cn(
-                "px-3 py-2 text-sm font-medium rounded-[var(--radius-sm)] transition-all duration-200",
-                activeId === link.href.replace("#", "")
-                  ? "bg-[var(--accent-primary-glow)]"
-                  : "hover:bg-[var(--bg-surface-hover)]"
-              )}
-              style={{
-                color:
-                  activeId === link.href.replace("#", "")
-                    ? "var(--accent-text)"
-                    : "var(--text-secondary)",
-              }}
-            >
-              {link.label}
-            </a>
-          ))}
+        <div className="portfolio-desktop-nav hidden md:flex items-center gap-1 lg:gap-2">
+          {navLinks.map((link) => {
+            const isActive = activeId === link.href.replace("#", "");
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? "location" : undefined}
+                className={cn(
+                  "relative px-3 py-2 text-sm font-medium rounded-[var(--radius-sm)] transition-colors duration-200",
+                  !isFloating3D && isActive
+                    ? "bg-[var(--accent-primary-glow)]"
+                    : "hover:bg-[var(--bg-surface-hover)]"
+                )}
+                style={{
+                  color: isActive ? "var(--accent-text)" : "var(--text-secondary)",
+                }}
+              >
+                {isFloating3D && isActive && (
+                  <AnimatedBackgroundIndicator
+                    layoutId="navbar-active-pill"
+                    className="rounded-lg border border-[#8B5CF6]/35 bg-[#8B5CF6]/15"
+                  />
+                )}
+                <span className="relative z-[1]">{link.label}</span>
+              </a>
+            );
+          })}
 
           {/* Theme menu */}
           {mounted && (

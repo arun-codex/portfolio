@@ -2,7 +2,8 @@
 
 import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
+import { useAutoAnimate } from "@formkit/auto-animate/react";
 import { Box, LayoutGrid } from "lucide-react";
 import { staggerContainerFast, fadeInUp } from "@/lib/animations";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -33,6 +34,7 @@ export function Skills() {
   // Dark theme supports an "All Skills" Fibonacci sphere overview alongside every category.
   const [darkFilter, setDarkFilter] = useState<SkillsFilter>(ALL_SKILLS_FILTER);
   const [viewMode, setViewMode] = useState<SkillsViewMode>("3d");
+  const [gridListRef] = useAutoAnimate<HTMLDivElement>();
 
   const darkCategories = useMemo<SkillsFilter[]>(
     () => [ALL_SKILLS_FILTER, ...skillCategories],
@@ -157,6 +159,7 @@ export function Skills() {
           /* Skills Grid (unchanged for all non-dark themes + dark Grid View) */
           <AnimatePresence mode="wait">
             <motion.div
+              ref={gridListRef}
               key={isEnhanced ? `3d-${darkFilter}` : activeCategory}
               variants={staggerContainerFast}
               initial="hidden"

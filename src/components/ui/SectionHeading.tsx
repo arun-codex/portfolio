@@ -1,9 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { fadeInUp } from "@/lib/animations";
 import { cn } from "@/lib/utils";
 import { CurioHeadingText } from "@/components/ui/CurioHeadingText";
+import { AnimatedHeading } from "@/components/motion/AnimatedHeading";
+import { useExperienceMode } from "@/hooks/useExperienceMode";
 
 interface SectionHeadingProps {
   title: string;
@@ -18,6 +20,8 @@ export function SectionHeading({
   className,
   align = "center",
 }: SectionHeadingProps) {
+  const { is3DActive } = useExperienceMode();
+
   return (
     <motion.div
       variants={fadeInUp}
@@ -37,11 +41,19 @@ export function SectionHeading({
       >
         {title}
       </span>
-      {subtitle && (
-        <h2 aria-label={subtitle} className="text-3xl md:text-4xl font-bold" style={{ color: "var(--text-primary)" }}>
-          <CurioHeadingText text={subtitle} />
-        </h2>
-      )}
+      {subtitle &&
+        (is3DActive ? (
+          <AnimatedHeading
+            text={subtitle}
+            as="h2"
+            className="text-3xl md:text-4xl font-bold"
+            style={{ color: "var(--text-primary)" }}
+          />
+        ) : (
+          <h2 aria-label={subtitle} className="text-3xl md:text-4xl font-bold" style={{ color: "var(--text-primary)" }}>
+            <CurioHeadingText text={subtitle} />
+          </h2>
+        ))}
       <div
         data-section-rule
         className="mt-4 mx-auto h-1 w-12 rounded-full"

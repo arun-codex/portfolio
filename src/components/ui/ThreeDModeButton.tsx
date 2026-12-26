@@ -2,6 +2,8 @@
 
 import { useId, useState } from "react";
 import { useExperienceMode } from "@/hooks/useExperienceMode";
+import { MagneticButton } from "@/components/motion/MagneticButton";
+import { INTERACTION_LIMITS_V3 } from "@/lib/motion/config";
 import { cn } from "@/lib/utils";
 import { CrystalCubeIcon } from "./CrystalCubeIcon";
 
@@ -12,8 +14,10 @@ interface ThreeDModeButtonProps {
 }
 
 /**
- * Option D — Premium Liquid Glass capsule button with a faceted crystal cube.
- * Rendered exclusively in Arun Dark theme immediately beside the Theme selector.
+ * Option B — Mini Pill Liquid Glass 3D Mode toggle with a faceted crystal cube.
+ * Desktop visible capsule: 68 x 32px with subtle magnetic pull (max 2px).
+ * Mobile compact variant: crystal icon with >= 44 x 44px interactive touch target.
+ * Rendered exclusively in Arun Dark theme beside the Theme & Winter controls.
  */
 export function ThreeDModeButton({
   compact = false,
@@ -35,78 +39,67 @@ export function ThreeDModeButton({
     : "Enable interactive 3D experience";
 
   return (
-    <button
-      type="button"
-      onClick={toggle3D}
-      onPointerEnter={() => setHovered(true)}
-      onPointerLeave={() => setHovered(false)}
-      aria-pressed={is3DActive}
-      aria-label="3D Mode"
-      aria-describedby={descId}
-      title={tooltip}
-      data-three-d-mode-button
-      data-mode={is3DActive ? "3d" : "classic"}
-      data-transitioning={isTransitioning ? "true" : "false"}
-      className={cn(
-        "liquid-glass-3d-btn relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full select-none cursor-pointer",
-        "focus:outline-none focus-visible:ring-2 focus-visible:ring-[#67E8F9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0F14]",
-        compact
-          ? "h-9 px-2.5 gap-1.5 min-w-[68px]"
-          : "h-9 px-3.5 gap-2 min-w-[122px]",
-        is3DActive ? "liquid-glass-3d-btn--active" : "liquid-glass-3d-btn--idle",
-        className
-      )}
+    <MagneticButton
+      enabled={!compact}
+      maxPx={INTERACTION_LIMITS_V3.magneticButtonMaxPx}
+      className="inline-flex shrink-0 items-center justify-center"
     >
-      {/* Travelling specular highlight sheen on hover */}
-      <span aria-hidden="true" className="liquid-glass-3d-sheen" />
-
-      {/* Top specular glass rim */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-2 top-0 h-px"
-        style={{
-          background: is3DActive
-            ? "linear-gradient(90deg, transparent, rgba(167,139,250,0.85), rgba(103,232,249,0.78), transparent)"
-            : "linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent)",
-        }}
-      />
-
-      <CrystalCubeIcon
-        active={is3DActive}
-        hovered={hovered}
-        transitioning={isTransitioning}
-        size={compact ? 18 : 20}
-      />
-
-      <span
+      <button
+        type="button"
+        onClick={toggle3D}
+        onPointerEnter={() => setHovered(true)}
+        onPointerLeave={() => setHovered(false)}
+        aria-pressed={is3DActive}
+        aria-label="3D Mode"
+        aria-describedby={descId}
+        title={tooltip}
+        data-three-d-mode-button
+        data-mode={is3DActive ? "3d" : "classic"}
+        data-transitioning={isTransitioning ? "true" : "false"}
         className={cn(
-          "relative z-[1] whitespace-nowrap font-medium tracking-[-0.01em]",
-          compact ? "text-[12px]" : "text-[13px]"
+          "liquid-glass-3d-btn relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full select-none cursor-pointer",
+          "focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080B10]",
+          compact
+            ? "h-11 w-11 min-h-[44px] min-w-[44px]"
+            : "h-8 w-[68px] px-2.5 gap-1.5",
+          is3DActive ? "liquid-glass-3d-btn--active" : "liquid-glass-3d-btn--idle",
+          className
         )}
-        style={{ color: is3DActive ? "#FFFFFF" : "#F1F5F9" }}
       >
-        {compact ? "3D" : "3D Mode"}
-      </span>
+        {/* Travelling specular highlight sheen on hover */}
+        <span aria-hidden="true" className="liquid-glass-3d-sheen" />
 
-      {/* Mint-green active indicator (width slot always reserved to prevent layout shift) */}
-      <span
-        aria-hidden="true"
-        className="relative z-[1] inline-flex h-2 w-2 shrink-0 items-center justify-center"
-      >
+        {/* Top specular glass rim */}
         <span
-          className="block h-[7px] w-[7px] rounded-full transition-all duration-300"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-2 top-0 h-px"
           style={{
-            backgroundColor: "#5EEAD4",
-            opacity: is3DActive ? 1 : 0,
-            transform: is3DActive ? "scale(1)" : "scale(0.4)",
-            boxShadow: is3DActive ? "0 0 8px rgba(94, 234, 212, 0.85)" : "none",
+            background: is3DActive
+              ? "linear-gradient(90deg, transparent, rgba(167,139,250,0.88), rgba(34,211,238,0.82), transparent)"
+              : "linear-gradient(90deg, transparent, rgba(203,213,225,0.42), transparent)",
           }}
         />
-      </span>
 
-      <span id={descId} className="sr-only">
-        {tooltip}
-      </span>
-    </button>
+        <CrystalCubeIcon
+          active={is3DActive}
+          hovered={hovered}
+          transitioning={isTransitioning}
+          size={compact ? 18 : 16}
+        />
+
+        {!compact && (
+          <span
+            className="relative z-[1] whitespace-nowrap text-[11px] font-semibold tracking-[0.04em]"
+            style={{ color: is3DActive ? "#F1F5F9" : "#CBD5E1" }}
+          >
+            3D
+          </span>
+        )}
+
+        <span id={descId} className="sr-only">
+          {tooltip}
+        </span>
+      </button>
+    </MagneticButton>
   );
 }

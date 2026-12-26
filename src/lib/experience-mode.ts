@@ -10,8 +10,8 @@ export type ExperienceMode = "classic" | "3d";
 export type ExperienceTransitionState = "idle" | "enabling" | "disabling";
 
 export const EXPERIENCE_TRANSITION_MS = {
-  enabling: 900,
-  disabling: 550,
+  enabling: 1250,
+  disabling: 600,
 } as const;
 
 export const SECTION_ANCHOR_IDS = [

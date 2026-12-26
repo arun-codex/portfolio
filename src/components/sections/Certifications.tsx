@@ -1,14 +1,21 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion } from "motion/react";
 import { staggerContainer, fadeInUp } from "@/lib/animations";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CertCard } from "@/components/ui/CertCard";
+import { InteractiveCard } from "@/components/motion/InteractiveCard";
+import { BorderBeam } from "@/components/motion/BorderBeam";
+import { InteractiveStatus } from "@/components/rive/InteractiveStatus";
 import { certifications } from "@/data/certifications";
 import { GlassCard } from "@/components/ui/GlassCard";
+import { useExperienceMode } from "@/hooks/useExperienceMode";
 import { Award, ExternalLink, Shield } from "lucide-react";
 
 export function Certifications() {
+  const { is3DActive } = useExperienceMode();
+  const [focusedId, setFocusedId] = useState<string | null>(null);
   const hasCerts = certifications.length > 0;
 
   return (
@@ -25,9 +32,26 @@ export function Certifications() {
               viewport={{ once: true, margin: "-100px" }}
               className="grid md:grid-cols-2 gap-6"
             >
-              {certifications.map((cert, i) => (
-                <CertCard key={cert.id} cert={cert} index={i} />
-              ))}
+              {certifications.map((cert, i) => {
+                const isFocused = focusedId === cert.id;
+                return (
+                  <div
+                    key={cert.id}
+                    className="relative rounded-[var(--radius-lg)]"
+                    onMouseEnter={() => setFocusedId(cert.id)}
+                    onMouseLeave={() => setFocusedId(null)}
+                    onFocusCapture={() => setFocusedId(cert.id)}
+                    onBlurCapture={() => setFocusedId(null)}
+                  >
+                    <InteractiveCard enabled={is3DActive} className="rounded-[var(--radius-lg)]">
+                      <div className="relative rounded-[var(--radius-lg)]">
+                        <CertCard cert={cert} index={i} />
+                        <BorderBeam active={is3DActive && isFocused} />
+                      </div>
+                    </InteractiveCard>
+                  </div>
+                );
+              })}
             </motion.div>
 
             <motion.div
@@ -43,7 +67,11 @@ export function Certifications() {
                     className="flex items-center justify-center w-10 h-10 rounded-[var(--radius-sm)] shrink-0"
                     style={{ background: "var(--accent-primary-glow)" }}
                   >
-                    <Shield size={18} style={{ color: "var(--accent-primary)" }} />
+                    {is3DActive ? (
+                      <InteractiveStatus variant="shield" state="idle" size={22} />
+                    ) : (
+                      <Shield size={18} style={{ color: "var(--accent-primary)" }} />
+                    )}
                   </div>
                   <div>
                     <h3 className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>

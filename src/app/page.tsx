@@ -6,12 +6,14 @@ import {
   ExperienceModeProvider,
   useExperienceModeContext,
 } from "@/components/providers/ExperienceModeProvider";
+import { ExperienceController } from "@/components/experience/ExperienceController";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { LoadingScreen } from "@/components/layout/LoadingScreen";
 import { Terminal } from "@/components/ui/Terminal";
 import { CurioCursor } from "@/components/ui/CurioCursor";
+import { CyberCursor } from "@/components/ui/CyberCursor";
 import { LiquidGlassCursor } from "@/components/ui/LiquidGlassCursor";
 import { ScanlineOverlay } from "@/components/ui/ScanlineOverlay";
 import { AskArunButton } from "@/components/ui/AskArun";
@@ -45,6 +47,7 @@ function PageContent() {
       {is3DActive && <CyberNetwork enabled={is3DActive} />}
       <LiquidGlassCursor enabled={theme === "liquid-glass"} />
       <CurioCursor enabled={theme === "colobus"} />
+      <CyberCursor enabled={is3DActive} />
       <ScanlineOverlay />
       <a href="#main-content" className="skip-link">
         Skip to main content
@@ -80,7 +83,9 @@ export default function Home() {
   return (
     <ThemeProvider>
       <ExperienceModeProvider>
-        <PageContent />
+        <ExperienceController>
+          <PageContent />
+        </ExperienceController>
       </ExperienceModeProvider>
     </ThemeProvider>
   );

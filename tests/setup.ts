@@ -51,7 +51,7 @@ beforeAll(() => {
     value: vi.fn(),
   });
 
-  vi.mock("framer-motion", () => {
+  vi.mock("motion/react", () => {
     const motionProps = new Set([
       "initial",
       "animate",

@@ -2,7 +2,8 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
+import { useAutoAnimate } from "@formkit/auto-animate/react";
 import { Box, LayoutGrid } from "lucide-react";
 import { staggerContainer, fadeInUp } from "@/lib/animations";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -30,6 +31,7 @@ export function Projects() {
   const [selectedProjectId, setSelectedProjectId] = useState<string>(
     projects[0]?.id ?? ""
   );
+  const [projectsGridRef] = useAutoAnimate<HTMLDivElement>();
 
   const filteredProjects = useMemo(
     () =>
@@ -155,6 +157,7 @@ export function Projects() {
             {/* Projects Grid */}
             <AnimatePresence mode="wait">
               <motion.div
+                ref={projectsGridRef}
                 key={activeFilter}
                 variants={staggerContainer}
                 initial="hidden"

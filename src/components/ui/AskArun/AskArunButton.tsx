@@ -1,9 +1,11 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { useThemeContext } from "@/components/providers/ThemeProvider";
+import { useExperienceMode } from "@/hooks/useExperienceMode";
 import { useLiquidRefraction } from "@/hooks/useLiquidRefraction";
+import { AssistantOrb } from "@/components/rive/AssistantOrb";
 import { AskArunPanel } from "./AskArunPanel";
 
 /**
@@ -17,7 +19,9 @@ import { AskArunPanel } from "./AskArunPanel";
  */
 export function AskArunButton() {
   const [isOpen, setIsOpen] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const { theme } = useThemeContext();
+  const { is3DActive } = useExperienceMode();
   const lens = useLiquidRefraction<HTMLButtonElement>(theme === "liquid-glass" && !isOpen);
 
   const handleClose = useCallback(() => setIsOpen(false), []);
@@ -54,6 +58,8 @@ export function AskArunButton() {
               data-liquid-chrome
               className="ask-arun-fab"
               onClick={handleToggle}
+              onPointerEnter={() => setHovered(true)}
+              onPointerLeave={() => setHovered(false)}
               aria-label="Open Ask Arun AI assistant"
               aria-expanded={isOpen}
               aria-haspopup="dialog"
@@ -62,7 +68,11 @@ export function AskArunButton() {
               whileTap={{ scale: 0.94 }}
               transition={{ duration: 0.3, ease: [0.34, 1.56, 0.64, 1] }}
             >
-              <SparkIcon />
+              {is3DActive ? (
+                <AssistantOrb state={hovered ? "hover" : "idle"} size={24} />
+              ) : (
+                <SparkIcon />
+              )}
             </motion.button>
           </motion.div>
         )}

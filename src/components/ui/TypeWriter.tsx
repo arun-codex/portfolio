@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { fadeIn } from "@/lib/animations";
 
 export function TypeWriter({ words }: { words: readonly string[] }) {

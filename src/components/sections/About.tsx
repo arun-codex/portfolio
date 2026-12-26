@@ -1,11 +1,12 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView } from "motion/react";
 import { useRef, useEffect, useState } from "react";
 import { fadeInLeft, fadeInRight, staggerContainer } from "@/lib/animations";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GlassCard } from "@/components/ui/GlassCard";
+import { RevealSection } from "@/components/motion/RevealSection";
 import { personal, brandTagline, stats } from "@/data/personal";
 import { useExperienceMode } from "@/hooks/useExperienceMode";
 import { Target, BookOpen, Shield } from "lucide-react";
@@ -193,7 +194,9 @@ export function About() {
 
             {/* Right: Physics-Based Draggable 3D ID Card (~42%) */}
             <motion.div variants={fadeInRight} className="lg:col-span-5 flex justify-center">
-              <CyberIdCard enabled={showIdCard} />
+              <RevealSection yOffset={24} className="w-full flex justify-center">
+                <CyberIdCard enabled={showIdCard} />
+              </RevealSection>
             </motion.div>
           </motion.div>
         ) : (

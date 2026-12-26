@@ -1,13 +1,15 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { fadeInUp, fadeInLeft, staggerContainer } from "@/lib/animations";
 import { personal, typingRoles, socialLinks } from "@/data/personal";
 import { Button } from "@/components/ui/Button";
 import { CurioHeadingText } from "@/components/ui/CurioHeadingText";
 import { TypeWriter } from "@/components/ui/TypeWriter";
 import { AnimatedGrid } from "@/components/ui/AnimatedGrid";
+import { MagneticButton } from "@/components/motion/MagneticButton";
+import { INTERACTION_LIMITS_V3 } from "@/lib/motion/config";
 import { useExperienceMode } from "@/hooks/useExperienceMode";
 import { Download, ArrowDown, Mail } from "lucide-react";
 import Image from "next/image";
@@ -97,27 +99,42 @@ export function Hero() {
 
             {/* CTA Buttons */}
             <div className="portfolio-hero-actions flex flex-wrap gap-3 justify-center lg:justify-start mb-8">
-              <Button
-                variant="primary"
-                href={personal.resumeUrl}
-                download
-                icon={<Download size={16} />}
+              <MagneticButton
+                enabled={is3DActive}
+                maxPx={INTERACTION_LIMITS_V3.magneticCtaMaxPx}
               >
-                Download Resume
-              </Button>
-              <Button
-                variant="ghost"
-                href="#projects"
+                <Button
+                  variant="primary"
+                  href={personal.resumeUrl}
+                  download
+                  icon={<Download size={16} />}
+                >
+                  Download Resume
+                </Button>
+              </MagneticButton>
+              <MagneticButton
+                enabled={is3DActive}
+                maxPx={INTERACTION_LIMITS_V3.magneticCtaMaxPx}
               >
-                View Projects
-              </Button>
-              <Button
-                variant="outline"
-                href="#contact"
-                icon={<Mail size={16} />}
+                <Button
+                  variant="ghost"
+                  href="#projects"
+                >
+                  View Projects
+                </Button>
+              </MagneticButton>
+              <MagneticButton
+                enabled={is3DActive}
+                maxPx={INTERACTION_LIMITS_V3.magneticCtaMaxPx}
               >
-                Contact Me
-              </Button>
+                <Button
+                  variant="outline"
+                  href="#contact"
+                  icon={<Mail size={16} />}
+                >
+                  Contact Me
+                </Button>
+              </MagneticButton>
             </div>
 
             {/* Social Links */}

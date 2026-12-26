@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { type ReactNode, type ButtonHTMLAttributes } from "react";
 import { useThemeContext } from "@/components/providers/ThemeProvider";

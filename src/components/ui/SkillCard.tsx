@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { fadeInUp, cardHover } from "@/lib/animations";
 import * as LucideIcons from "lucide-react";
 import { type LucideIcon } from "lucide-react";

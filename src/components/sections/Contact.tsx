@@ -1,12 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
+import { useAutoAnimate } from "@formkit/auto-animate/react";
 import { useForm, ValidationError } from "@formspree/react";
 import { fadeInLeft, fadeInRight, staggerContainer } from "@/lib/animations";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Button } from "@/components/ui/Button";
+import { InteractiveStatus } from "@/components/rive/InteractiveStatus";
+import { useExperienceMode } from "@/hooks/useExperienceMode";
 import { personal, socialLinks } from "@/data/personal";
 import { Mail, MapPin, Send, ChevronDown, ChevronUp } from "lucide-react";
 import * as LucideIcons from "lucide-react";
@@ -21,6 +24,16 @@ const personalIconMap: Record<string, React.ElementType> = {
 export function Contact() {
   const [state, handleSubmit] = useForm("xzdovwke");
   const [showPersonal, setShowPersonal] = useState(false);
+  const { is3DActive } = useExperienceMode();
+  const [formErrorsRef] = useAutoAnimate<HTMLDivElement>();
+
+  const deliveryState = state.succeeded
+    ? "success"
+    : state.submitting
+    ? "processing"
+    : state.errors
+    ? "error"
+    : "idle";
 
   return (
     <section id="contact" className="relative py-24 px-6">
@@ -114,7 +127,9 @@ export function Contact() {
             <GlassCard hover={false} glow>
               {state.succeeded ? (
                 <div className="text-center py-12">
-                  <div className="text-4xl mb-4">✨</div>
+                  <div className="flex justify-center mb-4">
+                    <InteractiveStatus variant="delivery" state="success" size={44} />
+                  </div>
                   <h3 className="text-lg font-semibold mb-2" style={{ color: "var(--text-primary)" }}>
                     Message Sent!
                   </h3>
@@ -131,7 +146,7 @@ export function Contact() {
                       type="text"
                       name="name"
                       required
-                      className="w-full px-4 py-2.5 rounded-[var(--radius-sm)] text-sm outline-none transition-all"
+                      className="w-full px-4 py-2.5 rounded-[var(--radius-sm)] text-sm outline-none transition-all focus:border-[#22D3EE]/70"
                       style={{
                         background: "var(--bg-surface)",
                         color: "var(--text-primary)",
@@ -148,7 +163,7 @@ export function Contact() {
                       type="email"
                       name="email"
                       required
-                      className="w-full px-4 py-2.5 rounded-[var(--radius-sm)] text-sm outline-none transition-all"
+                      className="w-full px-4 py-2.5 rounded-[var(--radius-sm)] text-sm outline-none transition-all focus:border-[#22D3EE]/70"
                       style={{
                         background: "var(--bg-surface)",
                         color: "var(--text-primary)",
@@ -166,7 +181,7 @@ export function Contact() {
                       name="message"
                       required
                       rows={5}
-                      className="w-full px-4 py-2.5 rounded-[var(--radius-sm)] text-sm outline-none transition-all resize-none"
+                      className="w-full px-4 py-2.5 rounded-[var(--radius-sm)] text-sm outline-none transition-all resize-none focus:border-[#22D3EE]/70"
                       style={{
                         background: "var(--bg-surface)",
                         color: "var(--text-primary)",
@@ -182,12 +197,20 @@ export function Contact() {
                     className="w-full"
                     type="submit"
                     disabled={state.submitting}
-                    icon={<Send size={16} />}
+                    icon={
+                      is3DActive ? (
+                        <InteractiveStatus variant="delivery" state={deliveryState} size={18} />
+                      ) : (
+                        <Send size={16} />
+                      )
+                    }
                   >
                     {state.submitting ? "Sending..." : "Send Message"}
                   </Button>
 
-                  <ValidationError errors={state.errors} />
+                  <div ref={formErrorsRef}>
+                    <ValidationError errors={state.errors} />
+                  </div>
                 </form>
               )}
             </GlassCard>

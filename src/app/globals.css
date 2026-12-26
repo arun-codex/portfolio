@@ -2276,5 +2276,45 @@ html.light[data-winter-mode="active"] [data-snow-surface] {
   }
 }
 
+/* ── ARUNX 3D Mode 3.0 — Selective Border Beam & Floating Glass Refinements ── */
+@keyframes arunx-border-beam-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.arunx-border-beam {
+  overflow: hidden;
+  padding: 1px;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.arunx-border-beam::before {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 265deg,
+    rgba(139, 92, 246, 0.85) 305deg,
+    rgba(34, 211, 238, 0.9) 340deg,
+    transparent 360deg
+  );
+  animation: arunx-border-beam-spin var(--beam-duration, 4.5s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arunx-border-beam::before {
+    animation: none !important;
+  }
+}
+
 
 
