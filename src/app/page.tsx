@@ -29,6 +29,7 @@ import { CyberpunkCTA } from "@/components/sections/CyberpunkCTA";
 import { useThemeContext } from "@/components/providers/ThemeProvider";
 
 import { ThemeSceneLayer } from "@/components/three/themes/ThemeSceneLayer";
+import { LegacyArunTerminalOverlay } from "@/components/terminal/LegacyArunTerminalOverlay";
 
 function PageContent() {
   const { theme } = useThemeContext();
@@ -40,6 +41,7 @@ function PageContent() {
       <LoadingScreen />
       <ScrollProgress />
       <ThemeSceneLayer theme={theme} enabled={is3DActive} />
+      <LegacyArunTerminalOverlay />
       <LiquidGlassCursor enabled={theme === "liquid-glass"} />
       <CurioCursor enabled={theme === "colobus"} />
       <CyberCursor enabled={is3DActive && theme === "dark"} />

@@ -114,7 +114,7 @@ export function ExperienceModeProvider({ children }: { children: ReactNode }) {
     };
   }, [clearTransitionTimer]);
 
-  const is3DAvailable = mounted && themeMounted;
+  const is3DAvailable = mounted && themeMounted && theme !== "terminal";
   const is3DRequested = preferredMode === "3d";
   const is3DActive = is3DAvailable && is3DRequested;
 

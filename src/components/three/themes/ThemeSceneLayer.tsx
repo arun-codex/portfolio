@@ -25,13 +25,9 @@ const GlassWorldScene = dynamic(
   () => import("./liquid-glass/GlassWorldScene").then((m) => m.GlassWorldScene),
   { ssr: false }
 );
-const WorkstationScene = dynamic(
-  () => import("./terminal/WorkstationScene").then((m) => m.WorkstationScene),
-  { ssr: false }
-);
 
 export function ThemeSceneLayer({ theme, enabled }: { theme: Theme; enabled: boolean }) {
-  if (!enabled) return null;
+  if (!enabled || theme === "terminal") return null;
 
   switch (theme) {
     case "dark":
@@ -44,8 +40,6 @@ export function ThemeSceneLayer({ theme, enabled }: { theme: Theme; enabled: boo
       return <CurioPlaygroundScene />;
     case "liquid-glass":
       return <GlassWorldScene />;
-    case "terminal":
-      return <WorkstationScene />;
     default:
       return null;
   }

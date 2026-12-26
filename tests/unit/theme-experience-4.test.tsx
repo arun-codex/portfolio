@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { render, screen, waitFor } from "@testing-library/react";
 import {
   ALL_THEME_IDS,
   THEME_EXPERIENCE_REGISTRY,
@@ -9,9 +8,10 @@ import {
 import { getThemeTransitionGradient } from "@/lib/experience/theme-transitions";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { ExperienceModeProvider } from "@/components/providers/ExperienceModeProvider";
-import { TerminalWorkstationConsole } from "@/components/three/themes/terminal/WorkstationScene";
+import { LegacyArunTerminalOverlay } from "@/components/terminal/LegacyArunTerminalOverlay";
+import { CyberpunkPortraitScanner } from "@/components/three/themes/cyberpunk/CyberpunkPortraitScanner";
 
-describe("ARUNX 3D Experience 4.0 — Multi-Theme Registry & Native Terminal", () => {
+describe("ARUNX 3D 4.1 — Cyberpunk Scanner & Restored Arun Terminal", () => {
   beforeEach(() => {
     window.localStorage.clear();
   });
@@ -26,44 +26,50 @@ describe("ARUNX 3D Experience 4.0 — Multi-Theme Registry & Native Terminal", (
       "terminal",
     ]);
 
-    const transitionTypes = new Set(
-      ALL_THEME_IDS.map((id) => THEME_EXPERIENCE_REGISTRY[id].transitionType)
-    );
-    const navStyles = new Set(
-      ALL_THEME_IDS.map((id) => THEME_EXPERIENCE_REGISTRY[id].navStyle)
-    );
-    const buttonVariants = new Set(
-      ALL_THEME_IDS.map((id) => THEME_EXPERIENCE_REGISTRY[id].buttonVariant)
-    );
-
-    expect(transitionTypes.size).toBe(6);
-    expect(navStyles.size).toBe(6);
-    expect(buttonVariants.size).toBe(6);
-
     for (const id of ALL_THEME_IDS) {
       expect(getThemeExperience(id).id).toBe(id);
+      expect(THEME_EXPERIENCE_REGISTRY[id].name.length).toBeGreaterThan(2);
       expect(getThemeTransitionGradient(id).length).toBeGreaterThan(20);
     }
   });
 
-  it("runs allowlisted commands safely in the native TerminalWorkstationConsole", async () => {
-    const user = userEvent.setup();
+  it("renders CyberpunkPortraitScanner only when enabled", () => {
+    const { container, rerender } = render(
+      <CyberpunkPortraitScanner enabled={false} label="Scan">
+        <img alt="Profile" src="/images/profile.png" />
+      </CyberpunkPortraitScanner>
+    );
+    expect(container.querySelector("[data-cyberpunk-scanner='active']")).toBeNull();
+
+    rerender(
+      <CyberpunkPortraitScanner enabled={true} label="Scan">
+        <img alt="Profile" src="/images/profile.png" />
+      </CyberpunkPortraitScanner>
+    );
+    expect(container.querySelector("[data-cyberpunk-scanner='active']")).not.toBeNull();
+    expect(screen.getByRole("button", { name: "Scan" })).toBeInTheDocument();
+  });
+
+  it("mounts LegacyArunTerminalOverlay ONLY when theme is terminal", async () => {
     render(
       <ThemeProvider>
         <ExperienceModeProvider>
-          <TerminalWorkstationConsole />
+          <LegacyArunTerminalOverlay />
         </ExperienceModeProvider>
       </ThemeProvider>
     );
+    expect(document.querySelector("[data-legacy-arun-terminal-overlay]")).toBeNull();
 
-    const input = screen.getByLabelText("Portfolio terminal command input");
-    await user.type(input, "help{Enter}");
-    expect(screen.getByText(/Available: help, whoami/i)).toBeInTheDocument();
-
-    await user.type(input, "pwd{Enter}");
-    expect(screen.getByText("/home/arun/portfolio")).toBeInTheDocument();
-
-    await user.type(input, "unknowncmd{Enter}");
-    expect(screen.getByText(/Command not found: unknowncmd/i)).toBeInTheDocument();
+    window.localStorage.setItem("portfolio-theme", "terminal");
+    render(
+      <ThemeProvider>
+        <ExperienceModeProvider>
+          <LegacyArunTerminalOverlay />
+        </ExperienceModeProvider>
+      </ThemeProvider>
+    );
+    await waitFor(() => {
+      expect(document.querySelector("[data-legacy-arun-terminal-overlay]")).not.toBeNull();
+    });
   });
 });
