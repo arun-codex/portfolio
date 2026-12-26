@@ -1,5 +1,15 @@
-import { DEFAULT_PHYSICS_CONFIG, INTERACTION_CONFIG } from "./constants";
-import type { CardPhysicsConfig, CardPhysicsSnapshot, Vec3, VerletNode } from "./types";
+import {
+  DEFAULT_PHYSICS_CONFIG,
+  INTERACTION_CONFIG,
+  RETRACTABLE_LANYARD_CONFIG,
+} from "./constants";
+import type {
+  CardPhysicsConfig,
+  CardPhysicsSnapshot,
+  Vec3,
+  VerletNode,
+  ViewportBounds,
+} from "./types";
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
@@ -10,11 +20,31 @@ function isFiniteVec(v: Vec3): boolean {
 }
 
 /**
+ * Soft elastic resistance near physical viewport edges so the card can reach
+ * every corner without getting lost offscreen.
+ */
+function applySoftEdgeBounds(value: number, min: number, max: number, pad: number): number {
+  if (value < min) {
+    const overshoot = min - value;
+    return min - pad * (1 - Math.exp(-overshoot / Math.max(0.2, pad)));
+  }
+  if (value > max) {
+    const overshoot = value - max;
+    return max + pad * (1 - Math.exp(-overshoot / Math.max(0.2, pad)));
+  }
+  return value;
+}
+
+/**
  * Deterministic fixed-timestep Verlet / Position-Based Dynamics solver for the
- * suspended ID card and flexible woven lanyard.
+ * unrestricted suspended ID card and retractable woven lanyard.
  *
- * Zero external WASM dependencies, bounded substeps, inextensible distance constraints,
- * automatic NaN recovery, and sleep/wake support for near-zero idle CPU/GPU usage.
+ * Features:
+ * - Dynamic retractable strap length for viewport-wide dragging
+ * - Exact grab-offset preservation & corner-torque rotational response
+ * - Smooth retractable return with gravity, pendulum swing & throw momentum
+ * - Strict clip-to-card inextensibility & NaN recovery
+ * - Sleep/wake optimization for near-zero idle CPU/GPU usage
  */
 export class CardPhysicsEngine {
   readonly config: CardPhysicsConfig;
@@ -35,12 +65,21 @@ export class CardPhysicsEngine {
   private isDragging = false;
   private dragTarget: Vec3 = { x: 0, y: 0, z: 0 };
   private dragGrabOffset: Vec3 = { x: 0, y: 0, z: 0 };
+  private grabLocalOffset: Vec3 = { x: 0, y: 0, z: 0 };
+  private lastDragTarget: Vec3 = { x: 0, y: 0, z: 0 };
+  private currentSegmentLength: number;
 
   private sleepCounter = 0;
   private sleeping = false;
 
   constructor(partial?: Partial<CardPhysicsConfig>) {
-    this.config = { ...DEFAULT_PHYSICS_CONFIG, ...partial };
+    this.config = {
+      ...DEFAULT_PHYSICS_CONFIG,
+      ...partial,
+      anchor: { ...(partial?.anchor ?? DEFAULT_PHYSICS_CONFIG.anchor) },
+    };
+    this.currentSegmentLength = this.config.segmentLength;
+
     const { anchor, strapSegments, segmentLength, pivotToCenter } = this.config;
 
     for (let i = 0; i <= strapSegments; i++) {
@@ -70,6 +109,48 @@ export class CardPhysicsEngine {
   }
 
   /**
+   * Synchronizes the lanyard anchor with the live viewport position of the
+   * layout placeholder. When `shiftBodies` is true (e.g. page scrolling while
+   * idle), shifts the card and strap seamlessly with zero visual drift.
+   */
+  setAnchor(x: number, y: number, z = 0, shiftBodies = false): void {
+    if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z)) return;
+    const dx = x - this.config.anchor.x;
+    const dy = y - this.config.anchor.y;
+    const dz = z - this.config.anchor.z;
+
+    this.config.anchor.x = x;
+    this.config.anchor.y = y;
+    this.config.anchor.z = z;
+
+    if (shiftBodies && !this.isDragging && (dx !== 0 || dy !== 0 || dz !== 0)) {
+      for (let i = 1; i < this.strapNodes.length; i++) {
+        const n = this.strapNodes[i];
+        n.x += dx;
+        n.y += dy;
+        n.z += dz;
+        n.oldX += dx;
+        n.oldY += dy;
+        n.oldZ += dz;
+      }
+      this.cardNode.x += dx;
+      this.cardNode.y += dy;
+      this.cardNode.z += dz;
+      this.cardNode.oldX += dx;
+      this.cardNode.oldY += dy;
+      this.cardNode.oldZ += dz;
+    }
+
+    const a0 = this.strapNodes[0];
+    a0.x = x;
+    a0.y = y;
+    a0.z = z;
+    a0.oldX = x;
+    a0.oldY = y;
+    a0.oldZ = z;
+  }
+
+  /**
    * Gives the card a restrained natural initial swing on first reveal.
    */
   applyInitialSwing(degrees: number = INTERACTION_CONFIG.initialSwingDeg): void {
@@ -77,6 +158,7 @@ export class CardPhysicsEngine {
     const totalLen =
       this.config.strapSegments * this.config.segmentLength + this.config.pivotToCenter;
     const { anchor } = this.config;
+    this.currentSegmentLength = this.config.segmentLength;
 
     for (let i = 1; i < this.strapNodes.length; i++) {
       const frac = i / this.strapNodes.length;
@@ -120,57 +202,79 @@ export class CardPhysicsEngine {
     return this.isDragging;
   }
 
+  getCurrentSegmentLength(): number {
+    return this.currentSegmentLength;
+  }
+
   startDrag(worldPoint: Vec3): void {
     this.isDragging = true;
-    this.dragGrabOffset = {
-      x: this.cardNode.x - worldPoint.x,
-      y: this.cardNode.y - worldPoint.y,
-      z: 0,
-    };
+    const offsetX = this.cardNode.x - worldPoint.x;
+    const offsetY = this.cardNode.y - worldPoint.y;
+
+    this.dragGrabOffset = { x: offsetX, y: offsetY, z: 0 };
+    // Store local grab vector relative to card center (inverted from dragGrabOffset)
+    this.grabLocalOffset = { x: -offsetX, y: -offsetY, z: 0 };
+
     this.dragTarget = {
       x: this.cardNode.x,
       y: this.cardNode.y,
-      z: 0.25,
+      z: RETRACTABLE_LANYARD_CONFIG.dragLiftZ,
     };
+    this.lastDragTarget = { ...this.dragTarget };
     this.wake();
   }
 
-  updateDragTarget(worldPoint: Vec3): void {
+  /**
+   * Unrestricted drag target update. No artificial section radius clamps;
+   * optional `viewportBounds` applies gentle elastic resistance only at
+   * physical screen edges so the card stays reachable.
+   */
+  updateDragTarget(worldPoint: Vec3, viewportBounds?: ViewportBounds): void {
     if (!this.isDragging) return;
-    const { anchor, maxDragRadius } = this.config;
-    const totalLen =
-      this.config.strapSegments * this.config.segmentLength + this.config.pivotToCenter;
 
     let tx = worldPoint.x + this.dragGrabOffset.x;
     let ty = worldPoint.y + this.dragGrabOffset.y;
 
-    // Keep card tethered inside comfortable swing radius around anchor
-    const dx = tx - anchor.x;
-    const dy = ty - anchor.y;
-    const dist = Math.hypot(dx, dy);
-    const maxLen = Math.min(totalLen * 1.03, maxDragRadius + totalLen * 0.48);
-    if (dist > maxLen && dist > 0.0001) {
-      tx = anchor.x + (dx / dist) * maxLen;
-      ty = anchor.y + (dy / dist) * maxLen;
+    if (viewportBounds) {
+      const pad = RETRACTABLE_LANYARD_CONFIG.edgeResistancePad;
+      tx = applySoftEdgeBounds(tx, viewportBounds.minX, viewportBounds.maxX, pad);
+      ty = applySoftEdgeBounds(ty, viewportBounds.minY, viewportBounds.maxY, pad);
     }
 
-    // Clamp horizontal excursion cleanly inside scene bounds
-    tx = clamp(tx, anchor.x - maxDragRadius, anchor.x + maxDragRadius);
-    ty = clamp(ty, anchor.y - totalLen * 1.04, anchor.y - 1.25);
+    // Grab-offset torque: pulling by a lower corner produces stronger rotational swing
+    const dvx = tx - this.lastDragTarget.x;
+    const dvy = ty - this.lastDragTarget.y;
+    const torqueBias = this.grabLocalOffset.y < 0 ? 1.0 + Math.abs(this.grabLocalOffset.y) * 0.48 : 0.72;
+    this.angVelZ += clamp((-dvx * 2.2 * torqueBias + dvy * this.grabLocalOffset.x * 0.65), -3.2, 3.2);
+    this.angVelX += clamp(dvy * 1.4, -2.0, 2.0);
 
-    this.dragTarget = { x: tx, y: ty, z: 0.22 };
+    this.lastDragTarget.x = tx;
+    this.lastDragTarget.y = ty;
+    this.dragTarget = { x: tx, y: ty, z: RETRACTABLE_LANYARD_CONFIG.dragLiftZ };
     this.wake();
   }
 
   endDrag(throwVelX = 0, throwVelY = 0): void {
     if (!this.isDragging) return;
     this.isDragging = false;
-    const vx = clamp(throwVelX, -INTERACTION_CONFIG.maxThrowVelocity, INTERACTION_CONFIG.maxThrowVelocity);
-    const vy = clamp(throwVelY, -INTERACTION_CONFIG.maxThrowVelocity, INTERACTION_CONFIG.maxThrowVelocity);
+    const vx = clamp(
+      throwVelX,
+      -INTERACTION_CONFIG.maxThrowVelocity,
+      INTERACTION_CONFIG.maxThrowVelocity
+    );
+    const vy = clamp(
+      throwVelY,
+      -INTERACTION_CONFIG.maxThrowVelocity,
+      INTERACTION_CONFIG.maxThrowVelocity
+    );
     const dt = this.config.fixedDt;
-    this.cardNode.oldX = this.cardNode.x - vx * dt * 0.85;
-    this.cardNode.oldY = this.cardNode.y - vy * dt * 0.85;
-    this.angVelZ += clamp(-vx * 0.35, -3.5, 3.5);
+    this.cardNode.oldX = this.cardNode.x - vx * dt * 0.9;
+    this.cardNode.oldY = this.cardNode.y - vy * dt * 0.9;
+
+    // Torque impulse on release proportional to grab point distance from center
+    const leverFactor = 1 + Math.min(1.2, Math.hypot(this.grabLocalOffset.x, this.grabLocalOffset.y) * 0.55);
+    this.angVelZ += clamp(-vx * 0.32 * leverFactor, -6.5, 6.5);
+    this.angVelX += clamp(vy * 0.16, -3.5, 3.5);
     this.wake();
   }
 
@@ -200,6 +304,7 @@ export class CardPhysicsEngine {
     this.angVelZ = 0;
     this.angVelX = 0;
     this.accumulator = 0;
+    this.currentSegmentLength = this.config.segmentLength;
 
     const { anchor, segmentLength, pivotToCenter } = this.config;
     for (let i = 0; i < this.strapNodes.length; i++) {
@@ -249,12 +354,10 @@ export class CardPhysicsEngine {
       substeps++;
     }
 
-    // Drop stale leftover time if tab paused
     if (substeps === this.config.maxSubsteps) {
       this.accumulator = 0;
     }
 
-    // NaN / infinity safety guard
     if (!isFiniteVec(this.cardNode) || this.strapNodes.some((n) => !isFiniteVec(n))) {
       this.reset(false);
     }
@@ -268,6 +371,7 @@ export class CardPhysicsEngine {
       gravity,
       linearDamping,
       angularDamping,
+      strapSegments,
       segmentLength,
       pivotToCenter,
       constraintIterations,
@@ -276,6 +380,31 @@ export class CardPhysicsEngine {
     } = this.config;
     const dt2 = dt * dt;
     const maxStepDist = maxSpeed * dt;
+    const c = this.cardNode;
+
+    // 0. Dynamic retractable lanyard length
+    const distFromAnchor = Math.hypot(c.x - anchor.x, c.y - anchor.y, c.z - anchor.z);
+    const maxSegLen = segmentLength * RETRACTABLE_LANYARD_CONFIG.maxStretchFactor;
+    if (this.isDragging) {
+      const neededSegLen = clamp(
+        (distFromAnchor - pivotToCenter * 0.85) / Math.max(1, strapSegments),
+        segmentLength,
+        maxSegLen
+      );
+      this.currentSegmentLength +=
+        (neededSegLen - this.currentSegmentLength) * RETRACTABLE_LANYARD_CONFIG.extendLerp;
+    } else if (this.currentSegmentLength > segmentLength + 0.0005) {
+      // Retract smoothly back toward rest length like a retractable badge reel
+      this.currentSegmentLength +=
+        (segmentLength - this.currentSegmentLength) * RETRACTABLE_LANYARD_CONFIG.retractLerp;
+      if (this.currentSegmentLength < segmentLength + 0.0005) {
+        this.currentSegmentLength = segmentLength;
+      }
+    } else {
+      this.currentSegmentLength = segmentLength;
+    }
+
+    const activeSegLen = this.currentSegmentLength;
 
     // 1. Integrate strap nodes
     for (let i = 1; i < this.strapNodes.length; i++) {
@@ -294,18 +423,17 @@ export class CardPhysicsEngine {
       n.oldY = n.y;
       n.oldZ = n.z;
       n.x += vx;
-      n.y += vy + gravity * dt2;
+      n.y += vy + gravity * dt2 * 0.65;
       n.z += vz * 0.92;
     }
 
     // 2. Integrate card rigid body center of mass
-    const c = this.cardNode;
     if (this.isDragging) {
       c.oldX = c.x;
       c.oldY = c.y;
       c.oldZ = c.z;
-      c.x += (this.dragTarget.x - c.x) * 0.42;
-      c.y += (this.dragTarget.y - c.y) * 0.42;
+      c.x += (this.dragTarget.x - c.x) * 0.48;
+      c.y += (this.dragTarget.y - c.y) * 0.48;
       c.z += (this.dragTarget.z - c.z) * 0.28;
     } else {
       let vx = (c.x - c.oldX) * linearDamping;
@@ -324,26 +452,37 @@ export class CardPhysicsEngine {
       c.x += vx;
       c.y += vy + gravity * dt2;
       // Gently pull Z back toward hanging plane z = 0
-      c.z += vz - c.z * 0.08;
+      c.z += vz - c.z * 0.09;
     }
 
-    // 3. Solve inextensible distance constraints (anchor -> strap -> clip -> card center)
+    // 3. Solve distance constraints (anchor -> retractable strap -> clip -> card center)
     const lastIdx = this.strapNodes.length - 1;
     for (let iter = 0; iter < constraintIterations; iter++) {
-      // Pin anchor node strictly
       const a0 = this.strapNodes[0];
       a0.x = anchor.x;
       a0.y = anchor.y;
       a0.z = anchor.z;
 
       for (let i = 0; i < lastIdx; i++) {
-        this.solveDistance(this.strapNodes[i], this.strapNodes[i + 1], segmentLength, i === 0 ? 0 : 0.5, 0.5);
+        this.solveDistance(
+          this.strapNodes[i],
+          this.strapNodes[i + 1],
+          activeSegLen,
+          i === 0 ? 0 : 0.5,
+          0.5
+        );
       }
 
-      // Connect bottom strap node (clip pivot) to card center of mass
-      const cardInvMass = this.isDragging ? 0.06 : 0.35;
+      // Keep metal clip strictly attached to card slot
+      const cardInvMass = this.isDragging ? 0.04 : 0.35;
       const clipInvMass = 1 - cardInvMass;
-      this.solveDistance(this.strapNodes[lastIdx], this.cardNode, pivotToCenter, clipInvMass, cardInvMass);
+      this.solveDistance(
+        this.strapNodes[lastIdx],
+        this.cardNode,
+        pivotToCenter,
+        clipInvMass,
+        cardInvMass
+      );
     }
 
     // 4. Compute natural pendulum tilt from strap clip -> card center vector
@@ -351,8 +490,8 @@ export class CardPhysicsEngine {
     const rx = c.x - clip.x;
     const ry = c.y - clip.y;
     const rz = c.z - clip.z;
-    const targetTiltZ = clamp(Math.atan2(rx, Math.max(0.25, -ry)), -0.85, 0.85);
-    const targetTiltX = clamp(-Math.atan2(rz, Math.max(0.25, -ry)) * 0.65, -0.4, 0.4);
+    const targetTiltZ = clamp(Math.atan2(rx, Math.max(0.22, -ry)), -1.05, 1.05);
+    const targetTiltX = clamp(-Math.atan2(rz, Math.max(0.22, -ry)) * 0.65, -0.45, 0.45);
 
     const kTilt = 46;
     this.angVelZ = (this.angVelZ + (targetTiltZ - this.tiltZ) * kTilt * dt) * angularDamping;
@@ -362,7 +501,7 @@ export class CardPhysicsEngine {
     this.tiltZ += this.angVelZ * dt;
     this.tiltX += this.angVelX * dt;
 
-    // 5. Critically damped spring for controlled 180° flip (zero fighting with pendulum tilt)
+    // 5. Critically damped spring for controlled 180° flip
     const omega = (Math.PI * 2) / (this.config.flipDurationSec * 1.15);
     const flipErr = this.flipTargetAngle - this.flipAngle;
     const springAcc = omega * omega * flipErr - 1.85 * omega * this.flipVel;
@@ -371,11 +510,14 @@ export class CardPhysicsEngine {
 
     // 6. Sleep detection for minimal idle CPU/GPU consumption
     const cardMove = Math.hypot(c.x - c.oldX, c.y - c.oldY, c.z - c.oldZ);
-    const flipMove = Math.abs(this.flipTargetAngle - this.flipAngle) + Math.abs(this.flipVel) * 0.05;
+    const flipMove =
+      Math.abs(this.flipTargetAngle - this.flipAngle) + Math.abs(this.flipVel) * 0.05;
     const angMove = Math.abs(this.angVelZ) + Math.abs(this.angVelX);
+    const strapSettled = Math.abs(this.currentSegmentLength - segmentLength) < 0.002;
 
     if (
       !this.isDragging &&
+      strapSettled &&
       cardMove < this.config.sleepLinearThreshold &&
       angMove < this.config.sleepAngularThreshold &&
       flipMove < 0.008
@@ -387,6 +529,7 @@ export class CardPhysicsEngine {
         this.flipVel = 0;
         this.angVelZ = 0;
         this.angVelX = 0;
+        this.currentSegmentLength = segmentLength;
       }
     } else {
       this.sleepCounter = 0;
@@ -438,6 +581,8 @@ export class CardPhysicsEngine {
       isFlipped: this.isFlipped,
       isSleeping: this.isSleeping(),
       strapPoints: this.strapNodes,
+      strapStretchRatio: this.currentSegmentLength / Math.max(0.01, this.config.segmentLength),
+      isDragging: this.isDragging,
     };
   }
 }

@@ -57,26 +57,39 @@ export const DEFAULT_PHYSICS_CONFIG: CardPhysicsConfig = {
   segmentLength: 0.235,
   anchor: { x: 0, y: 3.18, z: 0 },
   gravity: -16.5,
-  linearDamping: 0.976,
-  angularDamping: 0.9,
+  linearDamping: 0.978,
+  angularDamping: 0.915,
   fixedDt: 1 / 60,
   maxSubsteps: 4,
   constraintIterations: 12,
   cardMass: 1.4,
   pivotToCenter: CARD_DIMENSIONS.height / 2 + 0.08,
   maxDragRadius: 2.35,
-  maxSpeed: 10.5,
-  maxAngularVelocity: 7.5,
+  maxSpeed: 28.0,
+  maxAngularVelocity: 12.0,
   flipDurationSec: 0.85,
   sleepLinearThreshold: 0.0032,
   sleepAngularThreshold: 0.006,
   sleepFramesRequired: 42,
 };
 
+export const RETRACTABLE_LANYARD_CONFIG = {
+  /** Safe max strap extension multiplier (spans 2560px+ viewports cleanly) */
+  maxStretchFactor: 8.5,
+  /** Smoothing factor when extending strap during drag */
+  extendLerp: 0.36,
+  /** Retractable reel return speed after release */
+  retractLerp: 0.082,
+  /** Gentle elastic edge margin in world units */
+  edgeResistancePad: 0.65,
+  /** Depth lift toward camera when grabbed */
+  dragLiftZ: 0.46,
+} as const;
+
 export const INTERACTION_CONFIG = {
   clickThresholdPx: 8,
-  maxVelocitySamples: 6,
-  maxThrowVelocity: 9.0,
+  maxVelocitySamples: 8,
+  maxThrowVelocity: 22.0,
   initialSwingDeg: 6.5,
   hoverHint: "Drag to move · Click to flip",
 } as const;

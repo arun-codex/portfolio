@@ -113,8 +113,14 @@ export function createLanyardRibbon(segmentCount: number): LanyardRibbonHandle {
 
   const update = (points: readonly Vec3[], flipAngle: number) => {
     const count = Math.min(points.length, numPts);
+    let totalLength = 0;
+
     for (let i = 0; i < count; i++) {
       const p = points[i];
+      if (i > 0) {
+        const pPrev = points[i - 1];
+        totalLength += Math.hypot(p.x - pPrev.x, p.y - pPrev.y, p.z - pPrev.z);
+      }
       const prev = points[Math.max(0, i - 1)];
       const next = points[Math.min(count - 1, i + 1)];
 
@@ -129,7 +135,7 @@ export function createLanyardRibbon(segmentCount: number): LanyardRibbonHandle {
 
       // Subtle twist tapering smoothly from anchor (0) to clip (partial flipAngle)
       const frac = i / Math.max(1, count - 1);
-      const twist = flipAngle * frac * frac * 0.48;
+      const twist = flipAngle * frac * frac * 0.52;
       const cosT = Math.cos(twist);
       const sinT = Math.sin(twist);
 
@@ -153,14 +159,18 @@ export function createLanyardRibbon(segmentCount: number): LanyardRibbonHandle {
       const ny = sz * tx - sx * tz;
       const nz = sx * ty - sy * tx;
 
-      const idx6 = i * 6;
-      positions[idx6] = p.x - sx * halfW;
-      positions[idx6 + 1] = p.y - sy * halfW;
-      positions[idx6 + 2] = p.z - sz * halfW;
+      // Slight ribbon narrowing under high extension feels physically authentic
+      const stretchFactor = Math.max(0.76, Math.min(1, 2.55 / Math.max(2.35, totalLength || 2.35)));
+      const hw = halfW * (0.94 + 0.06 * stretchFactor);
 
-      positions[idx6 + 3] = p.x + sx * halfW;
-      positions[idx6 + 4] = p.y + sy * halfW;
-      positions[idx6 + 5] = p.z + sz * halfW;
+      const idx6 = i * 6;
+      positions[idx6] = p.x - sx * hw;
+      positions[idx6 + 1] = p.y - sy * hw;
+      positions[idx6 + 2] = p.z - sz * hw;
+
+      positions[idx6 + 3] = p.x + sx * hw;
+      positions[idx6 + 4] = p.y + sy * hw;
+      positions[idx6 + 5] = p.z + sz * hw;
 
       normals[idx6] = nx;
       normals[idx6 + 1] = ny;
@@ -168,6 +178,11 @@ export function createLanyardRibbon(segmentCount: number): LanyardRibbonHandle {
       normals[idx6 + 3] = nx;
       normals[idx6 + 4] = ny;
       normals[idx6 + 5] = nz;
+    }
+
+    // Keep woven ARUNX text crisp & un-stretched during viewport-wide extension
+    if (totalLength > 0.1) {
+      texture.repeat.x = Math.max(1.2, Math.min(12, totalLength * 0.68));
     }
 
     posAttr.needsUpdate = true;

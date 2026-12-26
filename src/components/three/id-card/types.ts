@@ -22,6 +22,13 @@ export interface PointerSample {
   timeSec: number;
 }
 
+export interface ViewportBounds {
+  minX: number;
+  maxX: number;
+  minY: number;
+  maxY: number;
+}
+
 export interface CardPhysicsConfig {
   strapSegments: number;
   segmentLength: number;
@@ -52,6 +59,8 @@ export interface CardPhysicsSnapshot {
   isFlipped: boolean;
   isSleeping: boolean;
   strapPoints: readonly Vec3[];
+  strapStretchRatio: number;
+  isDragging: boolean;
 }
 
 export interface CardStats {

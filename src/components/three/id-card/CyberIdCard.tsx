@@ -19,6 +19,7 @@ interface CyberIdCardProps {
 
 export function CyberIdCard({ enabled }: CyberIdCardProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const placeholderRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<CyberIdCardCanvasHandle | null>(null);
 
   const perf = useCardPerformance(containerRef);
@@ -117,8 +118,12 @@ export function CyberIdCard({ enabled }: CyberIdCardProps) {
       data-cyber-id-card-quality={stats?.quality ?? perf.quality}
       data-cyber-id-card-draw-calls={stats?.drawCalls ?? 0}
     >
-      {/* Reserved height avoids CLS while lazy-loading Three.js scene near About section */}
-      <div className="relative w-full max-w-[520px] h-[460px] sm:h-[540px] lg:h-[600px]">
+      {/* Reserved layout placeholder avoids CLS while full-viewport portal renders unclipped */}
+      <div
+        ref={placeholderRef}
+        data-id-card-placeholder="true"
+        className="relative w-full max-w-[520px] h-[460px] sm:h-[540px] lg:h-[600px]"
+      >
         {/* Static accessible fallback (instant paint, reduced motion, no-WebGL, or context loss) */}
         <div
           className="absolute inset-0 transition-opacity duration-400"
@@ -130,24 +135,20 @@ export function CyberIdCard({ enabled }: CyberIdCardProps) {
           />
         </div>
 
-        {/* Live physics-driven 3D ID card WebGL scene (lazy-initialized near viewport) */}
+        {/* Live physics-driven 3D ID card WebGL scene (rendered in viewport-wide portal) */}
         {shouldUseWebGL && perf.quality !== "static" && (
-          <div
-            className="absolute inset-0 transition-opacity duration-500"
-            style={{ opacity: canvasReady ? 1 : 0 }}
-          >
-            <CyberIdCardCanvas
-              ref={canvasRef}
-              perf={perf}
-              initialQuality={perf.quality}
-              initialFlipped={isFlipped}
-              onReady={handleReady}
-              onStats={handleStats}
-              onFlipChange={setIsFlipped}
-              onDragChange={setIsDragging}
-              onContextLost={handleContextLost}
-            />
-          </div>
+          <CyberIdCardCanvas
+            ref={canvasRef}
+            placeholderRef={placeholderRef}
+            perf={perf}
+            initialQuality={perf.quality}
+            initialFlipped={isFlipped}
+            onReady={handleReady}
+            onStats={handleStats}
+            onFlipChange={setIsFlipped}
+            onDragChange={setIsDragging}
+            onContextLost={handleContextLost}
+          />
         )}
       </div>
 
