@@ -31,6 +31,20 @@ import {
 import { renderLooseSnowball, renderSnowman } from "./snowmanRenderer";
 import { SnowSurfaceRegistry } from "./surfaceRegistry";
 import { subscribeIdCardEvents } from "@/components/three/shared/interactionEvents";
+import {
+  breakIcicleAt,
+  renderIciclesAndShards,
+  stepIciclesAndShards,
+  syncIciclesForSurfaces,
+  type IceShard,
+  type Icicle,
+} from "./icicles";
+import {
+  createFrostState,
+  renderCornerFrost,
+  stepFrost,
+  type FrostState,
+} from "./frost";
 import type {
   ActiveDragState,
   PowderParticle,
@@ -83,6 +97,13 @@ export class WinterEngine {
   private snowmen: Snowman[] = [];
   private powder: PowderParticle[] = [];
   private chunks: SnowChunk[] = [];
+  private icicles: Icicle[] = [];
+  private shards: IceShard[] = [];
+  private frost: FrostState = createFrostState();
+  private vortexTimer = 0;
+  private vortexCooldown = 0;
+  private vortexX = 0;
+  private vortexY = 0;
   private idCounter = 0;
 
   private drag: ActiveDragState = emptyDrag();
@@ -157,6 +178,18 @@ export class WinterEngine {
       rotVel: 0,
       life: 0,
       maxLife: 0.7,
+      active: false,
+    }));
+    this.shards = Array.from({ length: 32 }, () => ({
+      x: 0,
+      y: 0,
+      vx: 0,
+      vy: 0,
+      size: 2.5,
+      rotation: 0,
+      rotVel: 0,
+      life: 0,
+      maxLife: 0.6,
       active: false,
     }));
 
@@ -554,6 +587,31 @@ export class WinterEngine {
     this.pointerY = e.clientY;
     this.pointerActive = true;
 
+    // Fast hover brush breaks nearby icicles without interfering with clicks
+    if (this.drag.kind === "none" && !this.reducedMotion) {
+      const spd = Math.hypot(e.clientX - this.pointerPrevX, e.clientY - this.pointerPrevY);
+      if (spd > 12) {
+        const rects = this.registry.getRects();
+        for (const ic of this.icicles) {
+          if (ic.broken) continue;
+          const r = rects.find((sr) => sr.id === ic.surfaceId);
+          if (!r || !r.visible) continue;
+          const ix = r.left + ic.localX;
+          const iy = r.bottom;
+          if (Math.abs(e.clientX - ix) < 16 && e.clientY >= iy - 6 && e.clientY <= iy + ic.length + 10) {
+            breakIcicleAt(ic, ix, iy, this.shards, this.rng);
+          }
+        }
+      }
+      // Subtle snow vortex easter egg on very fast sweeping motion near upper-middle viewport
+      if (spd > 95 && this.vortexCooldown <= 0 && this.vortexTimer <= 0) {
+        this.vortexX = e.clientX;
+        this.vortexY = e.clientY;
+        this.vortexTimer = 1.35;
+        this.vortexCooldown = 8;
+      }
+    }
+
     if (this.drag.kind === "none" || this.drag.pointerId !== e.pointerId) return;
 
     const dx = e.clientX - this.drag.lastX;
@@ -884,6 +942,24 @@ export class WinterEngine {
     }
 
     const { rects, states } = this.registry.update(this.width, this.height, this.isMobile);
+    syncIciclesForSurfaces(this.icicles, rects, this.rng, this.isMobile ? 8 : 16);
+    stepIciclesAndShards(this.icicles, this.shards, dt);
+    stepFrost(this.frost, dt, this.pointerX, this.pointerY, this.pointerActive);
+
+    if (this.vortexCooldown > 0) this.vortexCooldown = Math.max(0, this.vortexCooldown - dt);
+    if (this.vortexTimer > 0) {
+      this.vortexTimer = Math.max(0, this.vortexTimer - dt);
+      for (const f of this.flakes) {
+        const dx = f.x - this.vortexX;
+        const dy = f.y - this.vortexY;
+        const d = Math.hypot(dx, dy);
+        if (d > 8 && d < 160) {
+          const pull = (1 - d / 160) * dt * 210;
+          f.x += (-dy / d) * pull;
+          f.y += (dx / d) * pull - pull * 0.25;
+        }
+      }
+    }
     const heldBall =
       (this.drag.kind === "collect" || this.drag.kind === "snowball") && this.drag.targetId
         ? this.balls.find((b) => b.id === this.drag.targetId) ?? null
@@ -1093,12 +1169,16 @@ export class WinterEngine {
     }
     ctx.restore();
 
-    // 2. Accumulated snow resting on eligible DOM cards
+    // 2. Accumulated snow resting on eligible DOM cards + breakable icicles + corner frost
     for (const rect of rects) {
       if (!rect.visible || rect.isBottomBank) continue;
       const st = states.get(rect.id);
       if (st) this.renderSurfaceDrift(st, rect.left, rect.top, false);
     }
+    if (!this.isMobile || this.icicles.length > 0) {
+      renderIciclesAndShards(ctx, this.icicles, this.shards, rects, this.palette, melt);
+    }
+    renderCornerFrost(ctx, this.width, this.height, this.frost, this.palette, melt);
 
     // 3. Bottom viewport snowbank
     const bottom = states.get(BOTTOM_SURFACE_ID);

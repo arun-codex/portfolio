@@ -411,6 +411,8 @@
                 '  <span class="ps">resume</span>       download resume',
                 '  <span class="ps">ls</span> / <span class="ps">cat</span> &lt;file&gt;  browse files',
                 '  <span class="ps">goto</span> &lt;section&gt; jump to a section',
+                '  <span class="ps">winter</span> &lt;on|off|status&gt; toggle snowfall',
+                '  <span class="ps">snow</span> &lt;clear|gust|light|normal&gt; snow control',
                 '  <span class="ps">game</span>         play packet snake',
                 '  <span class="ps">date</span> · <span class="ps">echo</span> · <span class="ps">history</span> · <span class="ps">banner</span> · <span class="ps">clear</span>'
             ].join('\n'),
@@ -461,6 +463,32 @@
                 return `[+] navigating to #${esc(el.id)}`;
             },
             game: () => CMDS.goto(['game']),
+            winter: (args) => {
+                const sub = (args[0] || 'status').toLowerCase();
+                if (sub !== 'on' && sub !== 'off' && sub !== 'status') {
+                    return 'usage: winter [on|off|status]';
+                }
+                const action = sub === 'on' ? 'winter-on' : sub === 'off' ? 'winter-off' : 'winter-status';
+                try {
+                    window.parent.postMessage({ type: 'arunx-winter-command', action }, window.location.origin);
+                } catch {}
+                if (sub === 'on') return '[OK] Winter Mode enabled.';
+                if (sub === 'off') return '[OK] Winter Mode disabled.';
+                const active = window.parent?.document?.documentElement?.dataset?.winterMode === 'active';
+                return `Winter Mode ${active ? 'enabled' : 'disabled'}`;
+            },
+            snow: (args) => {
+                const sub = (args[0] || '').toLowerCase();
+                if (!['clear', 'gust', 'light', 'normal'].includes(sub)) {
+                    return 'usage: snow [clear|gust|light|normal]';
+                }
+                try {
+                    window.parent.postMessage({ type: 'arunx-winter-command', action: sub }, window.location.origin);
+                } catch {}
+                if (sub === 'clear') return '[OK] Accumulated snow cleared.';
+                if (sub === 'gust') return '[OK] Wind gust triggered.';
+                return `[OK] Snow intensity set to ${sub}.`;
+            },
             sudo: () => '<span class="hl">guest is not in the sudoers file. This incident will be reported.</span> 😉',
             nmap: () => '[!] active scanning is disabled in this sandbox. Only scan systems you are authorized to test.',
             rm: () => '<span class="hl">nice try.</span> this filesystem is read-only.',
