@@ -90,75 +90,138 @@ export function getActiveWinterThemeId(): WinterThemeId {
   return "dark";
 }
 
-export function getWinterPalette(theme: WinterThemeId): WinterPalette {
+export function getTerminalAppearanceNow(): "dark" | "light" {
+  if (typeof document === "undefined") return "dark";
+  return document.documentElement.getAttribute("data-terminal-appearance") === "light"
+    ? "light"
+    : "dark";
+}
+
+export function getWinterPalette(
+  theme: WinterThemeId,
+  terminalAppearance: "dark" | "light" = getTerminalAppearanceNow()
+): WinterPalette {
   if (theme === "light") {
     return {
-      flakeCore: "rgba(148, 179, 210, 0.85)",
-      flakeAlt: "rgba(100, 138, 178, 0.65)",
+      flakeCore: "rgba(118, 152, 188, 0.88)",
+      flakeAlt: "rgba(86, 120, 158, 0.65)",
       snowHighlight: "rgba(255, 255, 255, 0.98)",
-      snowBody: "rgba(232, 241, 250, 0.96)",
-      snowShadow: "rgba(165, 190, 216, 0.92)",
-      snowOutline: "rgba(120, 152, 186, 0.55)",
+      snowBody: "rgba(226, 237, 248, 0.96)",
+      snowShadow: "rgba(155, 182, 210, 0.92)",
+      snowOutline: "rgba(100, 134, 170, 0.58)",
       ballHighlight: "#FFFFFF",
       ballMid: "#E6EFF8",
-      ballShadow: "#B6CBE0",
-      ballOutline: "rgba(110, 142, 178, 0.58)",
-      contactShadow: "rgba(51, 78, 108, 0.22)",
-      frostRim: "rgba(148, 184, 218, 0.48)",
+      ballShadow: "#B2C8DF",
+      ballOutline: "rgba(96, 130, 168, 0.6)",
+      contactShadow: "rgba(42, 66, 96, 0.24)",
+      frostRim: "rgba(130, 168, 208, 0.52)",
+      isLight: true,
+    };
+  }
+
+  if (theme === "cyberpunk") {
+    return {
+      flakeCore: "rgba(235, 255, 238, 0.84)",
+      flakeAlt: "rgba(69, 249, 154, 0.56)",
+      snowHighlight: "rgba(240, 255, 244, 0.94)",
+      snowBody: "rgba(206, 224, 212, 0.9)",
+      snowShadow: "rgba(118, 152, 132, 0.86)",
+      snowOutline: "rgba(0, 255, 0, 0.34)",
+      ballHighlight: "#F4FFF7",
+      ballMid: "#D4E8DA",
+      ballShadow: "#86A893",
+      ballOutline: "rgba(0, 255, 0, 0.38)",
+      contactShadow: "rgba(0, 0, 0, 0.52)",
+      frostRim: "rgba(69, 249, 154, 0.32)",
+      isLight: false,
+    };
+  }
+
+  if (theme === "colobus") {
+    return {
+      flakeCore: "rgba(255, 253, 244, 0.9)",
+      flakeAlt: "rgba(212, 175, 55, 0.52)",
+      snowHighlight: "rgba(255, 254, 248, 0.98)",
+      snowBody: "rgba(239, 237, 222, 0.95)",
+      snowShadow: "rgba(182, 180, 158, 0.88)",
+      snowOutline: "rgba(0, 96, 74, 0.36)",
+      ballHighlight: "#FFFEF8",
+      ballMid: "#ECEAD6",
+      ballShadow: "#C2C0A8",
+      ballOutline: "rgba(0, 96, 74, 0.38)",
+      contactShadow: "rgba(0, 60, 44, 0.2)",
+      frostRim: "rgba(212, 175, 55, 0.36)",
       isLight: true,
     };
   }
 
   if (theme === "liquid-glass") {
     return {
-      flakeCore: "rgba(241, 248, 255, 0.88)",
-      flakeAlt: "rgba(196, 220, 244, 0.65)",
-      snowHighlight: "rgba(255, 255, 255, 0.95)",
-      snowBody: "rgba(226, 238, 250, 0.9)",
-      snowShadow: "rgba(166, 194, 224, 0.84)",
-      snowOutline: "rgba(166, 198, 232, 0.34)",
+      flakeCore: "rgba(248, 252, 255, 0.9)",
+      flakeAlt: "rgba(200, 185, 168, 0.62)",
+      snowHighlight: "rgba(255, 255, 255, 0.96)",
+      snowBody: "rgba(236, 238, 244, 0.9)",
+      snowShadow: "rgba(184, 178, 170, 0.82)",
+      snowOutline: "rgba(139, 94, 60, 0.32)",
       ballHighlight: "#FFFFFF",
-      ballMid: "#E4EFFA",
-      ballShadow: "#B2C8E0",
-      ballOutline: "rgba(148, 184, 220, 0.42)",
-      contactShadow: "rgba(15, 23, 42, 0.24)",
-      frostRim: "rgba(214, 232, 250, 0.4)",
-      isLight: false,
+      ballMid: "#ECE9E4",
+      ballShadow: "#C0B6A9",
+      ballOutline: "rgba(139, 94, 60, 0.36)",
+      contactShadow: "rgba(58, 42, 28, 0.22)",
+      frostRim: "rgba(255, 248, 240, 0.5)",
+      isLight: true,
     };
   }
 
-  if (theme === "cyberpunk") {
+  if (theme === "terminal") {
+    if (terminalAppearance === "light") {
+      return {
+        flakeCore: "rgba(53, 99, 78, 0.78)",
+        flakeAlt: "rgba(100, 134, 118, 0.55)",
+        snowHighlight: "rgba(255, 255, 255, 0.98)",
+        snowBody: "rgba(224, 236, 228, 0.94)",
+        snowShadow: "rgba(150, 176, 160, 0.9)",
+        snowOutline: "rgba(8, 99, 66, 0.44)",
+        ballHighlight: "#FFFFFF",
+        ballMid: "#E2ECE6",
+        ballShadow: "#AEC4B6",
+        ballOutline: "rgba(8, 99, 66, 0.48)",
+        contactShadow: "rgba(23, 37, 29, 0.2)",
+        frostRim: "rgba(8, 99, 66, 0.3)",
+        isLight: true,
+      };
+    }
     return {
-      flakeCore: "rgba(235, 242, 250, 0.78)",
-      flakeAlt: "rgba(190, 204, 218, 0.58)",
-      snowHighlight: "rgba(244, 248, 252, 0.92)",
-      snowBody: "rgba(218, 226, 236, 0.9)",
-      snowShadow: "rgba(148, 162, 180, 0.86)",
-      snowOutline: "rgba(148, 163, 184, 0.28)",
-      ballHighlight: "#F8FAFC",
-      ballMid: "#DCE3EC",
-      ballShadow: "#9BA7B8",
-      ballOutline: "rgba(148, 163, 184, 0.34)",
-      contactShadow: "rgba(0, 0, 0, 0.48)",
-      frostRim: "rgba(203, 213, 225, 0.26)",
+      flakeCore: "rgba(231, 244, 236, 0.86)",
+      flakeAlt: "rgba(69, 249, 154, 0.62)",
+      snowHighlight: "rgba(238, 250, 242, 0.95)",
+      snowBody: "rgba(196, 220, 206, 0.9)",
+      snowShadow: "rgba(110, 148, 126, 0.85)",
+      snowOutline: "rgba(69, 249, 154, 0.36)",
+      ballHighlight: "#EEFBF3",
+      ballMid: "#CFE4D7",
+      ballShadow: "#7FA68F",
+      ballOutline: "rgba(69, 249, 154, 0.38)",
+      contactShadow: "rgba(6, 10, 8, 0.52)",
+      frostRim: "rgba(69, 249, 154, 0.32)",
       isLight: false,
     };
   }
 
-  // Arun Dark, Colobus Curio, and Terminal dark default
+  // Arun Dark — Midnight Frost
   return {
-    flakeCore: "rgba(248, 250, 252, 0.86)",
-    flakeAlt: "rgba(203, 222, 244, 0.65)",
+    flakeCore: "rgba(248, 250, 252, 0.88)",
+    flakeAlt: "rgba(186, 212, 248, 0.68)",
     snowHighlight: "rgba(255, 255, 255, 0.96)",
-    snowBody: "rgba(231, 240, 250, 0.93)",
-    snowShadow: "rgba(162, 187, 214, 0.86)",
-    snowOutline: "rgba(148, 178, 212, 0.26)",
+    snowBody: "rgba(228, 238, 252, 0.93)",
+    snowShadow: "rgba(156, 182, 216, 0.88)",
+    snowOutline: "rgba(167, 139, 250, 0.26)",
     ballHighlight: "#FFFFFF",
     ballMid: "#E6EEF8",
-    ballShadow: "#ADC2DA",
-    ballOutline: "rgba(148, 178, 212, 0.3)",
-    contactShadow: "rgba(4, 9, 18, 0.42)",
-    frostRim: "rgba(186, 218, 248, 0.32)",
+    ballShadow: "#A8C0DC",
+    ballOutline: "rgba(139, 92, 246, 0.28)",
+    contactShadow: "rgba(4, 9, 18, 0.44)",
+    frostRim: "rgba(167, 139, 250, 0.32)",
     isLight: false,
   };
 }

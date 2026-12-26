@@ -4,6 +4,7 @@ import {
   BOTTOM_SURFACE_ID,
   createRng,
   getActiveWinterThemeId,
+  getTerminalAppearanceNow,
   getWinterPalette,
   WINTER_CONFIG,
 } from "./config";
@@ -112,6 +113,10 @@ export class WinterEngine {
   private boundScroll: () => void;
   private boundVisibility: () => void;
   private boundBlur: () => void;
+  private boundWinterCmd: (e: Event) => void;
+  private gustStrength = 0;
+  private intensityScale = 1;
+  private lastTerminalAppearance: "dark" | "light" = "dark";
 
   constructor(canvas: HTMLCanvasElement, options: WinterEngineOptions = {}) {
     this.canvas = canvas;
@@ -161,6 +166,7 @@ export class WinterEngine {
     this.boundScroll = () => this.registry.markDomDirty();
     this.boundVisibility = this.handleVisibilityChange.bind(this);
     this.boundBlur = () => this.cancelActiveDrag();
+    this.boundWinterCmd = (e: Event) => this.handleWinterCommand(e);
   }
 
   start(): void {
@@ -181,6 +187,7 @@ export class WinterEngine {
     window.addEventListener("resize", this.boundResize, { passive: true });
     window.addEventListener("scroll", this.boundScroll, { passive: true });
     window.addEventListener("blur", this.boundBlur);
+    window.addEventListener("arunx:winter-command", this.boundWinterCmd);
     document.addEventListener("visibilitychange", this.boundVisibility);
 
     this.lastFrameMs = performance.now();
@@ -273,6 +280,7 @@ export class WinterEngine {
     window.removeEventListener("resize", this.boundResize);
     window.removeEventListener("scroll", this.boundScroll);
     window.removeEventListener("blur", this.boundBlur);
+    window.removeEventListener("arunx:winter-command", this.boundWinterCmd);
     document.removeEventListener("visibilitychange", this.boundVisibility);
 
     this.registry.stop();
@@ -393,10 +401,59 @@ export class WinterEngine {
     if (idx !== -1) this.balls.splice(idx, 1);
   }
 
+  private handleWinterCommand(e: Event): void {
+    const detail = (e as CustomEvent<{ action?: string }>).detail;
+    const action = detail?.action;
+    if (action === "gust") {
+      this.triggerGust();
+    } else if (action === "clear") {
+      this.clearSnow();
+    } else if (action === "light") {
+      this.setIntensity("light");
+    } else if (action === "normal") {
+      this.setIntensity("normal");
+    }
+  }
+
+  triggerGust(): void {
+    this.gustStrength = 1;
+    for (const f of this.flakes) {
+      f.x += (this.rng() - 0.15) * 28;
+    }
+    for (const man of this.snowmen) {
+      man.wobbleVel += 1.6;
+    }
+    this.spawnPowder(this.width * 0.5, this.height * 0.25, 16, 140);
+  }
+
+  clearSnow(): void {
+    this.balls = [];
+    this.snowmen = [];
+    const states = this.registry.getStates();
+    for (const st of states.values()) {
+      st.heights.fill(0);
+    }
+    this.spawnPowder(this.width * 0.5, this.height * 0.5, 18, 120);
+    this.renderFrame();
+  }
+
+  setIntensity(level: "light" | "normal"): void {
+    this.intensityScale = level === "light" ? 0.5 : 1;
+    if (!this.reducedMotion) {
+      const target = Math.max(
+        16,
+        Math.round(getAdaptiveParticleCount(this.width, this.height, this.is3DActive) * this.intensityScale)
+      );
+      resizeSnowflakePool(this.flakes, target, this.width, this.height, this.rng);
+    }
+  }
+
   private handlePointerDown(e: PointerEvent): void {
     if (this.destroyed || this.melting) return;
     if (e.pointerType === "mouse" && e.button !== 0) return;
     if (isModalOrTerminalOpen()) return;
+    // Never intercept an active 3D ID card drag
+    if (document.querySelector("[data-cyber-id-card-state='dragging']")) return;
     if (isInteractiveDomTarget(e.target)) return;
 
     const { rects, states } = this.registry.update(this.width, this.height, this.isMobile);
@@ -778,6 +835,26 @@ export class WinterEngine {
     this.lastFrameMs = nowMs;
     this.elapsedSec += dt;
 
+    // Keep Terminal Dark/Light snow palette live-synced
+    if (this.theme === "terminal") {
+      const app = getTerminalAppearanceNow();
+      if (app !== this.lastTerminalAppearance) {
+        this.lastTerminalAppearance = app;
+        this.palette = getWinterPalette("terminal", app);
+        this.cachedBottomGrad = null;
+      }
+    }
+
+    // Decay gust impulse gently
+    if (this.gustStrength > 0.01) {
+      for (const f of this.flakes) {
+        f.x += this.gustStrength * 220 * dt * (0.4 + f.layer * 0.35);
+      }
+      this.gustStrength *= Math.max(0, 1 - dt * 1.4);
+    } else {
+      this.gustStrength = 0;
+    }
+
     // Update smooth pointer velocity for cursor wind
     this.pointerVx = (this.pointerX - this.pointerPrevX) / dt;
     this.pointerVy = (this.pointerY - this.pointerPrevY) / dt;
@@ -980,15 +1057,29 @@ export class WinterEngine {
     const states = this.registry.getStates();
     const melt = this.meltProgress;
 
-    // 1. Background/distant snowfall layers
+    // 1. Background/distant snowfall layers (theme-distinct shapes)
     ctx.save();
-    for (const f of this.flakes) {
+    if (this.theme === "terminal") {
+      ctx.font = "11px 'JetBrains Mono', ui-monospace, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+    }
+    const asciiChars = ["*", "·", "+"];
+    for (let i = 0; i < this.flakes.length; i++) {
+      const f = this.flakes[i];
       if (f.layer === 2) continue;
       ctx.globalAlpha = f.opacity * melt;
       ctx.fillStyle = f.layer === 0 ? this.palette.flakeAlt : this.palette.flakeCore;
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
-      ctx.fill();
+      if (this.theme === "cyberpunk") {
+        const s = Math.max(1.6, f.radius * 1.9);
+        ctx.fillRect(f.x - s / 2, f.y - s / 2, s, s);
+      } else if (this.theme === "terminal" && i % 2 === 0) {
+        ctx.fillText(asciiChars[i % asciiChars.length], f.x, f.y);
+      } else {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
     ctx.restore();
 

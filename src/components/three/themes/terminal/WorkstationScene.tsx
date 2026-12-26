@@ -7,6 +7,7 @@ import { skills, skillCategories } from "@/data/skills";
 import { certifications } from "@/data/certifications";
 import { useThemeContext } from "@/components/providers/ThemeProvider";
 import { useExperienceMode } from "@/hooks/useExperienceMode";
+import { useWinterMode } from "@/hooks/useWinterMode";
 import { ALL_THEME_IDS } from "@/lib/experience/theme-registry";
 import type { Theme } from "@/hooks/useTheme";
 
@@ -49,6 +50,7 @@ interface CommandEntry {
 export function TerminalWorkstationConsole() {
   const { setTheme } = useThemeContext();
   const { is3DActive, enable3D, disable3D } = useExperienceMode();
+  const { enabled: winterEnabled, setEnabled: setWinterEnabled } = useWinterMode();
   const [input, setInput] = useState("");
   const [history, setHistory] = useState<string[]>([]);
   const [histIdx, setHistIdx] = useState(-1);
@@ -77,7 +79,7 @@ export function TerminalWorkstationConsole() {
     switch (cmd) {
       case "help":
         output =
-          "Available: help, whoami, about, skills, projects, certs, resume, contact, ls, pwd, date, echo, goto <section>, theme <id>, 3d <on|off|status>, game, lab, clear";
+          "Available: help, whoami, about, skills, projects, certs, resume, contact, ls, pwd, date, echo, goto <section>, theme <id>, 3d <on|off|status>, winter <on|off|status>, snow <clear|gust|light|normal>, game, lab, clear";
         break;
       case "whoami":
         output = `${personal.name} (${personal.headline})`;
@@ -142,6 +144,27 @@ export function TerminalWorkstationConsole() {
           output = "3D Mode disabled (Classic Mode).";
         } else {
           output = `3D Mode status: ${is3DActive ? "ON" : "OFF"}`;
+        }
+        break;
+      case "winter":
+        if (arg === "on") {
+          setWinterEnabled(true);
+          output = "Winter Mode enabled.";
+        } else if (arg === "off") {
+          setWinterEnabled(false);
+          output = "Winter Mode disabled (melting).";
+        } else {
+          output = `Winter Mode status: ${winterEnabled ? "ON" : "OFF"}`;
+        }
+        break;
+      case "snow":
+        if (["clear", "gust", "light", "normal"].includes(arg)) {
+          window.dispatchEvent(
+            new CustomEvent("arunx:winter-command", { detail: { action: arg } })
+          );
+          output = `Snow command executed: ${arg}`;
+        } else {
+          output = "Usage: snow <clear|gust|light|normal>";
         }
         break;
       case "game":
